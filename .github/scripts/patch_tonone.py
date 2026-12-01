@@ -11,6 +11,8 @@ Patches (see vendor/tonone/LOXIHART-PATCHES.md):
      "CLAUDE.md at the plugin root is not loaded as project context"
      warning as an error.
 
+  6. Archive known unsupported legacy team hooks without executing them.
+
 Usage:
   python3 .github/scripts/patch_tonone.py apply
   python3 .github/scripts/patch_tonone.py --check
@@ -203,6 +205,62 @@ def relocate_root_claude(vendor: Path):
     return (src, dest)
 
 
+def unique_hook_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    obj: dict[str, object] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def legacy_team_hook_moves(vendor: Path) -> list[tuple[Path, Path | None]]:
+    """Archive only the known unsupported upstream team hook records."""
+    moves: list[tuple[Path, Path | None]] = []
+    for src in sorted((vendor / "team").glob("*/hooks/hooks.json")):
+        if src.is_symlink() or not src.resolve().is_relative_to(vendor.resolve()):
+            raise SystemExit(f"{src}: unsafe hook source")
+        try:
+            data = json.loads(src.read_text(encoding="utf-8"),
+                              object_pairs_hook=unique_hook_object)
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"{src}: {exc}") from exc
+        if not isinstance(data, dict) or set(data) != {"hooks"}:
+            continue
+        hooks = data["hooks"]
+        if not isinstance(hooks, list) or not hooks:
+            continue
+        setup = hooks[0]
+        if not (isinstance(setup, dict)
+                and set(setup) == {"event", "command", "description"}
+                and setup["event"] == "post_install"
+                and setup["command"] == "bash scripts/setup.sh"
+                and isinstance(setup["description"], str)):
+            continue
+        if len(hooks) != 1:
+            if len(hooks) != 2 or src.parent.parent.name != "atlas":
+                continue
+            atlas = hooks[1]
+            if not (isinstance(atlas, dict)
+                    and set(atlas) == {"event", "tool", "description", "prompt"}
+                    and atlas["event"] == "PostToolUse"
+                    and atlas["tool"] == "Agent"
+                    and isinstance(atlas["description"], str)
+                    and isinstance(atlas["prompt"], str)):
+                continue
+
+        dest = src.with_name("post-install.upstream.json")
+        if dest.is_symlink() or (dest.exists() and not dest.is_file()):
+            raise SystemExit(f"{dest}: unsafe archive destination")
+        if dest.exists():
+            if dest.read_bytes() != src.read_bytes():
+                raise SystemExit(f"{dest}: conflicting upstream hook metadata")
+            moves.append((src, None))
+        else:
+            moves.append((src, dest))
+    return moves
+
+
 def apply(vendor: Path, check=False):
     if not vendor.is_dir():
         raise SystemExit(f"vendor directory not found: {vendor}")
@@ -237,6 +295,13 @@ def apply(vendor: Path, check=False):
         if claude_move[1] is not None:
             planned.append(claude_move[1])
 
+    hook_moves = legacy_team_hook_moves(vendor)
+    stats["legacy_hooks"] = len(hook_moves)
+    for src, dest in hook_moves:
+        planned.append(src)
+        if dest is not None:
+            planned.append(dest)
+
     if check:
         if planned:
             print("would change:")
@@ -258,6 +323,11 @@ def apply(vendor: Path, check=False):
         else:
             dest.parent.mkdir(parents=True, exist_ok=True)
             src.replace(dest)
+    for src, dest in hook_moves:
+        if dest is None:
+            src.unlink()
+        else:
+            src.replace(dest)
     summarize(stats, written=len(planned))
     return 0
 
@@ -274,7 +344,8 @@ def summarize(stats, *, check=False, clean=False, written=None):
         f"{stats['versioned']} version sync(s), "
         f"stripped type from {stats['catalog_type']} catalog entries "
         f"and {stats['plugin_type']} plugin.json files, "
-        f"{stats['claude_md']} CLAUDE.md relocate(s)"
+        f"{stats['claude_md']} CLAUDE.md relocate(s), "
+        f"{stats['legacy_hooks']} legacy hook archive(s)"
         + (f", {written} file(s) written" if written is not None else "")
     )
 

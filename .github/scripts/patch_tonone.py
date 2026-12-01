@@ -10,8 +10,7 @@ Patches (see vendor/tonone/LOXIHART-PATCHES.md):
   5. Move a plugin-root CLAUDE.md to docs/CLAUDE.md. --strict treats the
      "CLAUDE.md at the plugin root is not loaded as project context"
      warning as an error.
-
-  6. Archive known unsupported legacy team hooks without executing them.
+  6. Archive the known unsupported legacy team hooks without executing them.
 
 Usage:
   python3 .github/scripts/patch_tonone.py apply

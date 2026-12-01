@@ -11,7 +11,7 @@ Full-system audit across all 11 engineering pattern phases. Use before productio
 System / Feature: ___________________________
 Auditor: ____________________________________
 Date: _______________________________________
-Lane: [ ] LOXIHART  [ ] PERSONAL  [ ] FREELANCE
+Lane: [ ] INT  [ ] PERSONAL  [ ] FREELANCE
 Audit Type: [ ] Pre-launch  [ ] Quarterly  [ ] Post-incident  [ ] Architecture change
 ```
 

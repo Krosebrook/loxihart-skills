@@ -20,7 +20,7 @@ Kyle Rosebrook / Abstrekkt brand voice. Every script must conform. Apply before 
 - Hype phrases (see banned list below)
 - Rhetorical questions as openers ("Have you ever wondered...?")
 - Passive voice ("mistakes were made", "this can be seen as...")
-- Reference Loxihart or any employer context
+- Reference INT or any employer context
 - Co-founder framing — Kyle is solo founder under Abstrekkt
 - ChaosClubCo references — retired brand, absorbed by Abstrekkt June 2026
 - Reference CCA-F exam directly — encode as "Anthropic-certified" only if referenced, and only after July 20, 2026

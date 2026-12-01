@@ -38,7 +38,7 @@ Use this structure when speccing components for engineering handoff.
 #### Typography
 
 > Font family depends on brand profile — see `managing-design-briefs`.
-> Loxihart: Space Grotesk (headings/labels) + Inter (body/helper). FlashFusion v3: Instrument Serif (headings, 400 only) + Geist (body) + Geist Mono (code). ⚠ Deprecated FF v2 fonts: Poppins, Inter, JetBrains Mono — do not specify.
+> INT: Space Grotesk (headings/labels) + Inter (body/helper). Loxihart v3: Instrument Serif (headings, 400 only) + Geist (body) + Geist Mono (code). ⚠ Deprecated Loxihart v2 fonts: Poppins, Inter, JetBrains Mono — do not specify.
 
 | Element | Font | Size | Weight | Line Height | Color |
 |---|---|---|---|---|---|
@@ -50,8 +50,8 @@ Use this structure when speccing components for engineering handoff.
 #### Colors
 
 > Pull actual hex values from `managing-design-briefs` for your active profile.
-> Loxihart: electric violet `#7C3AED` primary, void surface background, Space Grotesk headings.
-> FlashFusion: neon-glass purple primary, dark-mode surface. Never hardcode generic blue/red/gray.
+> INT: electric violet `#7C3AED` primary, void surface background, Space Grotesk headings.
+> Loxihart: neon-glass purple primary, dark-mode surface. Never hardcode generic blue/red/gray.
 
 | Role | Light mode | Dark mode | Token |
 |---|---|---|---|

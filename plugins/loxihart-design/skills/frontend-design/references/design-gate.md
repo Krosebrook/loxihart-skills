@@ -13,8 +13,8 @@ Ask these in order. Extract answers from conversation context if already provide
 
 **1. Profile**
 Which brand profile does this belong to?
-- `Loxihart` → enterprise tooling, internal tools, admin dashboards
-- `FlashFusion` → product marketing, creator tools, public-facing
+- `INT` → enterprise tooling, internal tools, admin dashboards
+- `Loxihart` → product marketing, creator tools, public-facing
 - `Custom` → define tokens inline (ask for: background, accent, font, border radius)
 
 **2. Component type and exact context**
@@ -43,7 +43,7 @@ Ask about: hover, focus, disabled, partial data, first-time user.
 
 All five must be true before generating:
 
-- [ ] Profile confirmed (Loxihart, FlashFusion, or custom tokens defined)
+- [ ] Profile confirmed (INT, Loxihart, or custom tokens defined)
 - [ ] Component described with enough specificity to constrain layout
 - [ ] One named differentiation decision exists
 - [ ] State inventory confirmed

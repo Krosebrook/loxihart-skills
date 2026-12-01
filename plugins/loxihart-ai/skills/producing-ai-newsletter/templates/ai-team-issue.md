@@ -9,9 +9,9 @@ Every hidden gem feature must appear in its designated position.
 
 ```
 > THE PROMPT
-by Loxihart · Your weekly AI intelligence brief
+by INT · Your weekly AI intelligence brief
 Week [N] — [Full Date]  |  AI Team
-Competitive intelligence, architecture patterns, and strategic positioning for Loxihart's AI practice.
+Competitive intelligence, architecture patterns, and strategic positioning for INT's AI practice.
 ⏱ Reading time: ~5 minutes
 ```
 
@@ -52,7 +52,7 @@ Top 3–5 developments with full competitive analysis. For each:
 - **What happened** (factual, sourced)
 - **The strategic read** (what this signals — take a position, don't hedge)
 - **Vendor strategy analysis** (why the company made this move)
-- **Loxihart positioning impact** (specific, named implications for InVelo, HumanX, client work)
+- **INT positioning impact** (specific, named implications for InVelo, HumanX, client work)
 
 Every story gets an opinionated read. "It remains to be seen" is not allowed here.
 "The strategic read: Anthropic made a calculated bet that public trust > government revenue."
@@ -93,7 +93,7 @@ Funding rounds, M&A, adoption data, analyst reports. Hard numbers sourced. Signa
 - Analyst takes: paraphrase with source
 - M&A: acquisitions, talent moves, strategic hires
 
-**Filter:** Only include signals that affect Loxihart's competitive position, InVelo pricing,
+**Filter:** Only include signals that affect INT's competitive position, InVelo pricing,
 or client conversations. Skip noise.
 
 ## Section 4: Agentic AI & Architecture (~150 words)
@@ -104,7 +104,7 @@ case studies.
 - MCP ecosystem updates (new servers, protocol changes, security patches)
 - Agent framework developments (task horizons, computer use, tool use patterns)
 - Architecture patterns worth adopting or testing
-- Production case studies relevant to Loxihart's delivery model
+- Production case studies relevant to INT's delivery model
 
 **InVelo lens:** Frame architecture patterns as delivery model implications.
 
@@ -117,7 +117,7 @@ Strategic, quotable, suitable for Kyle's LinkedIn or a client meeting opener.
 > the #1 app in America. 900 competitors' employees signed letters supporting them. The
 > safety-as-growth thesis just got its first empirical proof point."
 
-## Section 5: Loxihart Positioning & Actions (~150 words)
+## Section 5: INT Positioning & Actions (~150 words)
 
 How this week's news affects InVelo pricing, HumanX prep, client engagements, and
 platform strategy. Named action items with owners.
@@ -173,7 +173,7 @@ top story. One per issue. Never skip. This is the highest-retention feature in T
 
 ```
 — Kyle Rosebrook
-Staff Engineer & AI SME | InVelo Lead | Loxihart Inc.
+Staff Engineer & AI SME | InVelo Lead | INT
 Teams: krosebrook | Signal: available on request
 ```
 
@@ -191,9 +191,9 @@ full Enterprise Market Data, extended Strategic Implications)
 - [ ] Are strategic reads opinionated and defensible? (No "it remains to be seen")
 - [ ] Is the benchmark table complete with all frontier models?
 - [ ] Are pricing implications quantified where possible?
-- [ ] Do Loxihart Positioning actions have named owners?
+- [ ] Do INT Positioning actions have named owners?
 - [ ] Is there competitive intel that couldn't be found in a generic AI newsletter?
 - [ ] Would this edition make Kyle smarter in a client meeting tomorrow?
 - [ ] Is the Radar section forward-looking, not retrospective?
 - [ ] Is the Free This Week deliverable strategic-grade, not generic?
-- [ ] Does the header say "The Prompt by Loxihart" — not "LLM Weekly"?
+- [ ] Does the header say "The Prompt by INT" — not "LLM Weekly"?

@@ -9,9 +9,9 @@ Every hidden gem feature must appear in its designated position.
 
 ```
 > THE PROMPT
-by Loxihart · Your weekly AI intelligence brief
+by INT · Your weekly AI intelligence brief
 Week [N] — [Full Date, e.g., March 10, 2026]
-What happened in AI this week — and what it means for Loxihart Inc.
+What happened in AI this week — and what it means for INT
 ⏱ Reading time: ~2 minutes
 ```
 
@@ -47,13 +47,13 @@ week's developments. This is the trust-building feature. Source from the continu
 ## Section 1: The Big Picture (~50 words)
 
 1–2 sentences. The entire newsletter in miniature. A leader who reads only this walks away
-informed. "This week, [major thing] happened. For Loxihart, it means [specific implication]."
+informed. "This week, [major thing] happened. For INT, it means [specific implication]."
 
 ## Section 2: What Changed (~250 words)
 
 2–3 developments in plain English. For each:
 - **What happened** (1–2 sentences, zero jargon)
-- **Why it matters to Loxihart** (1 sentence)
+- **Why it matters to INT** (1 sentence)
 - **What you need to do** (usually "Nothing" — but say it explicitly)
 
 **Writing rules:**
@@ -89,9 +89,9 @@ closely and will update you if anything changes." Check continuity log for consi
 > **Did You Know?** Claude can now process the equivalent of about 2,000 pages of text in
 > a single conversation — roughly the complete works of Shakespeare, twice.
 
-## Section 4: What Loxihart Is Doing (~50 words)
+## Section 4: What INT Is Doing (~50 words)
 
-1–2 bullets on actions Kyle/team are taking. Makes Loxihart feel proactive, not reactive.
+1–2 bullets on actions Kyle/team are taking. Makes INT feel proactive, not reactive.
 
 ## Section 5: Coming Up (~50 words)
 
@@ -157,7 +157,7 @@ Monthly: ~1200 words (expanded sections, same structure + monthly blueprint addi
 - [ ] Is every stat in plain English with a comparison?
 - [ ] Do the client talking points sound natural spoken aloud?
 - [ ] Is there anything that would make a non-technical reader feel stupid? (Remove it)
-- [ ] Does "What Loxihart Is Doing" make the company sound proactive?
+- [ ] Does "What INT Is Doing" make the company sound proactive?
 - [ ] Is the reading time estimate accurate?
 - [ ] Is the Free This Week prompt genuinely usable, not generic?
-- [ ] Does the header say "The Prompt by Loxihart" — not "LLM Weekly" or "State of LLMs"?
+- [ ] Does the header say "The Prompt by INT" — not "LLM Weekly" or "State of LLMs"?

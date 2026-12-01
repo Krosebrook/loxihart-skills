@@ -8,7 +8,7 @@ Fill every field. "TBD" is not acceptable — if you don't know, note why and fl
 ```markdown
 # [Project Name] — Design Brief
 **Version:** 1.0
-**Profile:** Loxihart | FlashFusion  ← delete the one that doesn't apply
+**Profile:** INT | Loxihart  ← delete the one that doesn't apply
 **Date:** [YYYY-MM-DD]
 
 ---
@@ -16,7 +16,7 @@ Fill every field. "TBD" is not acceptable — if you don't know, note why and fl
 ## Component Identity
 
 **What this is (exact):**
-[Not "a dashboard" — "a real-time ticket status panel for Loxihart's MSP help desk showing open /
+[Not "a dashboard" — "a real-time ticket status panel for INT's MSP help desk showing open /
 in-progress / resolved counts with drill-down by client and escalation path."]
 
 **Where it lives:**
@@ -31,8 +31,8 @@ in-progress / resolved counts with drill-down by client and escalation path."]
 
 **Accent:**
 [Exact hex or HSL — never a color name]
-- Loxihart: `hsl(262, 83%, 68%)`
-- FlashFusion: `#8B5CF6` base / `#A855F7` highlight
+- INT: `hsl(262, 83%, 68%)`
+- Loxihart: `#8B5CF6` base / `#A855F7` highlight
 
 **Typography:**
 - Heading: [font name + weight]
@@ -44,8 +44,8 @@ in-progress / resolved counts with drill-down by client and escalation path."]
 [Primary background hex — pull from profile token file]
 
 **Cards:**
-- Loxihart: Flat, `bg #111118`, 1px border `#2a2a38`, no blur
-- FlashFusion: Semi-transparent + `backdrop-filter: blur(12px)`, rgba border
+- INT: Flat, `bg #111118`, 1px border `#2a2a38`, no blur
+- Loxihart: Semi-transparent + `backdrop-filter: blur(12px)`, rgba border
 
 ---
 

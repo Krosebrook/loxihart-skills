@@ -13,7 +13,7 @@ description: >
   I keep staring at a blank page, I don't know where to begin,
   perfectionism is blocking me, or any signal that pressure is preventing
   forward motion. PERSONAL lane: memoir, writing, planning, personal
-  decisions. Also valid for FlashFusion content and Loxihart internal docs
+  decisions. Also valid for Loxihart content and INT internal docs
   when stuck. NOT for active engineering builds — use
   sparc-methodology-coach instead.
 ---
@@ -89,7 +89,7 @@ Don't make a real plan. Just dump everything that's in your head about
 ```
 
 ### IDEAS MODE
-Target: FlashFusion content, newsletter angles, workshop concepts
+Target: Loxihart content, newsletter angles, workshop concepts
 
 System behavior:
 - Include ideas that are too obvious. Include ideas that make no sense.
@@ -152,10 +152,10 @@ does NOT apply.
 
 **Should trigger:**
 1. "I've been staring at the opening of my memoir chapter for two hours."
-2. "I keep avoiding planning Q3 content for FlashFusion. Unblock me."
+2. "I keep avoiding planning Q3 content for Loxihart. Unblock me."
 3. "What's the dumbest possible version of a newsletter angle about burnout?"
 4. "Fart prompt — I'm stuck on this parenting decision."
-5. "I can't start this Loxihart runbook. Just give me something bad."
+5. "I can't start this INT runbook. Just give me something bad."
 
 **Should NOT trigger:**
 1. "Build the Fusion AI agent orchestration layer." → sparc-methodology-coach

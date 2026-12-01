@@ -103,7 +103,7 @@ ComponentName/
 - Tier 2: Semantic (contextual — `color-primary: {blue-500}`)
 - Tier 3: Component (specific — `button-bg: {color-primary}`)
 
-> **Color space note:** Define primitive tokens in OKLCH for new systems — perceptually uniform lightness produces consistent palette steps and smooth gradients. Keep hex fallbacks for browser compatibility. Existing locked brand profiles (FlashFusion v3, Loxihart) stay in hex — OKLCH is for new token authoring only.
+> **Color space note:** Define primitive tokens in OKLCH for new systems — perceptually uniform lightness produces consistent palette steps and smooth gradients. Keep hex fallbacks for browser compatibility. Existing locked brand profiles (Loxihart v3, INT) stay in hex — OKLCH is for new token authoring only.
 
 **Quality gates for v1.0:**
 - [ ] 20+ components documented

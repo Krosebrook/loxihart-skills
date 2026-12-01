@@ -79,7 +79,7 @@ See `references/color-and-grid.md`.
 - Format: `oklch(L% C H)` — L=lightness 0–100, C=chroma 0–0.4, H=hue 0–360
 - Browser support: Chrome 111+, Firefox 113+, Safari 15.4+ — include hex fallback for older targets
 - When to use: gradient generation, new token creation, perceptual contrast checks
-- When to keep hex: locked brand profiles (FlashFusion v3, Loxihart) — profiles are the execution SOT
+- When to keep hex: locked brand profiles (Loxihart v3, INT) — profiles are the execution SOT
 
 **Grid:** 8-point spatial system. 12-column layout. Every spacing value is a multiple of 8.
 Exceptions require written justification. See `references/layout-composition.md`.

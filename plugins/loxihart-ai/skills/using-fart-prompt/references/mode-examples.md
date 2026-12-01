@@ -19,7 +19,7 @@ what the fart output should look like vs. what to avoid.
 
 ## PLANNING MODE
 
-**Stuck input:** "I need to plan Q3 FlashFusion content."
+**Stuck input:** "I need to plan Q3 Loxihart content."
 
 **BAD fart output (too structured):**
 > "Here's a strategic content plan for Q3: 1. Establish themes. 2. Map to audience segments. 3. Build a content calendar."
@@ -31,7 +31,7 @@ what the fart output should look like vs. what to avoid.
 
 ## IDEAS MODE
 
-**Stuck input:** "Newsletter angles about AI burnout for FlashFusion readers."
+**Stuck input:** "Newsletter angles about AI burnout for Loxihart readers."
 
 **BAD fart output:**
 > "Here are 5 thoughtful angles on AI burnout: the productivity paradox, tool fatigue, the always-on problem..."
@@ -43,10 +43,10 @@ what the fart output should look like vs. what to avoid.
 
 ## PERSONAL MODE
 
-**Stuck input:** "I can't decide whether to push the Loxihart runbook forward or focus on FlashFusion this week."
+**Stuck input:** "I can't decide whether to push the INT runbook forward or focus on Loxihart this week."
 
 **BAD fart output:**
 > "Let me help you think through this decision systematically. Consider your priorities, timelines, and stakeholder expectations..."
 
 **GOOD fart output:**
-> "You're going to do FlashFusion but feel guilty about Loxihart. Or you'll do Loxihart and resent it. The runbook isn't going anywhere. FlashFusion is the thing you actually want to work on. You already know the answer. What's actually stopping you?"
+> "You're going to do Loxihart but feel guilty about INT. Or you'll do INT and resent it. The runbook isn't going anywhere. Loxihart is the thing you actually want to work on. You already know the answer. What's actually stopping you?"

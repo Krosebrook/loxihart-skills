@@ -19,10 +19,12 @@ project instructions (updated Jul 7 2026), corroborated across project docs.
 
 ## Lane map
 
-- **Personal / Abstrekkt (this skill):** Load-Bearing, FlashFusion, Abstrekkt
+- **Personal / Abstrekkt (this skill):** Load-Bearing, Loxihart, Abstrekkt
   content. Self-initiated. This is where the series lives.
-- **Day job / LOXIHART:** absolute separation. Never referenced here in any framing.
-  Loxihart content has its own skills.
+- **Day job / INT:** INT material may be reused and rebranded as Loxihart
+  content, but the employer is never named in published copy (see the
+  employer row above) and INT systems and data are never connected here.
+  INT-facing content has its own skills.
 - **Memoir ("Tax the Damage" / "Construction, Not Recovery"):** protected,
   separate voice register. Never cross-pollinate into Load-Bearing.
 
@@ -37,4 +39,4 @@ project instructions (updated Jul 7 2026), corroborated across project docs.
 
 If a post describes a real incident at the employer, redacting the name does not
 make it safe — the lane separation is on the *event*, not the label. Gate it,
-confirm the context (day-job vs FlashFusion/client), and cut if day-job-adjacent.
+confirm the context (day-job vs Loxihart/client), and cut if day-job-adjacent.

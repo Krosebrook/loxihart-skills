@@ -4,7 +4,7 @@ version: "1.1.1"
 description: >
   Connects Otter.ai (transcription), Granola (structured meeting notes), and
   Mem (knowledge storage) into a unified meeting intelligence workflow for
-  Loxihart and FlashFusion. Routes each meeting to the right capture tool, runs a
+  INT and Loxihart. Routes each meeting to the right capture tool, runs a
   post-meeting processing protocol within 24 hours, and stores distilled
   context where it can be retrieved. Use when the user mentions: meeting
   notes, capture this meeting, Otter, Granola, Mem, PKM, after a call, after
@@ -21,7 +21,7 @@ description: >
 | Otter.ai | ✅ Connected | Required — primary transcript source for long/recorded meetings (30+ min) | Live transcription, highlight capture, searchable audio archive |
 | Granola | ✅ Connected | Required — primary structured notes source for 1-on-1s and short meetings | AI-structured note generation, automatic meeting summary |
 | Mem | ✅ Connected | Required — distilled knowledge storage and retrieval | Semantic PKM storage; destination for three-item extract |
-| Notion | ✅ Connected | Required — project and client record routing destination | Structured record-keeping per meeting type (FlashFusion clients, Loxihart, workshops) |
+| Notion | ✅ Connected | Required — project and client record routing destination | Structured record-keeping per meeting type (Loxihart clients, INT, workshops) |
 
 <!-- ─────────────────────────────────────────────────────────────────────── -->
 
@@ -35,8 +35,8 @@ Distilled context lives in Mem. Nothing useful lives only in your head.
 ## Evals
 
 **Should trigger:**
-1. "I just got off a call with a FlashFusion client — help me process the notes"
-2. "Pull up what we decided in the last workshop I ran at Loxihart"
+1. "I just got off a call with a Loxihart client — help me process the notes"
+2. "Pull up what we decided in the last workshop I ran at INT"
 3. "Start Otter for this — it's going to be a long one"
 
 **Should NOT trigger:**
@@ -72,7 +72,7 @@ Full routing rationale in `references/tool-routing.md`.
 1. Determine tool (decision tree above)
 2. Start the tool before the meeting begins — not after
 3. Set a Mem reminder or calendar note: "Process [meeting name] by EOD"
-4. If FlashFusion client call: open the client's Notion record in another tab
+4. If Loxihart client call: open the client's Notion record in another tab
 
 ---
 
@@ -130,9 +130,9 @@ Mem gets the distilled version — what you'd tell someone if they asked "what c
 | Meeting type | Notion destination |
 |---|---|
 | FlashFusion client call | `FlashFusion/Clients/{{Name}}/Calls/` |
-| Loxihart internal meeting | Loxihart notes space |
+| INT internal meeting | INT notes space |
 | AI coaching conversation | Append to AI adoption coaching log |
-| Workshop (Loxihart or FlashFusion) | Session record in workshop folder |
+| Workshop (INT or Loxihart) | Session record in workshop folder |
 | Strategic/personal | Personal knowledge base |
 
 ---
@@ -142,7 +142,7 @@ Mem gets the distilled version — what you'd tell someone if they asked "what c
 When you need to recall something from a past meeting:
 
 1. **Mem first** — search by person name, topic, or date. Mem's semantic
-   search handles "what did we decide about the FlashFusion pricing call"
+   search handles "what did we decide about the Loxihart pricing call"
    better than keyword search.
 
 2. **Otter second** — if you need the verbatim quote or the exact moment

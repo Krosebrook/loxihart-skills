@@ -3,7 +3,7 @@
 Deployment options. Loaded when the task is about infrastructure, cost, or model
 choice. The architecture is stack-agnostic; AWS is the reference implementation.
 
-## Reference deployment (Loxihart MSP)
+## Reference deployment (INT MSP)
 
 - **Compute:** AWS Lambda (event-driven on the ITSM webhook).
 - **Generation:** AWS Bedrock. `[FILL: exact Bedrock model used in the reference deployment]`

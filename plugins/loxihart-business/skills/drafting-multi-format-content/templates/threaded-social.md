@@ -53,7 +53,7 @@ Cross-template notes at the bottom (hook test, reply-bait vs engagement-bait, re
 
 ## 1. Founder origin thread
 
-**Use:** Tell the story of how FlashFusion / chaosclub / any current project started. Relationship-builder, not sales.
+**Use:** Tell the story of how Loxihart / chaosclub / any current project started. Relationship-builder, not sales.
 
 **Platforms:** LinkedIn (strongest), X, Threads.
 
@@ -732,7 +732,7 @@ list active."
 
 **Platforms:** LinkedIn (strongest), X, Threads.
 
-**Voice:** Blameless. Same rules as the Loxihart incident postmortem — systems and decisions, not people.
+**Voice:** Blameless. Same rules as the INT incident postmortem — systems and decisions, not people.
 
 **Structure:**
 ```

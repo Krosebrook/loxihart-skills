@@ -1,7 +1,7 @@
 ---
 name: building-kb-pipelines
 description: >
-  Designs and operates FlashFusion's Zero-Admin KB Generation pipeline —
+  Designs and operates Loxihart's Zero-Admin KB Generation pipeline —
   automated ticket-to-article for MSP/ITSM environments. Use when scoping a KB
   automation engagement, designing the ticket-to-article pipeline, configuring
   article quality gates or draft review, choosing the deployment stack, or
@@ -14,14 +14,14 @@ allowed-tools: Read, Write
 compatible-with: claude-code, codex, openclaw
 metadata:
   version: "2.0.0"
-  track: flashfusion
+  track: loxihart
   type: procedure
 ---
 
 # Building KB Pipelines
 
-FlashFusion's Zero-Admin KB Generation service: ITSM tickets in, draft KB
-articles out, human reviews before publish. Reference deployment — Loxihart MSP,
+Loxihart's Zero-Admin KB Generation service: ITSM tickets in, draft KB
+articles out, human reviews before publish. Reference deployment — INT MSP,
 ~90-second generation, ~$1–5/month on AWS Lambda + Bedrock. Architecture is
 stack-agnostic. This SKILL.md drives the session; deep content lives in the
 reference files it routes to.
@@ -116,8 +116,8 @@ Before returning the scope:
 
 ## CLAIMS
 
-- Reference deployment (Loxihart MSP, ~90s generation, ~$1–5/mo on AWS Lambda + Bedrock) is carried forward from the original skill. [SOURCED — prior skill version]
-- Draft-mode-only publishing with mandatory human review is a FlashFusion service principle. [GENERATED]
+- Reference deployment (INT MSP, ~90s generation, ~$1–5/mo on AWS Lambda + Bedrock) is carried forward from the original skill. [SOURCED — prior skill version]
+- Draft-mode-only publishing with mandatory human review is a Loxihart service principle. [GENERATED]
 - Exact router scoring thresholds, the specific Bedrock model, and PII redaction implementation are not specified here and must be supplied per client. [GENERATED — see [FILL] markers]
 
 ## COUNTEREXAMPLE

@@ -7,8 +7,8 @@ End-to-end: intake → template → gates → adversarial critic → approve.
 ## Step 1 — Profile Confirmation
 
 Ask explicitly if not already stated:
-- `Loxihart` → enterprise tool, internal dashboard, MSP context, FreshService, any Loxihart tooling
-- `FlashFusion` → product marketing, creator tools, app.flashfusion.co, client-facing
+- `INT` → enterprise tool, internal dashboard, MSP context, FreshService, any INT tooling
+- `Loxihart` → product marketing, creator tools, app.flashfusion.co, client-facing
 
 If ambiguous: ask one clarifying question. Do not guess.
 
@@ -40,8 +40,8 @@ Ask about: hover, focus, disabled, partial data, first-time user, skeleton vs sp
 
 **4. Navigation model**
 Named pattern required + one-sentence justification:
-- Command palette (primary for Loxihart, power-user context)
-- Floating pill with blur (FlashFusion default)
+- Command palette (primary for INT, power-user context)
+- Floating pill with blur (Loxihart default)
 - Flat tab bar (max 4 tabs)
 - Sidebar (requires written justification — adds chrome, must earn it)
 - Bottom nav (mobile-primary only)
@@ -84,7 +84,7 @@ Output this before any generation begins:
 
 ```
 Brief approved.
-Profile: [Loxihart | FlashFusion]
+Profile: [INT | Loxihart]
 Component: [exact description]
 Differentiator: [one sentence]
 Nav model: [named pattern — justification]

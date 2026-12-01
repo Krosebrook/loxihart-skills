@@ -3,7 +3,7 @@ name: scripting-heygen-content
 version: "2.0.1"
 description: >
   Generates HeyGen avatar scripts and production prompts for Abstrekkt
-  and FlashFusion content. Three input modes: topic-first, bullet-first,
+  and Loxihart content. Three input modes: topic-first, bullet-first,
   or notes/research-first. Always outputs a paired script + production
   prompt block covering Look selection, Voice Director tags, B-roll
   suggestions, pacing notes, and credit estimate. Brand: Kyle Rosebrook
@@ -12,7 +12,7 @@ description: >
   Use when the user says: HeyGen script, write a script for HeyGen,
   generate an avatar script, script this for my avatar, video script,
   produce a HeyGen video, turn this into a HeyGen script, write a video
-  for FlashFusion, Abstrekkt video, talking head script, brand video
+  for Loxihart, Abstrekkt video, talking head script, brand video
   script, origin story video, explainer script, tutorial script for
   HeyGen, or any request to write a script for avatar delivery.
   Also activates on: topic → script, notes → video, bullets → video,
@@ -98,7 +98,7 @@ Full profile with banned phrase list and anchor sentences → `references/voice-
 - Short declarative sentences. One idea per sentence.
 - Earned authority: state what you did, not what you know.
 - No hype phrases. No rhetorical question openers.
-- No Loxihart/employer context. No co-founder framing. No ChaosClubCo.
+- No INT/employer context. No co-founder framing. No ChaosClubCo.
 
 **Tone calibration anchor:** "No hype. No gatekeeping. Just the work."
 
@@ -192,7 +192,7 @@ ASSUMPTIONS
 
 ### Should Trigger
 1. "Write me a 90-second HeyGen script about using AI for SOPs"
-2. "Script this for my avatar: I want to explain what FlashFusion does"
+2. "Script this for my avatar: I want to explain what Loxihart does"
 3. "Turn these bullets into a HeyGen script: [bullet list]"
 4. "I have a newsletter draft — turn it into a video for my channel"
 5. "Write a 60-second origin story video"
@@ -225,7 +225,7 @@ Run this checklist before outputting. Every box must clear.
 Do not generate output if:
 - No topic, bullets, or source material provided
 - User asks to reference CCA-F before July 20, 2026
-- User asks to include Loxihart, employer, or co-founder framing
+- User asks to include INT, employer, or co-founder framing
 - User asks to include ChaosClubCo branding (retired June 2026)
 - Script would exceed 500 words without explicit user override
 

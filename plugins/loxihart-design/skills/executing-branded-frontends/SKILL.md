@@ -1,6 +1,6 @@
 ---
 name: executing-branded-frontends
-description: "Executes production HTML and React artifacts from Loxihart or FlashFusion brand token profiles. Runs mandatory 5-question design gate and 4-gate anti-slop audit before every output. Use when the user mentions: build a dashboard, make a component, create an artifact, code this UI, HTML artifact, React component, Loxihart UI, FlashFusion component, brand tokens, design gate, anti-slop audit. Does NOT activate for general UI builds without a brand profile — use the public frontend-design skill instead."
+description: "Executes production HTML and React artifacts from INT or Loxihart brand token profiles. Runs mandatory 5-question design gate and 4-gate anti-slop audit before every output. Use when the user mentions: build a dashboard, make a component, create an artifact, code this UI, HTML artifact, React component, INT UI, Loxihart component, brand tokens, design gate, anti-slop audit. Does NOT activate for general UI builds without a brand profile — use the public frontend-design skill instead."
 metadata:
   version: "2.1.0"
 allowed-tools: "Read, Write"
@@ -30,8 +30,8 @@ Request arrives
   ├─ New artifact / component ──── Design gate → references/design-gate.md
   │                                 ↓
   │                              Which profile?
-  │                              ├─ Loxihart ──────── designs/Loxihart-tokens.md
-  │                              └─ FlashFusion ─ designs/FlashFusion-tokens.md
+  │                              ├─ INT ──────── designs/INT-tokens.md
+  │                              └─ Loxihart ─ designs/Loxihart-tokens.md
   │                                 ↓
   │                              Which output?
   │                              ├─ HTML artifact ── templates/html-artifact.html
@@ -58,8 +58,8 @@ No code is written until the gate is passed.
 
 ### Step 2 — Token Load
 Based on the confirmed profile:
+- INT → read `designs/INT-tokens.md`
 - Loxihart → read `designs/Loxihart-tokens.md`
-- FlashFusion → read `designs/FlashFusion-tokens.md`
 - Custom → extract tokens from the brief
 
 Apply tokens as CSS variables at `:root`. Never hardcode hex values in component styles.
@@ -134,10 +134,10 @@ Load only the relevant profile — never both simultaneously.
 
 | Profile | Token file | Aesthetic summary |
 |---|---|---|
-| Loxihart | `designs/Loxihart-tokens.md` | Void surface, electric violet, Space Grotesk + Inter, flat cards, dense enterprise |
-| FlashFusion | `designs/FlashFusion-tokens.md` | Void-dark (#0B0B14), semi-transparent blur(12px) cards, Instrument Serif + Geist + Geist Mono, violet/magenta/cyan gradient |
+| INT | `designs/INT-tokens.md` | Void surface, electric violet, Space Grotesk + Inter, flat cards, dense enterprise |
+| Loxihart | `designs/Loxihart-tokens.md` | Void-dark (#0B0B14), semi-transparent blur(12px) cards, Instrument Serif + Geist + Geist Mono, violet/magenta/cyan gradient |
 
-> ⚠ Deprecated FF tokens (v2 → do not use): Poppins as heading, JetBrains Mono, Instrument Sans,
+> ⚠ Deprecated Loxihart tokens (v2 → do not use): Poppins as heading, JetBrains Mono, Instrument Sans,
 > flat black cards, #0F0618/#1A0B2E surfaces, #F472B6 magenta, 90deg gradient.
 
 **Cross-profile isolation is mandatory.**

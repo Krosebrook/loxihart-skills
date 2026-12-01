@@ -1,7 +1,7 @@
 /**
  * FRONTEND-DESIGN SKILL — REACT ARTIFACT TEMPLATE
  * =================================================
- * Profile:        [Loxihart | FlashFusion | Custom]
+ * Profile:        [INT | Loxihart | Custom]
  * Component:      [component name]
  * Differentiator: [the one design decision that makes this memorable]
  * States:         [empty, loading, error, success, ...]
@@ -21,8 +21,8 @@ import { useState, useEffect, useCallback } from "react";
 // =====================================================
 const tokens = {
   // Paste relevant token values here for JS-driven styles
-  // Example: accentPrimary: '#A855F7'  (FlashFusion)
-  //          accent: 'hsl(262, 83%, 68%)'  (Loxihart)
+  // Example: accentPrimary: '#A855F7'  (Loxihart)
+  //          accent: 'hsl(262, 83%, 68%)'  (INT)
 };
 
 // =====================================================
@@ -34,8 +34,8 @@ const FontLoader = () => (
   <>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-    {/* Loxihart:         Space Grotesk:700 + Inter:400;500 */}
-    {/* FlashFusion: Instrument Serif (400) + Geist (400/500) + Geist Mono (400)   */}
+    {/* INT:         Space Grotesk:700 + Inter:400;500 */}
+    {/* Loxihart: Instrument Serif (400) + Geist (400/500) + Geist Mono (400)   */}
     <link href="[FONT_URL]" rel="stylesheet" />
   </>
 );

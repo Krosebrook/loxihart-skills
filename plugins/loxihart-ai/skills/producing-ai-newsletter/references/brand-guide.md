@@ -5,11 +5,11 @@
 | Field | Value |
 |-------|-------|
 | **Name** | The Prompt |
-| **Tagline** | by Loxihart · Your weekly AI intelligence brief |
+| **Tagline** | by INT · Your weekly AI intelligence brief |
 | **Visual signature** | `> THE PROMPT█` — terminal prompt `>` + blinking block cursor |
 | **Design concept** | Terminal/code aesthetic. The `>` is the universal "something is about to happen in AI" symbol. The blinking cursor signals the next output is coming — this is it. |
 
-## Loxihart Brand Colors
+## INT Brand Colors
 
 | Color | Name | Hex | Usage |
 |-------|------|-----|-------|
@@ -38,7 +38,7 @@ The header uses a terminal prompt metaphor:
 ```
 [orange left bar] > THE PROMPT█  [blinking cursor]
                   ─────────────────────────────────
-                  by Loxihart • Your weekly AI intelligence brief
+                  by INT • Your weekly AI intelligence brief
 
                   WEEK [N]  ·  [DATE]
 
@@ -61,9 +61,9 @@ Key elements:
 
 | Tier | Subtitle |
 |------|----------|
-| Non-Tech (All Staff) | What happened in AI this week — and what it means for Loxihart Inc. |
+| Non-Tech (All Staff) | What happened in AI this week — and what it means for INT |
 | Tech Department | Tools, APIs, benchmarks, and action items for engineering and service desk. |
-| AI Team | Competitive intelligence, architecture patterns, and strategic positioning for Loxihart's AI practice. |
+| AI Team | Competitive intelligence, architecture patterns, and strategic positioning for INT's AI practice. |
 
 ### Per-Format Header Implementation
 
@@ -118,8 +118,8 @@ feature — it turns the newsletter from a read into a tool.
 
 ### 5. Source Citations with Clickable Links 🔗
 - **Format:** Inline hyperlinks in body text. For contentious claims: `(Source: [Publication](URL), [Date])`
-- **Rules:** Every factual claim needs a source. No exceptions. Internal Loxihart knowledge:
-  note `(Source: Loxihart internal)`.
+- **Rules:** Every factual claim needs a source. No exceptions. Internal INT knowledge:
+  note `(Source: INT internal)`.
 - **HTML:** `<a>` tags with `target="_blank"`
 - **DOCX:** Hyperlinked text
 - **Teams:** `[text](URL)` markdown
@@ -216,14 +216,14 @@ feature — it turns the newsletter from a read into a tool.
 - **Callout boxes:** Table cells with colored left borders (no native callout in docx)
 - **Tables:** Header row in Eclipse background with white text. Alternating Light Gray rows.
 - **Horizontal rules:** Meteor orange (`#E2690E`) line between major sections
-- **Footer:** "Kyle Rosebrook | Staff Engineer & AI SME | Loxihart Inc." + page number
+- **Footer:** "Kyle Rosebrook | Staff Engineer & AI SME | INT" + page number
 
 ## Voice Reference — Kyle's Newsletter Voice
 
 Extracted from Q1 Catch-Up and Week 10 example editions:
 
 **Non-Tech voice:**
-- First person plural for Loxihart ("Our Claude-first strategy...")
+- First person plural for INT ("Our Claude-first strategy...")
 - Direct address to reader ("Here is the bottom line")
 - Explains without condescending ("Think of it as...")
 - Takes ownership of clarity ("If something was unclear, that is my fault")

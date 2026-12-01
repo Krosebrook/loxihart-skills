@@ -38,16 +38,16 @@ executing-branded-frontends/
 │   └── react-component.jsx           ← base React JSX Claude artifact
 │
 ├── designs/
-│   ├── Loxihart-tokens.md                  ← Loxihart brand CSS variables + components
-│   └── FlashFusion-tokens.md          ← FlashFusion brand CSS variables + components
+│   ├── INT-tokens.md                  ← INT brand CSS variables + components
+│   └── Loxihart-tokens.md          ← Loxihart brand CSS variables + components
 │
 ├── workflows/
 │   ├── new-artifact.md               ← step-by-step: gate → tokens → code → audit
 │   └── anti-slop-audit.md            ← 4-gate quality check before delivery
 │
 └── examples/
-    ├── Loxihart-dashboard.html            ← ticket status panel (HTML artifact)
-    └── FlashFusion-card.jsx          ← feature cards (React artifact)
+    ├── INT-dashboard.html            ← ticket status panel (HTML artifact)
+    └── Loxihart-card.jsx          ← feature cards (React artifact)
 ```
 
 ---
@@ -56,8 +56,8 @@ executing-branded-frontends/
 
 | Profile | File | Aesthetic |
 |---|---|---|
-| Loxihart | `designs/Loxihart-tokens.md` | Void surface, electric violet accent, Space Grotesk, dense enterprise |
-| FlashFusion | `designs/FlashFusion-tokens.md` | Void-dark, blur(12px) cards, Instrument Serif + Geist + Geist Mono |
+| INT | `designs/INT-tokens.md` | Void surface, electric violet accent, Space Grotesk, dense enterprise |
+| Loxihart | `designs/Loxihart-tokens.md` | Void-dark, blur(12px) cards, Instrument Serif + Geist + Geist Mono |
 
 Profiles are mutually exclusive. Never mix tokens between profiles in a single output.
 

@@ -28,6 +28,8 @@ jobs:
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: Tonone patch regression tests
+        run: python3 -m unittest discover -s .github/scripts -p test_patch_tonone.py
       - name: Vendored tonone patches
         run: python3 .github/scripts/patch_tonone.py --check
 

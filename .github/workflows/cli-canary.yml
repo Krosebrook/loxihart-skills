@@ -1,0 +1,70 @@
+name: cli-canary
+
+# Weekly early warning: run the same strict validation as CI against the newest
+# Claude Code CLI release. CI itself uses the version pinned in
+# .github/claude-code-version, so a new validation rule shows up here first
+# instead of breaking main. This workflow never blocks a merge.
+#
+# Red run: the latest CLI rejects something. Fix it (for vendor/tonone, add a
+# numbered patch to .github/scripts/patch_tonone.py) before bumping the pin.
+# Green run with a newer version: bump .github/claude-code-version in a PR.
+
+on:
+  schedule:
+    # Monday 14:00 UTC, an hour before sync-tonone.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install latest Claude Code CLI
+        id: cli
+        run: |
+          bash .github/scripts/install_claude_cli.sh latest
+          echo "latest=$(claude --version | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          echo "pinned=$(tr -d '[:space:]' < .github/claude-code-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Vendored tonone patches
+        run: python3 .github/scripts/patch_tonone.py --check
+
+      - name: claude plugin validate --strict (latest CLI)
+        id: validate
+        run: bash .github/scripts/validate_plugins.sh
+
+      - name: Summary
+        if: always()
+        env:
+          LATEST: ${{ steps.cli.outputs.latest }}
+          PINNED: ${{ steps.cli.outputs.pinned }}
+          RESULT: ${{ steps.validate.outcome }}
+        run: |
+          {
+            echo "### Claude Code CLI canary"
+            echo ""
+            echo "- Pinned: \`${PINNED:-unknown}\`"
+            echo "- Latest: \`${LATEST:-unknown}\`"
+            echo "- Strict validation on latest: **${RESULT:-not run}**"
+            echo ""
+            if [ "$RESULT" = "success" ] && [ -n "$LATEST" ] && [ "$LATEST" != "$PINNED" ]; then
+              echo "Safe to bump: set \`.github/claude-code-version\` to \`${LATEST}\` in a pull request."
+            elif [ "$RESULT" = "success" ]; then
+              echo "The pin is current."
+            else
+              echo "The latest CLI fails strict validation. Fix the reported rule before bumping the pin."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

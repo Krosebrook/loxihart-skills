@@ -16,10 +16,17 @@ Usage:
   python3 .github/scripts/patch_tonone.py apply
   python3 .github/scripts/patch_tonone.py --check
   python3 .github/scripts/patch_tonone.py sync [--ref TAG]
+  python3 .github/scripts/patch_tonone.py verify
+
+verify rebuilds the snapshot from the upstream commit pinned in
+vendor/tonone/.source.json, applies the patches, and fails if the committed
+tree differs. That catches hand edits under vendor/tonone: every change there
+has to come from a sync or from a numbered patch in this script.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -42,6 +49,8 @@ COPY_IGNORE = {".git", ".github", ".trunk", "node_modules", ".DS_Store"}
 GH_TREE = re.compile(r"^https://github\.com/[^/]+/[^/]+/tree/[^/]+/?(.*)$")
 TOP_TYPE_LINE = re.compile(r'(?m)^  "type": .*?(,?)\n')
 UA = "loxihart-skills-tonone-sync"
+# Rewritten on every sync (timestamp, file count), so verify does not compare it.
+VERIFY_IGNORE = {".source.json"}
 
 
 def dumps(obj, *, indent=2, ensure_ascii=False):
@@ -501,14 +510,83 @@ def sync(vendor: Path, ref: str | None):
         vendor.parent.mkdir(parents=True, exist_ok=True)
         replace_vendor(fetched, vendor)
     write_source_json(vendor, ref, sha)
+    # Emit before patching so the sync workflow can still name the branch and
+    # open a draft PR when a patch or strict validation fails.
+    emit_github_output(ref=ref, sha=sha)
     # apply may still edit marketplace / plugin.json; recount after
     rc = apply(vendor, check=False)
     if rc != 0:
         return rc
     write_source_json(vendor, ref, sha)
-    emit_github_output(ref=ref, sha=sha)
     print(f"synced {UPSTREAM_REPO}@{ref} ({sha[:12]}), {count_files(vendor)} files")
     return maybe_validate(vendor)
+
+
+def tree_files(root: Path) -> dict[str, Path]:
+    files = {}
+    for path in root.rglob("*"):
+        if path.is_file() or path.is_symlink():
+            rel = path.relative_to(root).as_posix()
+            if rel.split("/")[0] == ".git" or rel in VERIFY_IGNORE:
+                continue
+            files[rel] = path
+    return files
+
+
+def same_file(a: Path, b: Path) -> bool:
+    if a.is_symlink() or b.is_symlink():
+        return a.is_symlink() and b.is_symlink() and os.readlink(a) == os.readlink(b)
+    return a.read_bytes() == b.read_bytes()
+
+
+def diff_trees(expected: Path, actual: Path) -> dict[str, list[str]]:
+    """Compare two trees, ignoring VERIFY_IGNORE. Returns sorted relative paths."""
+    want = tree_files(expected)
+    have = tree_files(actual)
+    return {
+        "missing": sorted(set(want) - set(have)),
+        "extra": sorted(set(have) - set(want)),
+        "changed": sorted(r for r in set(want) & set(have) if not same_file(want[r], have[r])),
+    }
+
+
+def verify(vendor: Path) -> int:
+    source = vendor / ".source.json"
+    if not source.is_file():
+        raise SystemExit(f"missing {source}; run sync first")
+    pinned = load_json(source).get("synced_from", {})
+    sha = pinned.get("sha")
+    if not sha:
+        raise SystemExit(f"{source} has no synced_from.sha")
+    print(f"verifying {vendor} against {UPSTREAM_REPO}@{sha[:12]} plus patches")
+    with tempfile.TemporaryDirectory(prefix="tonone-verify-") as tmp:
+        fetched = Path(tmp) / "src"
+        got = fetch_upstream(sha, fetched)
+        if got != sha:
+            raise SystemExit(f"fetched {got}, expected {sha}")
+        rebuilt = Path(tmp) / "vendor"
+        rebuilt.mkdir()
+        for name in PRESERVE_NAMES:
+            if (vendor / name).is_file():
+                shutil.copy2(vendor / name, rebuilt / name)
+        replace_vendor(fetched, rebuilt)
+        with open(os.devnull, "w") as devnull, contextlib.redirect_stdout(devnull):
+            rc = apply(rebuilt, check=False)
+        if rc != 0:
+            raise SystemExit(f"patches failed on the rebuilt snapshot (exit {rc})")
+        drift = diff_trees(rebuilt, vendor)
+    if not any(drift.values()):
+        print("vendor/tonone matches upstream plus patches")
+        return 0
+    for kind, paths in drift.items():
+        for rel in paths:
+            print(f"::error file=vendor/tonone/{rel}::{kind}: not produced by sync + patch_tonone.py")
+    print(
+        "vendor/tonone was edited by hand. Revert those edits and add the change as a numbered "
+        "patch in .github/scripts/patch_tonone.py (with a test and a LOXIHART-PATCHES.md entry).",
+        file=sys.stderr,
+    )
+    return 1
 
 
 def main(argv=None):
@@ -517,8 +595,9 @@ def main(argv=None):
         "command",
         nargs="?",
         default="apply",
-        choices=["apply", "sync", "check"],
-        help="apply patches, check they are applied, or re-sync from upstream (default: apply)",
+        choices=["apply", "sync", "check", "verify"],
+        help="apply patches, check they are applied, re-sync from upstream, or verify the tree "
+        "matches upstream plus patches (default: apply)",
     )
     p.add_argument(
         "--check",
@@ -534,8 +613,12 @@ def main(argv=None):
         if args.ref:
             raise SystemExit("--ref is only valid with sync")
         return apply(vendor, check=True)
-    if args.check and command == "sync":
+    if args.check and command in ("sync", "verify"):
         raise SystemExit("--check is only valid with apply")
+    if command == "verify":
+        if args.ref:
+            raise SystemExit("--ref is only valid with sync")
+        return verify(vendor)
     if command == "sync":
         return sync(vendor, args.ref)
     return apply(vendor, check=False)

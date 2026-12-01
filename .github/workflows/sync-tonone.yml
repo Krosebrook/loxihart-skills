@@ -14,6 +14,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Pull requests opened with GITHUB_TOKEN do not trigger other workflows, so
+  # the job dispatches validate on the sync branch itself.
+  actions: write
 
 concurrency:
   group: sync-tonone
@@ -33,8 +36,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
+      - name: Install Claude Code CLI (pinned)
+        run: bash .github/scripts/install_claude_cli.sh
+
+      - name: Tonone patch regression tests
+        run: python3 -m unittest discover -s .github/scripts -p test_patch_tonone.py
 
       - name: Sync vendored tonone
         id: sync
@@ -46,18 +52,37 @@ jobs:
           if [ -n "${UPSTREAM_REF}" ]; then
             REF_ARGS=(--ref "${UPSTREAM_REF}")
           fi
+          # A failed patch or strict validation must not drop the new snapshot:
+          # record it, open the PR as a draft, and fail the run at the end.
+          set +e
           python3 .github/scripts/patch_tonone.py sync "${REF_ARGS[@]}"
+          RC=$?
+          set -e
+          echo "rc=${RC}" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request if the snapshot changed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SYNC_REF: ${{ steps.sync.outputs.ref }}
           SYNC_SHA: ${{ steps.sync.outputs.sha }}
+          SYNC_RC: ${{ steps.sync.outputs.rc }}
         run: |
           set -euo pipefail
           if [ -z "$(git status --porcelain -- vendor/tonone)" ]; then
             echo "No changes to vendor/tonone"
+            if [ "${SYNC_RC:-0}" != "0" ]; then
+              echo "::error::Sync failed before changing vendor/tonone (exit ${SYNC_RC}). See the sync step log."
+              exit 1
+            fi
             exit 0
+          fi
+          DRAFT_ARGS=()
+          FAILED_NOTE=""
+          if [ "${SYNC_RC:-0}" != "0" ]; then
+            DRAFT_ARGS=(--draft)
+            FAILED_NOTE="
+
+          > **Patching or \`claude plugin validate --strict\` failed on this snapshot.** Fix it in this pull request by adding a numbered patch to \`.github/scripts/patch_tonone.py\` (with a test and a \`LOXIHART-PATCHES.md\` entry), then run \`python3 .github/scripts/patch_tonone.py apply\`. Do not edit \`vendor/tonone\` by hand: the validate workflow's verify step rejects it."
           fi
 
           REF="${SYNC_REF:-upstream}"
@@ -89,7 +114,7 @@ jobs:
           - Patches in \`vendor/tonone/LOXIHART-PATCHES.md\` were re-applied by \`.github/scripts/patch_tonone.py\`.
           - Upstream \`LICENSE\` was kept. \`LOXIHART-PATCHES.md\` was preserved.
 
-          This pull request is not merged automatically. Please review and merge if the snapshot looks right."
+          This pull request is not merged automatically. Please review and merge if the snapshot looks right.${FAILED_NOTE}"
           # The lines above are indented by the YAML block; strip common indent for a clean PR body.
           BODY=$(printf '%s\n' "$BODY" | sed 's/^          //')
 
@@ -97,11 +122,22 @@ jobs:
           if gh pr list --head "$BRANCH" --json number --jq '.[0].number' | grep -q '[0-9]'; then
             echo "Updated existing pull request for ${BRANCH}"
             gh pr view "$BRANCH" --json url --jq .url
-          elif gh pr create --title "$MSG" --body "$BODY" --base main --head "$BRANCH"; then
+          elif gh pr create "${DRAFT_ARGS[@]}" --title "$MSG" --body "$BODY" --base main --head "$BRANCH"; then
             :
           else
             echo "::error::Failed to create the pull request. Enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', or open ${COMPARE}"
             echo "Branch pushed: ${BRANCH}"
             echo "Open a PR at: ${COMPARE}"
+            exit 1
+          fi
+
+          if gh workflow run validate.yml --ref "$BRANCH"; then
+            echo "Dispatched validate on ${BRANCH}"
+          else
+            echo "::warning::Could not dispatch validate on ${BRANCH}; run it from the Actions tab."
+          fi
+
+          if [ "${SYNC_RC:-0}" != "0" ]; then
+            echo "::error::Sync opened a draft PR, but patching or strict validation failed (exit ${SYNC_RC})."
             exit 1
           fi

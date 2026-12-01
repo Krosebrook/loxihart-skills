@@ -31,6 +31,22 @@ That uses the latest GitHub release of `tonone-ai/tonone`. Pin a tag, branch, or
 python3 .github/scripts/patch_tonone.py sync --ref v1.17.2
 ```
 
-CI runs `python3 .github/scripts/patch_tonone.py --check` so a snapshot that is missing these patches fails. A weekly (and manual) workflow, `.github/workflows/sync-tonone.yml`, runs the same sync and opens a pull request when the snapshot changes. It does not merge automatically.
+A weekly (and manual) workflow, `.github/workflows/sync-tonone.yml`, runs the same sync and opens a pull request when the snapshot changes. It does not merge automatically. If a patch or strict validation fails on the new snapshot, it still opens the pull request, as a draft with a note, and the run goes red. Because pull requests opened by the workflow token do not trigger other workflows, it dispatches `validate` on the sync branch itself.
 
 The script is idempotent: `apply` on an already-patched tree writes nothing.
+
+## Maintenance rules
+
+1. **Never edit `vendor/tonone` by hand.** Every change comes from a sync or from a numbered patch in `.github/scripts/patch_tonone.py`. CI enforces this with `python3 .github/scripts/patch_tonone.py verify`, which rebuilds the snapshot from the upstream commit pinned in `.source.json`, applies the patches, and fails on any file that differs. `--check` only proves the patches are applied; `verify` also catches hand edits and stray files. This file and `.source.json` are the only exceptions.
+2. **A new patch needs three things in the same pull request:** the code in `patch_tonone.py` (idempotent, and listed in its docstring), a regression test in `.github/scripts/test_patch_tonone.py`, and a numbered entry above.
+3. **Upstream changes come in only through sync pull requests.** When one fails, fix it in that pull request with a new patch, not by editing the snapshot.
+4. **The Claude Code CLI is pinned** in `.github/claude-code-version` and installed by `.github/scripts/install_claude_cli.sh` in both `validate` and `sync-tonone`, so a new CLI release cannot change CI on its own. The weekly `cli-canary` workflow runs the same strict validation against the latest release, an hour before the sync. When it is green on a newer version, bump the pin in a pull request. When it is red, fix the rule it reports first.
+
+When CI fails on the vendored tree, reproduce it locally:
+
+```bash
+python3 -m unittest discover -s .github/scripts -p test_patch_tonone.py
+python3 .github/scripts/patch_tonone.py --check
+python3 .github/scripts/patch_tonone.py verify
+bash .github/scripts/validate_plugins.sh
+```

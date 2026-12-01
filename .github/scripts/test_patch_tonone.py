@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from patch_tonone import apply
+from patch_tonone import apply, diff_trees
 
 
 SETUP = {"event": "post_install", "command": "bash scripts/setup.sh", "description": "Setup"}
@@ -86,3 +86,35 @@ class LegacyTeamHooksTest(unittest.TestCase):
             apply(self.vendor)
         self.assertEqual(src.read_bytes(), original)
         self.assertFalse(src.with_name("post-install.upstream.json").exists())
+
+
+class DiffTreesTest(unittest.TestCase):
+    """verify relies on diff_trees to catch hand edits under vendor/tonone."""
+
+    def setUp(self) -> None:
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.expected = Path(tmp.name) / "expected"
+        self.actual = Path(tmp.name) / "actual"
+        for root in (self.expected, self.actual):
+            (root / "skills" / "a").mkdir(parents=True)
+            (root / "skills" / "a" / "SKILL.md").write_text("same\n", encoding="utf-8")
+
+    def test_identical_trees_have_no_drift(self) -> None:
+        self.assertEqual(diff_trees(self.expected, self.actual),
+                         {"missing": [], "extra": [], "changed": []})
+
+    def test_reports_changed_extra_and_missing(self) -> None:
+        (self.actual / "skills" / "a" / "SKILL.md").write_text("edited\n", encoding="utf-8")
+        (self.actual / "stray.txt").write_text("x", encoding="utf-8")
+        (self.expected / "gone.md").write_text("x", encoding="utf-8")
+        self.assertEqual(diff_trees(self.expected, self.actual), {
+            "missing": ["gone.md"], "extra": ["stray.txt"], "changed": ["skills/a/SKILL.md"]})
+
+    def test_source_json_and_git_dir_are_ignored(self) -> None:
+        (self.actual / ".source.json").write_text('{"last_sync": "now"}', encoding="utf-8")
+        (self.actual / ".git").mkdir()
+        (self.actual / ".git" / "HEAD").write_text("ref", encoding="utf-8")
+        self.assertEqual(diff_trees(self.expected, self.actual),
+                         {"missing": [], "extra": [], "changed": []})
+

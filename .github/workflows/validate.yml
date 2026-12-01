@@ -25,26 +25,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
+      # Pinned in .github/claude-code-version. The cli-canary workflow tries the latest release weekly.
+      - name: Install Claude Code CLI (pinned)
+        run: bash .github/scripts/install_claude_cli.sh
 
       - name: Tonone patch regression tests
         run: python3 -m unittest discover -s .github/scripts -p test_patch_tonone.py
+
       - name: Vendored tonone patches
         run: python3 .github/scripts/patch_tonone.py --check
 
+      - name: Vendored tonone matches upstream plus patches (no hand edits)
+        run: python3 .github/scripts/patch_tonone.py verify
+
       - name: claude plugin validate --strict
-        run: |
-          set -e
-          claude plugin validate --strict .
-          echo "::group::vendor/tonone"
-          claude plugin validate --strict vendor/tonone
-          echo "::endgroup::"
-          for p in plugins/*/; do
-            echo "::group::$p"
-            claude plugin validate --strict "$p"
-            echo "::endgroup::"
-          done
+        run: bash .github/scripts/validate_plugins.sh
 
       - name: Frontmatter and link check
         run: |

@@ -144,7 +144,7 @@ What do you need?
 | Smoke Tests | `personal/drive-automation/smoke_test.py` | End-to-end validation; 1 FAIL expected in degraded mode | ⚠ PARTIAL |
 | Drift Watcher | Embedded in `agent_council.py` | Detects files that moved or changed classification since last run | ✅ OPERATIONAL |
 
-**⚠ Lane rule:** Personal drive automation uses a **dedicated** Supabase project. Never route through `oorstbwcydxwiojrsoim` (Loxihart). Verify `.env` `SUPABASE_URL` before any Supabase op.
+**⚠ Lane rule:** Personal drive automation uses a **dedicated** Supabase project. Never route through `oorstbwcydxwiojrsoim` (INT). Verify `.env` `SUPABASE_URL` before any Supabase op.
 
 **⚠ Large-file rule:** Files >3KB (`agent_council.py` 22K, `chain1_drive_router.n8n.json` 32K, `supabase_migration.sql` 7.6K, `smoke_test.py` 7.9K) must be pushed via `git push` locally — Zapier's `github_create_or_update_file` times out above 3KB.
 
@@ -325,7 +325,7 @@ Before invoking the council on a real batch:
 1. **n8n MCP CONNECTION_ISSUE** — Chain 1 auto-trigger via MCP is unavailable.
    Use direct webhook curl or manual UI trigger at krosebrook.app.n8n.cloud.
    Chain 2, Supabase, Drive, and drift checks are unaffected.
-2. **Supabase lane isolation** — personal ≠ Loxihart (`oorstbwcydxwiojrsoim`).
+2. **Supabase lane isolation** — personal ≠ INT (`oorstbwcydxwiojrsoim`).
    Cross-contamination breaks audit trails.
 3. **RPM cap** — 10 crews × LLM calls. Default model: Haiku. Cap
    `ThreadPoolExecutor` at 5 workers.

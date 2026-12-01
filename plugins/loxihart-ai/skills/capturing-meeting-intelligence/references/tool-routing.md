@@ -10,8 +10,8 @@ would hurt more, then everything flows into Mem within 24 hours.
 
 | Meeting shape | Capture with | Why |
 |---|---|---|
-| Client discovery / workshop (FF) | Otter | Verbatim matters — quotes feed proposals and case studies; consent required |
-| Internal Loxihart sync / 1:1 | Granola | Decisions and actions matter; a transcript of a standup is noise |
+| Client discovery / workshop (Loxihart) | Otter | Verbatim matters — quotes feed proposals and case studies; consent required |
+| Internal INT sync / 1:1 | Granola | Decisions and actions matter; a transcript of a standup is noise |
 | Vendor demo / webinar | Otter | You'll want to re-check specific claims later |
 | Ad-hoc hallway / call with no capture running | Neither — voice-note or type 3 bullets immediately | Reconstruction beats nothing; label it as reconstructed |
 | Anything where recording wasn't consented | Granola (notes only) | Transcription without consent is off the table, full stop |
@@ -29,5 +29,5 @@ would hurt more, then everything flows into Mem within 24 hours.
 
 Within 24h of any captured meeting: pull decisions, owners, dates, and open
 questions into a Mem note titled `<date> — <meeting>`; link the source
-(transcript/notes); tag by lane (Loxihart / FF) — cross-lane contamination rules
+(transcript/notes); tag by lane (INT / Loxihart) — cross-lane contamination rules
 apply to meeting intelligence too. Uncaptured after 24h ≈ didn't happen.

@@ -7,9 +7,9 @@ Triggered by: `research week [N]` or `research [topic]`
 Produce a structured research brief that feeds all 3 tier drafts. One research pass,
 three outputs. This prevents duplicate work and ensures consistency across editions.
 
-## Step 1: Loxihart Weekly Intake (ALWAYS FIRST)
+## Step 1: INT Weekly Intake (ALWAYS FIRST)
 
-Before running any web searches, collect internal Loxihart context. This is Category 5 content
+Before running any web searches, collect internal INT context. This is Category 5 content
 — it cannot be researched externally. It must come from Kyle.
 
 Present this intake block to Kyle and wait for responses before proceeding:
@@ -19,13 +19,13 @@ Present this intake block to Kyle and wait for responses before proceeding:
 **The Prompt — Week [N] Intake**
 *Answer what applies, skip what doesn't. 2 minutes.*
 
-1. **Tool deployments** — Did any new AI tool go live for Loxihart staff or a client this week? *(Claude, Copilot, HubSpot AI, anything)*
+1. **Tool deployments** — Did any new AI tool go live for INT staff or a client this week? *(Claude, Copilot, HubSpot AI, anything)*
 2. **Client conversations** — Any client ask about AI, express concern, or push back on something? *(Even a hallway comment counts)*
 3. **InVelo** — Any new engagements, proposals sent, wins, losses, or pricing conversations?
 4. **HumanX** — Any prep, talking point updates, or agenda changes?
 5. **Team adoption** — Anyone on the team using AI in a new way, or notably not using it?
 6. **Internal builds** — Did you or anyone ship a skill, workflow, prompt, or automation this week?
-7. **Blockers or concerns** — Anything Loxihart leadership is worried about re: AI that staff should know?
+7. **Blockers or concerns** — Anything INT leadership is worried about re: AI that staff should know?
 8. **Corrections** — Anything from last week's issue that turned out wrong or needs updating?
 
 ---
@@ -33,7 +33,7 @@ Present this intake block to Kyle and wait for responses before proceeding:
 After Kyle responds:
 - Log all answers as Category 5 content in the research brief
 - If a correction was flagged (#8), note it for the continuity update and "Last Week We Said..." callback
-- If all 8 are skipped: note `[No internal Loxihart updates this week]` and proceed to Step 2
+- If all 8 are skipped: note `[No internal INT updates this week]` and proceed to Step 2
 
 ## Step 2: Determine Scope
 
@@ -77,9 +77,9 @@ not broad sweeps. Rotate query patterns to avoid search engine repetition.
 - `AI government [country/region]`
 - Look for: legislation, executive orders, international agreements, sanctions, trade policy
 
-**5. Internal Loxihart AI Initiatives (0-1 searches)**
+**5. Internal INT AI Initiatives (0-1 searches)**
 - This comes from Kyle, not from web search
-- Ask: "Any internal Loxihart updates to include this week? Tool deployments, client wins, team news?"
+- Ask: "Any internal INT updates to include this week? Tool deployments, client wins, team news?"
 
 **6. Future Watch — 90-180 Day Signals (1-2 searches)**
 - `AI roadmap upcoming release [quarter] [year]`
@@ -121,7 +121,7 @@ Sources consulted: [count]
   - Non-Tech: [1-3 score] — [1-line angle or "Skip"]
   - Tech Dept: [1-3 score] — [1-line angle or "Skip"]
   - AI Team: [1-3 score] — [1-line angle or "Skip"]
-- **Loxihart Impact:** [1 sentence on what this means for Loxihart specifically]
+- **INT Impact:** [1 sentence on what this means for INT specifically]
 - **InVelo Angle:** [1 sentence, or "N/A"]
 - **Continuity:** [Links to previous coverage, or "New thread"]
 
@@ -154,7 +154,7 @@ After producing the brief:
    each tier: [list]. [N] breaking items flagged. Any stories you want to add, cut, or
    reprioritize?"
 
-2. Ask about internal Loxihart updates (Category 5).
+2. Ask about internal INT updates (Category 5).
 
 3. Ask about continuity: "Do you have last week's continuity log, or should I work from
    what's in the project knowledge?"

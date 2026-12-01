@@ -9,7 +9,7 @@ Every hidden gem feature must appear in its designated position.
 
 ```
 > THE PROMPT
-by Loxihart · Your weekly AI intelligence brief
+by INT · Your weekly AI intelligence brief
 Week [N] — [Full Date]  |  Tech Department
 Tools, APIs, benchmarks, and action items for engineering and service desk.
 ⏱ Reading time: ~4 minutes
@@ -45,9 +45,9 @@ Technical callback. Often a deprecation deadline, migration status, or test resu
 
 ## Section 1: This Week in AI Tools (~250 words)
 
-Top 3 tool/platform changes affecting Loxihart's stack. For each:
+Top 3 tool/platform changes affecting INT's stack. For each:
 - **What changed** (version numbers, specific features, availability)
-- **Impact on Loxihart** (affects integrations, workflows, or toolchain?)
+- **Impact on INT** (affects integrations, workflows, or toolchain?)
 - **Action required** (test, migrate, update, or "no action needed")
 
 Include error codes, CLI commands, and API endpoints where relevant.
@@ -73,9 +73,9 @@ Note any model deprecations explicitly.
 
 ## Section 3: Security & Compliance (~100 words)
 
-Vulnerabilities, patches, advisories relevant to Loxihart's toolchain. For each:
+Vulnerabilities, patches, advisories relevant to INT's toolchain. For each:
 - **What** / **Severity:** Critical / High / Medium / Low / Informational
-- **Loxihart Impact** / **Action:** Patch, monitor, or no action
+- **INT Impact** / **Action:** Patch, monitor, or no action
 
 ## 💡 Did You Know?
 
@@ -87,10 +87,10 @@ Technical flavor — can reference benchmarks, model capabilities, ecosystem sta
 
 ## Section 4: MCP & Integration Ecosystem (~100 words)
 
-New connectors, protocol updates, breaking changes in integrations Loxihart uses:
+New connectors, protocol updates, breaking changes in integrations INT uses:
 - New MCP servers/connectors
 - OAuth/auth changes
-- Breaking changes in tools Loxihart uses
+- Breaking changes in tools INT uses
 - New integration patterns worth testing
 
 ## Section 5: Action Items (~100 words)
@@ -172,4 +172,4 @@ Monthly: ~2000 words
 - [ ] Any filler? (Remove it — these readers scan, not read)
 - [ ] Security items properly severity-rated?
 - [ ] Free This Week code snippet is genuinely usable, not illustrative?
-- [ ] Does the header say "The Prompt by Loxihart" — not "LLM Weekly"?
+- [ ] Does the header say "The Prompt by INT" — not "LLM Weekly"?

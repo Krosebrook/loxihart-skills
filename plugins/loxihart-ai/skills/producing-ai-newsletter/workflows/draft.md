@@ -81,7 +81,7 @@ in the correct position. Do not skip sections even if content is thin — note i
 - HumanX talking points when relevant.
 - Architecture pattern observations.
 - Pricing analysis with per-token cost comparisons.
-- Sign-off: "— Kyle Rosebrook / Staff Engineer & AI SME | InVelo Lead | Loxihart Inc."
+- Sign-off: "— Kyle Rosebrook / Staff Engineer & AI SME | InVelo Lead | INT"
 
 ## Step 4: Apply Hidden Gem Features
 
@@ -134,7 +134,7 @@ Use the docx skill (`/mnt/skills/public/docx/SKILL.md`) to generate a properly f
 Word document. Key requirements:
 - Header: "THE PROMPT" (or monthly equivalent)
 - Subheader: "Week [N] — [Date] | [Tier Name]"
-- Loxihart brand colors for headings and accent elements
+- INT brand colors for headings and accent elements
 - Tables for benchmark comparisons (Tech Dept and AI Team)
 - Callout boxes for Stat of the Week, Client Talking Points, hidden gems
 - Page numbers in footer
@@ -188,13 +188,13 @@ For breaking news or event coverage (e.g., HumanX, Google I/O):
 Monthly editions are significantly longer and follow expanded blueprints:
 
 - Non-Tech Monthly: ~1200 words with Executive Summary, Month in Review, Competitive
-  Landscape (non-technical), Client Conversation Guide, What's Coming, Loxihart Action Items
+  Landscape (non-technical), Client Conversation Guide, What's Coming, INT Action Items
 - Tech Dept Monthly: ~2000 words with TL;DR, Full Model Landscape table, Platform & Tool
   Changes by vendor, Security Digest, MCP & Integrations, Infrastructure Implications,
   Action Items by Team, Watch Next Month
 - AI Team Monthly: ~3000 words with TL;DR, Full Model Landscape + analysis, Anthropic
   Deep-Dive, Competitor Intelligence, Enterprise Market Data, Agentic AI & Architecture,
-  Strategic Implications for Loxihart, Action Items, Radar & Watch List
+  Strategic Implications for INT, Action Items, Radar & Watch List
 
 Confirm edition type before drafting: "This is Week [N] — is this a standard weekly or
 the monthly edition?"

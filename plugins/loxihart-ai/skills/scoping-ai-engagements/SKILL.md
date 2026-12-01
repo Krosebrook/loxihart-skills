@@ -1,26 +1,26 @@
 ---
 name: scoping-ai-engagements
 description: >
-  Scopes, proposes, and phases AI enablement engagements for FlashFusion client
+  Scopes, proposes, and phases AI enablement engagements for Loxihart client
   organizations. Use when running a discovery conversation, writing a client
   PRD, scoring a WSJF backlog, building a domain-unlock or capability rollout,
   drafting a stakeholder brief, or turning discovery answers into a phased plan.
   Triggers on: AI enablement engagement, client PRD, WSJF backlog, domain unlock,
   rollout proposal, stakeholder 1-pager, leadership brief, AI adoption roadmap,
-  make the case, get buy-in, FlashFusion engagement, enablement scope, phase
+  make the case, get buy-in, Loxihart engagement, enablement scope, phase
   plan, discovery conversation, scope this engagement.
 license: MIT
 allowed-tools: Read, Write
 compatible-with: claude-code, codex, openclaw
 metadata:
   version: "2.0.0"
-  track: flashfusion
+  track: loxihart
   type: procedure
 ---
 
 # Scoping AI Engagements
 
-FlashFusion methodology for scoping, proposing, and phasing AI enablement at
+Loxihart methodology for scoping, proposing, and phasing AI enablement at
 client organizations. Run a structured discovery conversation, score initiatives
 with WSJF, and translate the answers into a phased plan with gates, kill
 criteria, and measurable outcomes — targeted at one reader who can say yes.
@@ -123,8 +123,8 @@ Before returning:
 
 ## CLAIMS
 
-- WSJF `(BV + TC + RR) / Job Size` on a Fibonacci scale is an established SAFe method; the < 2.0 archive cutoff is a FlashFusion convention. [SOURCED — SAFe; GENERATED — cutoff]
-- The six-question discovery order is a FlashFusion convention defined in this skill. [GENERATED]
+- WSJF `(BV + TC + RR) / Job Size` on a Fibonacci scale is an established SAFe method; the < 2.0 archive cutoff is a Loxihart convention. [SOURCED — SAFe; GENERATED — cutoff]
+- The six-question discovery order is a Loxihart convention defined in this skill. [GENERATED]
 - Stakeholder archetype framings (CEO/VP Ops/IT Manager/Eng lead) are carried from the original skill. [SOURCED — prior skill version]
 
 ## COUNTEREXAMPLE

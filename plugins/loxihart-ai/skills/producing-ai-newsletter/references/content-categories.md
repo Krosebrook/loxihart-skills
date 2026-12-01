@@ -21,7 +21,7 @@ lead positioning.
 - Developer community: Hacker News, GitHub release pages
 
 **Tier routing:**
-- Non-Tech: Only if it affects tools Loxihart employees use daily. Translate to outcome.
+- Non-Tech: Only if it affects tools INT employees use daily. Translate to outcome.
 - Tech Dept: All releases with version numbers, benchmarks, migration paths.
 - AI Team: Releases + strategic analysis (why the vendor made this move, competitive implications).
 
@@ -126,10 +126,10 @@ lead positioning.
 
 ---
 
-## Category 5: Internal Loxihart AI Initiatives
+## Category 5: Internal INT AI Initiatives
 
 **What this covers:**
-- Loxihart tool deployments and updates
+- INT tool deployments and updates
 - Claude skill development for teams
 - InVelo milestones and client engagements
 - HumanX conference preparation and outcomes
@@ -140,17 +140,17 @@ lead positioning.
 **Primary sources:**
 - Kyle (verbal or written input)
 - Internal Slack/Teams
-- Loxihart project tracking
+- INT project tracking
 - Client feedback
 
 **Tier routing:**
-- Non-Tech: "What Loxihart is doing about it" section. Shows proactive leadership.
+- Non-Tech: "What INT is doing about it" section. Shows proactive leadership.
 - Tech Dept: Tool deployments, integration updates, skill releases.
 - AI Team: InVelo positioning, strategic decisions, client engagement updates.
 
 **This category requires Kyle's input — it cannot be researched via web search.**
 
-At the start of every draft cycle, ask: "Any internal Loxihart updates to include this week?"
+At the start of every draft cycle, ask: "Any internal INT updates to include this week?"
 
 ---
 
@@ -212,5 +212,5 @@ consecutive weeks, flag it to Kyle.
 | AI Strategy & Business Impact | 1 | 2-3 |
 | Security & AI Risk | 1 | 1-2 |
 | Policy & Geopolitical Risk | 0-1 | 1-2 |
-| Internal Loxihart AI Initiatives | 1 | 1 |
+| Internal INT AI Initiatives | 1 | 1 |
 | Future Watch | 1 | 2-3 |

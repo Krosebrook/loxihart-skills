@@ -3,11 +3,11 @@ name: producing-ai-newsletter
 description: >
   Operates a multi-configuration AI newsletter production system with shared workflow
   engine (research, draft, edit, format, deliver) and switchable brand profiles.
-  Ships with Loxihart configuration (3-tier audience, Teams and SharePoint delivery,
-  continuity tracking) and FlashFusion configuration (single-tier creator-tech audience,
+  Ships with INT configuration (3-tier audience, Teams and SharePoint delivery,
+  continuity tracking) and Loxihart configuration (single-tier creator-tech audience,
   Substack and email delivery). Use when the user mentions newsletter, weekly
   briefing, The Prompt, AI brief, edition drafting, research brief, newsletter research,
-  tier content, continuity log, FlashFusion newsletter, or any reference to newsletter
+  tier content, continuity log, Loxihart newsletter, or any reference to newsletter
   production. Also triggers on research week, draft week, draft edition, continuity
   update, format for email or docx, editorial plan, or newsletter status checks.
 version: "2.0.0"
@@ -21,27 +21,27 @@ Brand-agnostic newsletter production system with a shared workflow engine and sw
 
 ```
 Which newsletter?
-  ├─ "Loxihart" / "The Prompt" ────── MODE: Loxihart (3 tiers, Teams + SharePoint + .docx)
-  ├─ "FlashFusion" ────────────── MODE: FLASHFUSION (1 tier, Substack + email)
-  ├─ Neither specified ─────────── Ask: "Which newsletter? Loxihart or FlashFusion?"
+  ├─ "INT" / "The Prompt" ────── MODE: INT (3 tiers, Teams + SharePoint + .docx)
+  ├─ "Loxihart" ────────────── MODE: LOXIHART (1 tier, Substack + email)
+  ├─ Neither specified ─────────── Ask: "Which newsletter? INT or Loxihart?"
   └─ Custom ────────────────────── Use the workflow engine with custom audience profile
 ```
 
-**To set mode:** Say "Loxihart mode" or "FlashFusion mode" at session start. Mode persists for the session.
+**To set mode:** Say "INT mode" or "Loxihart mode" at session start. Mode persists for the session.
 
 ---
 
 ## Usage Examples
 
-**Example 1 — Loxihart full production run**
-User: "Loxihart mode. Research week 24, then draft all three tiers."
-→ Set MODE: Loxihart. Run research workflow: scan AI news sources, score for relevance to each tier, produce structured research brief. Then draft Non-Tech, Tech Dept, and AI Team editions from the brief. Quality check all three. Format for Teams markdown.
+**Example 1 — INT full production run**
+User: "INT mode. Research week 24, then draft all three tiers."
+→ Set MODE: INT. Run research workflow: scan AI news sources, score for relevance to each tier, produce structured research brief. Then draft Non-Tech, Tech Dept, and AI Team editions from the brief. Quality check all three. Format for Teams markdown.
 
-**Example 2 — FlashFusion weekly issue**
-User: "FlashFusion mode. Draft this week's newsletter on Claude Code updates."
-→ Set MODE: FLASHFUSION. Research the topic with creator-tech lens. Draft single-tier issue with technical depth layering. Format for Substack. Include the AI tools roundup section.
+**Example 2 — Loxihart weekly issue**
+User: "Loxihart mode. Draft this week's newsletter on Claude Code updates."
+→ Set MODE: LOXIHART. Research the topic with creator-tech lens. Draft single-tier issue with technical depth layering. Format for Substack. Include the AI tools roundup section.
 
-**Example 3 — Continuity update (Loxihart)**
+**Example 3 — Continuity update (INT)**
 User: "Continuity update for week 24."
 → Load previous edition summaries. Generate "Last Week We Said" callbacks. Update running story threads. Produce continuity log for reference during drafting.
 
@@ -52,7 +52,7 @@ User: "Continuity update for week 24."
 Both configurations use the same 5-stage pipeline. Only the audience profiles and delivery formats change.
 
 ### Stage 1 — Research
-Scan AI news sources for the target week. Score each story for relevance. Produce a structured research brief with source URLs, confidence ratings, and tier routing (Loxihart) or depth tagging (FlashFusion).
+Scan AI news sources for the target week. Score each story for relevance. Produce a structured research brief with source URLs, confidence ratings, and tier routing (INT) or depth tagging (Loxihart).
 
 **Source requirements:** Every claim needs a source URL. No exceptions. Flag unverified claims as `[UNVERIFIED — needs source]`. Never fabricate URLs.
 
@@ -77,7 +77,7 @@ Present the formatted output with: reading time estimate, quality gate results, 
 | `research week [N]` | Run research sweep, produce structured brief |
 | `draft week [N]` | Draft all editions from research brief |
 | `draft [edition-name]` | Draft single edition |
-| `continuity update` | Generate/review continuity log (Loxihart only) |
+| `continuity update` | Generate/review continuity log (INT only) |
 | `format [type]` | Convert draft to specific delivery format |
 | `special edition [topic]` | Draft breaking/event edition |
 | `editorial plan` | Review/update content calendar |
@@ -87,9 +87,9 @@ If ambiguous, ask: "Which mode? Research, draft, continuity, or something else?"
 
 ---
 
-## Configuration: Loxihart ("The Prompt")
+## Configuration: INT ("The Prompt")
 
-**Newsletter identity:** The Prompt by Loxihart. Tagline: "Your weekly AI intelligence brief." Visual signature: `> THE PROMPT█` (terminal cursor aesthetic). Brand colors: Orange #E2690E, Light Blue #5391AA, Dark Blue #00405F.
+**Newsletter identity:** The Prompt by INT. Tagline: "Your weekly AI intelligence brief." Visual signature: `> THE PROMPT█` (terminal cursor aesthetic). Brand colors: Orange #E2690E, Light Blue #5391AA, Dark Blue #00405F.
 
 **Delivery:** Teams markdown, SharePoint, .docx, HTML email.
 
@@ -106,7 +106,7 @@ Audience: Service desk, engineers, infrastructure staff. They read for: "What to
 **Tier 3 — AI Team Edition**
 Audience: AI delivery and consulting team. They read for: strategic implications, positioning changes, architecture patterns. Tone: full analyst depth. Length: weekly ~1200 words, monthly ~3000 words. Content filter: everything — competitive intel, vendor strategy, pricing, regulatory, open-source disruption.
 
-### Content Routing Matrix (Loxihart)
+### Content Routing Matrix (INT)
 
 | Story Type | Non-Tech | Tech Dept | AI Team |
 |------------|----------|-----------|---------|
@@ -118,23 +118,23 @@ Audience: AI delivery and consulting team. They read for: strategic implications
 | Pricing change | Budget impact | Cost comparison | + vendor strategy read |
 | Regulatory update | Plain English | Implementation reqs | + client advisory draft |
 
-### Anti-Generic Enforcement (Loxihart)
+### Anti-Generic Enforcement (INT)
 
 Every deliverable must reference the organization's specific context — tools, service lines, client verticals, positioning. Content that could run unchanged in any company's newsletter is rejected.
 
-See the Loxihart Configuration reference for full template structures, hidden gem features spec, and brand guide.
+See the INT Configuration reference for full template structures, hidden gem features spec, and brand guide.
 
 ---
 
-## Configuration: FlashFusion
+## Configuration: Loxihart
 
-**Newsletter identity:** FlashFusion newsletter. Creator-tech focused. Dark-mode primary aesthetic.
+**Newsletter identity:** Loxihart newsletter. Creator-tech focused. Dark-mode primary aesthetic.
 
 **Delivery:** Substack (primary), email.
 
 **Audience:** Single-tier but depth-layered. Target: creators, developers, and AI power users who want actionable tool intelligence without enterprise fluff.
 
-### Content Structure (FlashFusion)
+### Content Structure (Loxihart)
 
 **They read for:** "What AI tools should I try this week? What workflows are people using? What's worth the subscription vs. free tier?"
 
@@ -151,7 +151,7 @@ See the Loxihart Configuration reference for full template structures, hidden ge
 
 **Content filter:** AI tools (Claude, ChatGPT, Midjourney, Cursor, v0, etc.), personal productivity, creator-tech trends, prompt engineering, automation (n8n, Zapier, Make). No enterprise procurement, no analyst-style market sizing, no compliance deep-dives.
 
-See the FlashFusion Configuration reference for Substack formatting, section templates, and depth-layering guidelines.
+See the Loxihart Configuration reference for Substack formatting, section templates, and depth-layering guidelines.
 
 ---
 
@@ -175,9 +175,9 @@ See the FlashFusion Configuration reference for Substack formatting, section tem
 
 ## Edge Cases
 
-**Mode not declared:** Ask before proceeding. Never assume Loxihart or FlashFusion — they have different audiences, tones, and delivery formats.
+**Mode not declared:** Ask before proceeding. Never assume INT or Loxihart — they have different audiences, tones, and delivery formats.
 
-**Cross-pollination:** A story may appear in both newsletters but with different framing. Loxihart Tier 3 might analyze a tool strategically while FlashFusion covers how to actually use it. Never copy content between modes.
+**Cross-pollination:** A story may appear in both newsletters but with different framing. INT Tier 3 might analyze a tool strategically while Loxihart covers how to actually use it. Never copy content between modes.
 
 **Special edition:** Both configurations support event-driven special editions. Use the same workflow engine but compress the research stage (focus on single topic rather than weekly scan).
 
@@ -186,7 +186,7 @@ See the FlashFusion Configuration reference for Substack formatting, section tem
 ## Self-Verification Checklist
 
 Before delivering any newsletter output:
-1. Mode is declared (Loxihart or FlashFusion)
+1. Mode is declared (INT or Loxihart)
 2. Research brief has source URLs for all claims
 3. Draft matches audience profile (tone, depth, length, action items)
 4. All required sections present per configuration template
@@ -199,12 +199,12 @@ Before delivering any newsletter output:
 
 ## CLAIMS
 - The shared workflow engine (research, draft, edit, format, deliver) covers all newsletter production regardless of brand or audience
-- Three-tier audience segmentation (Loxihart) produces meaningfully different content per tier, not just rewrites at different reading levels
+- Three-tier audience segmentation (INT) produces meaningfully different content per tier, not just rewrites at different reading levels
 
 ## COUNTEREXAMPLE
-- A weekly newsletter with no continuity tracking (Loxihart's "Last Week We Said" system) loses the trust-building effect of running story threads over months
-- FlashFusion's single-tier model works only because the audience is homogeneous — a broader audience would need tier segmentation
+- A weekly newsletter with no continuity tracking (INT's "Last Week We Said" system) loses the trust-building effect of running story threads over months
+- Loxihart's single-tier model works only because the audience is homogeneous — a broader audience would need tier segmentation
 
 ## CONTRADICTIONS
-- "Anti-generic enforcement" (Loxihart) requires company-specific context, but this makes the skill's template less reusable for other organizations
+- "Anti-generic enforcement" (INT) requires company-specific context, but this makes the skill's template less reusable for other organizations
 - "Never copy between modes" creates duplication when the same story is genuinely relevant to both audiences

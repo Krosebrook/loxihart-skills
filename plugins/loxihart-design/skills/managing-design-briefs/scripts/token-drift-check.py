@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 token-drift-check.py
-Scans text or code files for deprecated FlashFusion v2 tokens and cross-profile contamination.
+Scans text or code files for deprecated Loxihart v2 tokens and cross-profile contamination.
 Usage:
     python token-drift-check.py <file_or_stdin>
     cat output.html | python token-drift-check.py
-    python token-drift-check.py --profile flashfusion output.jsx
+    python token-drift-check.py --profile loxihart output.jsx
 """
 
 import sys
@@ -13,7 +13,7 @@ import argparse
 import re
 from pathlib import Path
 
-# ── Deprecated FlashFusion v2 → v3 (May 2026) ──────────────────────────────
+# ── Deprecated Loxihart v2 → v3 (May 2026) ──────────────────────────────
 FF_V2_DEPRECATED = [
     ("Instrument Sans",        "Geist",                        "FONT",    "HIGH"),
     ("JetBrains Mono",         "Geist Mono",                   "FONT",    "HIGH"),
@@ -27,30 +27,30 @@ FF_V2_DEPRECATED = [
 
 # ── Cross-profile contamination ─────────────────────────────────────────────
 INT_IN_FF = [
-    ("#0a0a0f",                "Loxihart surface — wrong in FlashFusion",   "SURFACE", "HIGH"),
-    ("Space Grotesk",          "Loxihart heading font — wrong in FlashFusion","FONT",   "HIGH"),
-    ("IBM Plex Mono",          "Loxihart mono font — wrong in FlashFusion",  "FONT",    "HIGH"),
-    ("hsl(262, 83%, 68%)",     "Loxihart violet variant — use #8B5CF6",      "ACCENT",  "HIGH"),
-    ("hsl(262,83%,68%)",       "Loxihart violet variant (no spaces)",        "ACCENT",  "HIGH"),
+    ("#0a0a0f",                "INT surface — wrong in Loxihart",   "SURFACE", "HIGH"),
+    ("Space Grotesk",          "INT heading font — wrong in Loxihart","FONT",   "HIGH"),
+    ("IBM Plex Mono",          "INT mono font — wrong in Loxihart",  "FONT",    "HIGH"),
+    ("hsl(262, 83%, 68%)",     "INT violet variant — use #8B5CF6",      "ACCENT",  "HIGH"),
+    ("hsl(262,83%,68%)",       "INT violet variant (no spaces)",        "ACCENT",  "HIGH"),
 ]
 
 FF_IN_INT = [
-    ("backdrop-filter: blur",  "FlashFusion glass — not for Loxihart",       "EFFECT",  "HIGH"),
-    ("blur(12px)",             "FlashFusion blur — not for Loxihart",         "EFFECT",  "HIGH"),
-    ("#8B5CF6",                "FlashFusion violet — not for Loxihart",       "ACCENT",  "HIGH"),
-    ("#A855F7",                "FlashFusion violet highlight — not Loxihart", "ACCENT",  "HIGH"),
-    ("Instrument Serif",       "FlashFusion display font — not Loxihart",    "FONT",    "HIGH"),
-    ("Geist Mono",             "FlashFusion mono — not Loxihart",            "FONT",    "HIGH"),
+    ("backdrop-filter: blur",  "Loxihart glass — not for INT",       "EFFECT",  "HIGH"),
+    ("blur(12px)",             "Loxihart blur — not for INT",         "EFFECT",  "HIGH"),
+    ("#8B5CF6",                "Loxihart violet — not for INT",       "ACCENT",  "HIGH"),
+    ("#A855F7",                "Loxihart violet highlight — not INT", "ACCENT",  "HIGH"),
+    ("Instrument Serif",       "Loxihart display font — not INT",    "FONT",    "HIGH"),
+    ("Geist Mono",             "Loxihart mono — not INT",            "FONT",    "HIGH"),
 ]
 
 SEVERITY_ORDER = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
 
 
-def scan(text: str, profile: str = "flashfusion") -> list[dict]:
+def scan(text: str, profile: str = "loxihart") -> list[dict]:
     findings = []
 
-    # Always scan for v2 deprecated tokens when profile is FlashFusion
-    if profile.lower() in ("flashfusion", "ff", "both"):
+    # Always scan for v2 deprecated tokens when profile is Loxihart
+    if profile.lower() in ("loxihart", "lox", "both"):
         for token, replacement, token_type, severity in FF_V2_DEPRECATED:
             if token.lower() in text.lower():
                 # Find line numbers
@@ -62,11 +62,11 @@ def scan(text: str, profile: str = "flashfusion") -> list[dict]:
                     "type": token_type,
                     "severity": severity,
                     "lines": lines,
-                    "category": "FlashFusion v2 deprecated",
+                    "category": "Loxihart v2 deprecated",
                 })
 
-    # Cross-profile: Loxihart tokens in FlashFusion output
-    if profile.lower() in ("flashfusion", "ff", "both"):
+    # Cross-profile: INT tokens in Loxihart output
+    if profile.lower() in ("loxihart", "lox", "both"):
         for token, note, token_type, severity in INT_IN_FF:
             if token.lower() in text.lower():
                 lines = [i + 1 for i, line in enumerate(text.splitlines())
@@ -77,10 +77,10 @@ def scan(text: str, profile: str = "flashfusion") -> list[dict]:
                     "type": token_type,
                     "severity": severity,
                     "lines": lines,
-                    "category": "Cross-profile: Loxihart token in FlashFusion",
+                    "category": "Cross-profile: INT token in Loxihart",
                 })
 
-    # Cross-profile: FlashFusion tokens in Loxihart output
+    # Cross-profile: Loxihart tokens in INT output
     if profile.lower() in ("int", "both"):
         for token, note, token_type, severity in FF_IN_INT:
             if token.lower() in text.lower():
@@ -92,7 +92,7 @@ def scan(text: str, profile: str = "flashfusion") -> list[dict]:
                     "type": token_type,
                     "severity": severity,
                     "lines": lines,
-                    "category": "Cross-profile: FlashFusion token in Loxihart",
+                    "category": "Cross-profile: Loxihart token in INT",
                 })
 
     # Sort by severity
@@ -141,14 +141,14 @@ def format_report(findings: list[dict], source: str, profile: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Scan for deprecated FlashFusion v2 tokens and cross-profile contamination."
+        description="Scan for deprecated Loxihart v2 tokens and cross-profile contamination."
     )
     parser.add_argument("file", nargs="?", help="File to scan (reads stdin if omitted)")
     parser.add_argument(
         "--profile",
-        choices=["flashfusion", "ff", "int", "both"],
-        default="flashfusion",
-        help="Which profile to check against (default: flashfusion)",
+        choices=["loxihart", "lox", "int", "both"],
+        default="loxihart",
+        help="Which profile to check against (default: loxihart)",
     )
     args = parser.parse_args()
 

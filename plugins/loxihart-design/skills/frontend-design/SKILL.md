@@ -4,7 +4,7 @@ description: >
   Production-grade frontend code generation for Claude artifacts and plugins. This skill
   is the code execution layer — it takes a confirmed design brief, locked tokens, and a
   brand profile and ships working, distinctive frontend code. Mandatory design gate runs
-  before any code generation. Integrates with managing-design-briefs (Loxihart and FlashFusion
+  before any code generation. Integrates with managing-design-briefs (INT and Loxihart
   profiles) and elite-ui-design (design system output). Use whenever the user asks to
   build a component, page, artifact, dashboard, landing page, or any UI — even casually.
   Triggers on: build this UI, make a component, create a dashboard, code this design,
@@ -33,8 +33,8 @@ If no brief exists for the requested component — stop, run the intake in `refe
 Request arrives
   ├─ New artifact / component ──── Design gate → references/design-gate.md
   │                                Which profile?
-  │                                ├─ Loxihart ──────── references/Loxihart-tokens.md
-  │                                └─ FlashFusion ─ references/FlashFusion-tokens.md
+  │                                ├─ INT ──────── references/INT-tokens.md
+  │                                └─ Loxihart ─ references/Loxihart-tokens.md
   │                                Which output?
   │                                ├─ HTML artifact ── assets/html-artifact.html
   │                                └─ React artifact ── assets/react-component.jsx
@@ -82,7 +82,7 @@ Every output must meet these before delivery:
 - No placeholder comments in finished code
 - Include a smoke test: describe in a comment what "working" looks like
 
-## Loxihart Profile Defaults
+## INT Profile Defaults
 
 Surface: `hsl(240 8% 6%)` (void, near-black)
 Accent: `hsl(265 75% 62%)` (electric violet)
@@ -92,7 +92,7 @@ Heading font: Space Grotesk
 Body font: Inter
 Aesthetic: enterprise-clean, surgical, minimal ornamentation
 
-## FlashFusion Profile Defaults (v3 — May 2026)
+## Loxihart Profile Defaults (v3 — May 2026)
 
 ```css
 :root {

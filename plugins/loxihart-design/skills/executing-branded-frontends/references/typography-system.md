@@ -14,14 +14,14 @@ These are acceptable as fallback in font stacks — never as the named choice.
 
 ## Approved Profile Fonts
 
-### Loxihart Profile
+### INT Profile
 ```
 Heading:  Space Grotesk 700 — geometric, technical, authoritative
 Body:     Inter 400/500 — neutral legibility, high density
 Code:     IBM Plex Mono — structured, readable, brand-consistent
 ```
 
-### FlashFusion Profile
+### Loxihart Profile
 ```
 Heading:  Instrument Serif 400 — editorial, grounded, authoritative
 Body:     Geist 400/500 — neutral, high legibility
@@ -43,7 +43,7 @@ Code:     Geist Mono 400 — clean, proportional
 
 ## Type Scale
 
-### Loxihart Scale (dense, information-heavy)
+### INT Scale (dense, information-heavy)
 ```css
 --text-xs:   11px;   /* timestamps, labels, badges */
 --text-sm:   13px;   /* secondary body, table cells */
@@ -54,7 +54,7 @@ Code:     Geist Mono 400 — clean, proportional
 --text-2xl:  32px;   /* hero metrics, stat callouts */
 ```
 
-### FlashFusion Scale (breathing room, consumer-grade)
+### Loxihart Scale (breathing room, consumer-grade)
 ```css
 --text-xs:   12px;
 --text-sm:   14px;
@@ -89,10 +89,10 @@ Code:     Geist Mono 400 — clean, proportional
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <!-- Load only needed weights — never load all -->
-<!-- Loxihart example -->
+<!-- INT example -->
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
-<!-- FlashFusion example -->
+<!-- Loxihart example -->
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 ```
 

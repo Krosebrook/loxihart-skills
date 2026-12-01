@@ -128,7 +128,7 @@ HSL is intuitive for palette construction but perceptually non-uniform: equal li
 - Programmatic contrast checking (OKLCH L value is a reliable proxy for perceived brightness)
 
 **When to keep HSL or hex:**
-- Locked brand profiles (FlashFusion v3, Loxihart) — profiles are the execution SOT, do not migrate them
+- Locked brand profiles (Loxihart v3, INT) — profiles are the execution SOT, do not migrate them
 - Existing palettes already in HSL — migration cost outweighs benefit for stable systems
 
 **Format:** `oklch(L% C H)` — L = lightness 0–100, C = chroma 0–0.4+, H = hue 0–360

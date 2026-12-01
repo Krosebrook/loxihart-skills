@@ -11,14 +11,14 @@ Two methods: manual scan (below) or automated (`scripts/token-drift-check.py`).
 
 - After receiving output from v0, Stitch, AI Studio, or any generator
 - When reviewing a brief that references an older version
-- Before delivering any artifact that builds on a FlashFusion v2 project
+- Before delivering any artifact that builds on a Loxihart v2 project
 - When a component "looks off" but the problem isn't obvious
 
 ---
 
 ## Deprecated Token Watchlist
 
-### FlashFusion v2 → v3 (May 2026)
+### Loxihart v2 → v3 (May 2026)
 
 Any of these in output = stale tokens. Flag immediately.
 
@@ -37,17 +37,17 @@ Any of these in output = stale tokens. Flag immediately.
 
 ### Cross-Profile Contamination
 
-**Loxihart tokens appearing in FlashFusion output (or vice versa):**
+**INT tokens appearing in Loxihart output (or vice versa):**
 
 | Value | Belongs to | Wrong in |
 |---|---|---|
-| `#0a0a0f` | Loxihart | FlashFusion |
-| `Space Grotesk` | Loxihart | FlashFusion |
-| `IBM Plex Mono` | Loxihart | FlashFusion |
-| `hsl(262, 83%, 68%)` (Loxihart violet variant) | Loxihart | FlashFusion |
-| `backdrop-filter: blur(...)` on cards | FlashFusion | Loxihart |
-| `rgba(..., 0.6)` card backgrounds | FlashFusion | Loxihart |
-| `#8B5CF6` / `#A855F7` at FlashFusion saturation | FlashFusion | Loxihart |
+| `#0a0a0f` | INT | Loxihart |
+| `Space Grotesk` | INT | Loxihart |
+| `IBM Plex Mono` | INT | Loxihart |
+| `hsl(262, 83%, 68%)` (INT violet variant) | INT | Loxihart |
+| `backdrop-filter: blur(...)` on cards | Loxihart | INT |
+| `rgba(..., 0.6)` card backgrounds | Loxihart | INT |
+| `#8B5CF6` / `#A855F7` at Loxihart saturation | Loxihart | INT |
 
 ---
 
@@ -80,7 +80,7 @@ After finding drift:
 ```
 Token drift audit complete.
 Output scanned: [description of what was audited]
-Profile: [Loxihart | FlashFusion]
+Profile: [INT | Loxihart]
 
 Deprecated tokens found: [N]
 [List each: token — location — severity — replacement applied]

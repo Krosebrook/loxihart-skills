@@ -27,7 +27,7 @@ description: >
 
 ## When to Use / When NOT
 
-**Use when** — "the Anthropic key might be leaked, rotate it" — emergency revocation path. "run the quarterly credential audit for the FlashFusion stack" — inventory and schedule review.
+**Use when** — "the Anthropic key might be leaked, rotate it" — emergency revocation path. "run the quarterly credential audit for the Loxihart stack" — inventory and schedule review.
 
 **Do NOT use when** — "write a login form with Supabase auth" — that is a build; route to kyle-vibe-coding.
 
@@ -40,7 +40,7 @@ revoking it when no longer needed.
 
 ---
 
-## Current Credential Inventory (FlashFusion / Loxihart Stack)
+## Current Credential Inventory (Loxihart Stack)
 
 Run this audit quarterly. Update the table in Notion after each pass.
 

@@ -2,7 +2,7 @@
 name: shipping-branded-essay-series
 description: >-
   Use whenever Kyle hands over a content-series brief or spec (Load-Bearing,
-  FlashFusion blog, any Abstrekkt-lane essay series) and wants it turned into
+  Loxihart blog, any Abstrekkt-lane essay series) and wants it turned into
   finished, brand-templated, publishable pages. Triggers on "synthesize the
   series spec", "build out the rest", "build the rest of the posts", "draft the
   series", "turn the spec into posts", "template the essays", "ship the series",
@@ -10,8 +10,8 @@ description: >-
   these into standalone pages", or any request to take a multi-post writing plan
   to shipped HTML. Use even if Kyle only says "continue" or "ship" after a spec
   exists — a bare terse command mid-series means execute this pipeline. Fires on
-  Load-Bearing / Abstrekkt / FlashFusion content work even when the brand isn't
-  named. NOT for LOXIHART/day-job content, a single post or newsletter issue (use
+  Load-Bearing / Abstrekkt / Loxihart content work even when the brand isn't
+  named. NOT for INT/day-job content, a single post or newsletter issue (use
   producing-ai-newsletter for a regular issue), or the memoir — those have their
   own lanes and skills.
 license: MIT
@@ -24,9 +24,9 @@ metadata:
   author: Kyle Rosebrook
   known-gaps: >-
     Covers spec -> manuscript -> shipped HTML only; NOT platform/URL selection,
-    distribution, or press outreach. FlashFusion brand block in
+    distribution, or press outreach. Loxihart brand block in
     references/brand-template-contract.md has confirmed color tokens but
-    unconfirmed display/body fonts — confirm before first FF run.
+    unconfirmed display/body fonts — confirm before first Loxihart run.
   chains:
     - producing-ai-newsletter
     - packaging-skills
@@ -58,7 +58,7 @@ The body covers a normal run. Pull these only for the depth they name.
 
 | You need | Read |
 |---|---|
-| Exact template CSS/structure per brand (Load-Bearing + FlashFusion) | `references/brand-template-contract.md` |
+| Exact template CSS/structure per brand (Load-Bearing + Loxihart) | `references/brand-template-contract.md` |
 | The full hard-rule / lane-separation table + provenance rules | `references/hard-rules-and-lanes.md` |
 | Voice rules, openers/closers, banned words | `references/voice-spec.md` |
 | Subagent templating pattern + the verification scan in detail | `references/templating-and-verification.md` |
@@ -241,7 +241,7 @@ Negative (must stay silent):
 
 - [SOURCED] The Load-Bearing template and hard rules — shipped essays
   `lb-essay-04`, `lb-essay-07`, and Abstrekkt project instructions (Jul 7 2026).
-- [SOURCED] FlashFusion color tokens (void-dark `#0B0B14`, violet `#A855F7`) —
+- [SOURCED] Loxihart color tokens (void-dark `#0B0B14`, violet `#A855F7`) —
   project design-token artifacts.
 - [GENERATED] Parallel-subagent templating from one reference file is the
   lowest-drift way to produce many consistent pages — held across 10 files with

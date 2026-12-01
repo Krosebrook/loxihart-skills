@@ -31,9 +31,9 @@ Build a [component type] for [exact context — who uses it, what it shows].
 
 Visual profile:
 - Background: [exact hex]
-- Accent: [exact hex or HSL] — [Loxihart: max 10% surface | FlashFusion: violet/magenta/cyan triad]
+- Accent: [exact hex or HSL] — [INT: max 10% surface | Loxihart: violet/magenta/cyan triad]
 - Heading: [font name] | Body: [font name] | Mono: [font name]
-- Cards: [Loxihart: flat bg [hex], 1px border [hex], no blur | FlashFusion: rgba bg + blur(12px) + rgba border]
+- Cards: [INT: flat bg [hex], 1px border [hex], no blur | Loxihart: rgba bg + blur(12px) + rgba border]
 
 Navigation: [named pattern — e.g., "floating pill nav with blur" or "command palette primary"]
 
@@ -49,7 +49,7 @@ States required: [list: empty / loading / error / success / hover / focus / disa
 
 ## Examples
 
-### Loxihart — Ticket Status Panel
+### INT — Ticket Status Panel
 
 ```
 Build a ticket status panel for an MSP help desk dashboard showing
@@ -73,10 +73,10 @@ error (API unavailable — message + retry), populated (full data), hover (row h
 No sidebar. No generic blue CTA buttons.
 ```
 
-### FlashFusion — Agent Status Dashboard
+### Loxihart — Agent Status Dashboard
 
 ```
-Build an agent status dashboard for FlashFusion's AI platform showing
+Build an agent status dashboard for Loxihart's AI platform showing
 active agents, approval queue depth, and recent job history.
 
 Visual profile:

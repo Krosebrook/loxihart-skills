@@ -2,11 +2,11 @@
 name: managing-design-briefs
 description: >
   Brief-before-generation system with locked design tokens and anti-slop enforcement
-  for Loxihart and FlashFusion brand profiles. Use this skill whenever someone asks to
+  for INT and Loxihart brand profiles. Use this skill whenever someone asks to
   build, spec, audit, or generate any UI — component, dashboard, panel, landing page,
   browser extension, artifact, or design system. Also activates on: design brief,
   design tokens, anti-slop, v0, AI Studio, generator prompt, token drift, visual
-  direction, color system, typography system, FlashFusion UI, Loxihart tool, Stitch pipeline,
+  direction, color system, typography system, Loxihart UI, INT tool, Stitch pipeline,
   "does this pass the gates", "brief before generation", or any request that touches
   how something looks or is styled. If a UI is involved, use this skill first — even
   for small components. Do NOT use for pure backend work, data analysis, or
@@ -18,7 +18,7 @@ metadata:
 # Managing Design Briefs
 
 Brief-before-generation with locked tokens, anti-slop gates, and adversarial critic.
-Two brand profiles (Loxihart, FlashFusion) share one workflow — tokens and aesthetic direction differ.
+Two brand profiles (INT, Loxihart) share one workflow — tokens and aesthetic direction differ.
 
 ## Evals
 
@@ -48,8 +48,8 @@ Two brand profiles (Loxihart, FlashFusion) share one workflow — tokens and aes
 Request arrives
   │
   ├─ Confirm profile first ─────────────────────────────────────────────
-  │   ├─ Loxihart      (enterprise tool, internal dashboard, MSP context)
-  │   └─ FlashFusion (product UI, landing page, artifact, app.ff.co)
+  │   ├─ INT      (enterprise tool, internal dashboard, MSP context)
+  │   └─ Loxihart (product UI, landing page, artifact, app.ff.co)
   │
   ↓ (profile confirmed)
   │
@@ -73,8 +73,8 @@ Load only the active profile — never both.
 
 | Profile | Token file | Aesthetic |
 |---|---|---|
-| Loxihart | `references/Loxihart-tokens.md` | Flat void surface, electric violet, Space Grotesk + Inter, flat cards, dense enterprise |
-| FlashFusion | `references/FlashFusion-tokens.md` | Void-dark #0B0B14, blur(12px) glass cards, Instrument Serif + Geist, violet/magenta/cyan |
+| INT | `references/INT-tokens.md` | Flat void surface, electric violet, Space Grotesk + Inter, flat cards, dense enterprise |
+| Loxihart | `references/Loxihart-tokens.md` | Void-dark #0B0B14, blur(12px) glass cards, Instrument Serif + Geist, violet/magenta/cyan |
 
 **Cross-profile contamination is a hard failure.** See each token file's isolation section.
 

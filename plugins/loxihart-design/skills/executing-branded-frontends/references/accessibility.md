@@ -44,7 +44,7 @@ Never remove focus rings. Style them — don't hide them.
 
 ## Color Contrast Quick Reference
 
-### Loxihart Profile
+### INT Profile
 | Element | Foreground | Background | Ratio |
 |---|---|---|---|
 | Primary text | #f0f0f5 | #0a0a0f | 17.5:1 ✓ |
@@ -52,7 +52,7 @@ Never remove focus rings. Style them — don't hide them.
 | Tertiary text | #52525e | #0a0a0f | 3.1:1 (large only) |
 | Accent on base | hsl(262 83% 68%) | #0a0a0f | ~7:1 ✓ |
 
-### FlashFusion Profile
+### Loxihart Profile
 | Element | Foreground | Background | Ratio |
 |---|---|---|---|
 | Primary text | #F8FAFC | #0F0618 | 18.9:1 ✓ |

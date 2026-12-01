@@ -2,7 +2,7 @@
 name: designing-research-surveys
 version: "1.0.1"
 description: >
-  Designs, deploys, and analyzes surveys for four recurring FlashFusion and Loxihart use cases: AI adoption measurement (Loxihart), post-engagement client feedback (FlashFusion), workshop and training feedback (both), and audience/content research (FlashFusion newsletter). Pulls pre-built question templates for each use case, guides SurveyMonkey setup and distribution, and produces a one-page analysis summary from responses.
+  Designs, deploys, and analyzes surveys for four recurring Loxihart and INT use cases: AI adoption measurement (INT), post-engagement client feedback (Loxihart), workshop and training feedback (both), and audience/content research (Loxihart newsletter). Pulls pre-built question templates for each use case, guides SurveyMonkey setup and distribution, and produces a one-page analysis summary from responses.
 
   Use when the user mentions: survey, survey design, SurveyMonkey, measure AI adoption, adoption metrics, client feedback survey, post-workshop survey, post-engagement feedback, newsletter audience research, reader survey, NPS, measure impact of AI enablement, feedback form, research my audience, what do readers want, or any request to gather structured feedback from stakeholders, clients, or an audience.
 ---
@@ -17,16 +17,16 @@ Designs and deploys the right survey for one of four recurring use cases. Pre-bu
 
 | Context | Survey type |
 |---|---|
-| Measuring AI adoption at Loxihart, before/after an enablement initiative | **AI Adoption Survey** → Section 1 |
-| End of a FlashFusion client engagement (workshop, audit, build, retainer) | **Post-Engagement Client Feedback** → Section 2 |
-| End of a training session or workshop (Loxihart or FlashFusion) | **Workshop Feedback** → Section 3 |
+| Measuring AI adoption at INT, before/after an enablement initiative | **AI Adoption Survey** → Section 1 |
+| End of a Loxihart client engagement (workshop, audit, build, retainer) | **Post-Engagement Client Feedback** → Section 2 |
+| End of a training session or workshop (INT or Loxihart) | **Workshop Feedback** → Section 3 |
 | Quarterly newsletter research, content planning input | **Audience Research** → Section 4 |
 
-If unclear, ask one question: "Is this for measuring AI adoption at Loxihart, getting client feedback after a project, end-of-workshop feedback, or researching your newsletter audience?"
+If unclear, ask one question: "Is this for measuring AI adoption at INT, getting client feedback after a project, end-of-workshop feedback, or researching your newsletter audience?"
 
 ---
 
-## Section 1: AI Adoption Survey (Loxihart)
+## Section 1: AI Adoption Survey (INT)
 
 **Purpose:** Establish baseline before an AI enablement initiative. Re-run at 60–90 days to measure change. The delta is your evidence of impact.
 
@@ -46,11 +46,11 @@ If unclear, ask one question: "Is this for measuring AI adoption at Loxihart, ge
 
 **Analysis step:** After 60–90 day re-run, compare each metric. A successful enablement initiative should show: adoption rate +15–30 points, confidence score +0.5–1.0, barrier distribution shifting away from "not sure how to start" toward workflow-integration issues (which are addressable with more specific training).
 
-**Reporting format:** Two-column table (Before / After) per metric, plus a one-paragraph narrative. Present to [PERSON] or relevant stakeholder. Drop into a Notion or Loxihart doc page — not a spreadsheet.
+**Reporting format:** Two-column table (Before / After) per metric, plus a one-paragraph narrative. Present to [PERSON] or relevant stakeholder. Drop into a Notion or INT doc page — not a spreadsheet.
 
 ---
 
-## Section 2: Post-Engagement Client Feedback (FlashFusion)
+## Section 2: Post-Engagement Client Feedback (Loxihart)
 
 **Purpose:** Measure client satisfaction, collect testimonial-quality quotes, surface improvements for the next engagement. Also creates the raw material for case studies.
 
@@ -63,7 +63,7 @@ If unclear, ask one question: "Is this for measuring AI adoption at Loxihart, ge
 **Target N:** Every client, every engagement, no exceptions. This is not optional for engagements over $500.
 
 **Key metrics:**
-- NPS (0–10): track over time as FlashFusion grows. Promoters (9–10), Passives (7–8), Detractors (0–6). NPS = % Promoters − % Detractors.
+- NPS (0–10): track over time as Loxihart grows. Promoters (9–10), Passives (7–8), Detractors (0–6). NPS = % Promoters − % Detractors.
 - Deliverable quality rating (1–5)
 - Communication rating (1–5)
 - Value-for-cost rating (1–5)
@@ -74,7 +74,7 @@ If unclear, ask one question: "Is this for measuring AI adoption at Loxihart, ge
 
 ---
 
-## Section 3: Workshop and Training Feedback (Loxihart + FlashFusion)
+## Section 3: Workshop and Training Feedback (INT + Loxihart)
 
 **Purpose:** Operational feedback on content quality and delivery. Anonymous. Used to improve the next session, not to evaluate attendance or measure adoption.
 
@@ -96,7 +96,7 @@ If unclear, ask one question: "Is this for measuring AI adoption at Loxihart, ge
 
 ---
 
-## Section 4: Audience Research (FlashFusion)
+## Section 4: Audience Research (Loxihart)
 
 **Purpose:** Understand what newsletter subscribers and content readers actually want. Feeds directly into `researching-content-opportunities` — this is the qualitative layer that keyword data can't give you.
 
@@ -166,7 +166,7 @@ For every question: if the answer came back negative, would you change something
 
 | Use case | Distribution method |
 |---|---|
-| AI adoption (Loxihart) | Collector link → Teams message or email |
+| AI adoption (INT) | Collector link → Teams message or email |
 | Post-engagement | Collector link in wrap-up email |
 | Workshop feedback | Collector link in session chat + QR code on final slide |
 | Audience research | Embed in newsletter + standalone follow-up email |

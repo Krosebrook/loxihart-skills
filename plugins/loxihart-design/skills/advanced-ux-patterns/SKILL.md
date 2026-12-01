@@ -297,7 +297,7 @@ These patterns apply directly to Kyle's production stack.
 - Error boundary + fallback: always define accessible error UI, not just `null`
 
 **Cross-skill callouts:**
-- Design tokens, brand colors, Loxihart/FlashFusion profiles → `managing-design-briefs`
+- Design tokens, brand colors, INT/Loxihart profiles → `managing-design-briefs`
 - Experience thesis, design system decisions, anti-slop audit → `elite-ui-design`
 - Code generation from a confirmed design brief → `frontend-design`
 - Prototyping fidelity, usability test plans, A/B experiment design → `prototyping-testing`

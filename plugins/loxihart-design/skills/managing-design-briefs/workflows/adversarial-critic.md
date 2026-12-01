@@ -35,11 +35,11 @@ Run each check against the completed brief. Assign severity: HIGH / MEDIUM / LOW
 Scan for:
 - Implied aesthetic decisions that conflict with the stated profile
 - Component descriptions that suggest the wrong profile's signature patterns
-  - "glassmorphic card" → fine for FlashFusion, **wrong for Loxihart**
-  - "flat enterprise card" → fine for Loxihart, **wrong for FlashFusion**
-  - "floating pill navigation" → FlashFusion only
-  - "Space Grotesk heading" → Loxihart only
-- Any color values in the brief that match the deprecated FlashFusion v2 tokens:
+  - "glassmorphic card" → fine for Loxihart, **wrong for INT**
+  - "flat enterprise card" → fine for INT, **wrong for Loxihart**
+  - "floating pill navigation" → Loxihart only
+  - "Space Grotesk heading" → INT only
+- Any color values in the brief that match the deprecated Loxihart v2 tokens:
   `#0F0618`, `#1A0B2E`, `#F472B6`, `90deg` gradient, Poppins as heading
 
 **Output if HIGH:** Flag the contamination point. Specify the correct token or pattern.

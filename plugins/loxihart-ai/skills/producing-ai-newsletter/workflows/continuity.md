@@ -5,7 +5,7 @@ Triggered by: `continuity update`, or automatically at the end of every draft cy
 ## Purpose
 
 The "Last Week We Said..." callback is the newsletter's trust signal. It shows readers
-that Loxihart tracks AI developments over time, not just reacting to headlines. Maintaining
+that INT tracks AI developments over time, not just reacting to headlines. Maintaining
 continuity across sessions is what separates this from a generic AI summary.
 
 ## The Continuity Log

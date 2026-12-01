@@ -11,9 +11,9 @@ description: >
   "split by lane", "apply all fixes", or "rebuild the artifact" — even if he
   doesn't say "lane" or "governance". Also triggers on: routine cards audit,
   cron library review, automation deck audit, scheduled-task governance check,
-  Loxihart vs FlashFusion bleed, lane contamination, n8n tenant collision,
+  INT vs Loxihart bleed, lane contamination, n8n tenant collision,
   pipeline-vs-recognized-revenue, data-source guard, count-bug, generator
-  rebuild, lane separation. PERSONAL/Loxihart context. NOT for app/codebase security
+  rebuild, lane separation. PERSONAL/INT context. NOT for app/codebase security
   audits (use code-auditor) and NOT for building a single new routine.
 metadata:
   version: "1.0.0"
@@ -28,11 +28,11 @@ Python generator so the data is single-source and verifiable.
 
 ## TL;DR
 
-Most "routine library" artifacts mix LOXIHART and PERSONAL lanes, schedule writes
+Most "routine library" artifacts mix INT and PERSONAL lanes, schedule writes
 to shared services, and contain cron jobs that read "today's session" in a fresh
-context that has no session. Audit for those four things first; if Loxihart routines
+context that has no session. Audit for those four things first; if INT routines
 are present in a PERSONAL artifact, **extract them to a separate reference-only
-Loxihart artifact** — Loxihart is SOC 2 / ISO aligned and Cowork is not in audit logs.
+INT artifact** — INT is SOC 2 / ISO aligned and Cowork is not in audit logs.
 
 ---
 
@@ -45,8 +45,8 @@ Handed a multi-routine artifact?
   └─ Run the 4-axis audit below.
 
 AXIS 1 — Lane bleed
-  ├─ Any routine that names/gates an Loxihart deploy, Loxihart velocity, Loxihart isolation?
-  │     → EXTRACT to a separate Loxihart-lane artifact (reference-only).
+  ├─ Any routine that names/gates an INT deploy, INT velocity, INT isolation?
+  │     → EXTRACT to a separate INT-lane artifact (reference-only).
   ├─ Any cross-connector routine (morning brief, follow-up scanner, repo audit,
   │   retro) with NO lane filter?  → add hard lane scope + "Unscoped — review".
   ├─ Any routine that aggregates lanes then "masks externally"? → that's still
@@ -81,13 +81,13 @@ Rebuild?
 ## Usage Examples
 
 **Example 1 — "Audit it myself as a fresh adversarial pass; keep them lane-specific."**
-→ Read the full data array. Find Loxihart routines living inside a FlashFusion
+→ Read the full data array. Find INT routines living inside a Loxihart
 (PERSONAL) artifact, unfiltered cross-connector routines, cron-scheduled Notion
 writes, and "read today's session" routines. Deliver a ranked audit with
 [SOURCED]/[GENERATED] footers and the shared-n8n-tenant decision flagged.
 
 **Example 2 — "all" (apply every fix).**
-→ Extract Loxihart routines to a reference-only Loxihart artifact; lane-filter the
+→ Extract INT routines to a reference-only INT artifact; lane-filter the
 cross-connector routines; gate the scheduled writes; add data-source guards;
 stagger schedule collisions; fix the count bug; rebuild both via a single
 generator; verify counts + lane-leak in code; present with a per-change changelog.
@@ -103,14 +103,14 @@ script to prove no collisions and no lane leakage.
 
 | Class | Tell | Fix |
 |---|---|---|
-| Lane bleed | Loxihart routine in a PERSONAL artifact; connector pull with no lane filter; "aggregate then mask" | Extract Loxihart → own artifact; add lane scope + Unscoped bucket; split data |
+| Lane bleed | INT routine in a PERSONAL artifact; connector pull with no lane filter; "aggregate then mask" | Extract INT → own artifact; add lane scope + Unscoped bucket; split data |
 | Scheduled-write governance | a CRON routine that writes Notion/Drive/CRM | draft-for-review + confirm + first-3-runs hold |
 | Runtime-empty | cron job "reviews today's conversation / reads memory edits / session count" | data-source guard that fails safe |
 | Integrity drift | header says 20, array has 40; "Won" deal shown as revenue; two crons same minute; ~30/240+ tool counts | recount dynamically; label pipeline vs recognized; stagger; correct to ~40 verified |
 
-**Lane law (from CLAUDE.md):** LOXIHART / PERSONAL / FREELANCE are strictly
-isolated. Loxihart is SOC 2 / ISO 27001 aligned and **Cowork activity is NOT in audit
-logs** — so extracted Loxihart artifacts are *reference specs*, not Cowork runtimes.
+**Lane law (from CLAUDE.md):** INT / PERSONAL / FREELANCE are strictly
+isolated. INT is SOC 2 / ISO 27001 aligned and **Cowork activity is NOT in audit
+logs** — so extracted INT artifacts are *reference specs*, not Cowork runtimes.
 Mark them loudly.
 
 ---
@@ -119,11 +119,11 @@ Mark them loudly.
 
 **Lane-scope header** (for any cross-connector routine):
 ```
-LANE SCOPE (NON-NEGOTIABLE): PERSONAL lane only — FlashFusion, ChaosClubCo,
-memoir, [PERSON]. Do NOT pull, read, surface, or mix any LOXIHART source. Filter
+LANE SCOPE (NON-NEGOTIABLE): PERSONAL lane only — Loxihart, ChaosClubCo,
+memoir, [PERSON]. Do NOT pull, read, surface, or mix any INT source. Filter
 every connector step by PERSONAL-lane labels/projects. If a record's lane cannot
 be determined, exclude it and list it once under "Unscoped — review". Never
-merge Loxihart and PERSONAL items into one list.
+merge INT and PERSONAL items into one list.
 ```
 
 **Scheduled-write gate** (for any CRON that wrote to a shared service):
@@ -177,8 +177,8 @@ Routine record shape: `{type:"CRON"|"API", n, title, trigger, u, t, k(bool, Kyle
 HTML-escape `title/trigger/rank/instructions` in the renderer (`&`,`<`,`>`) since
 data now arrives as JSON, not pre-escaped HTML.
 
-**Loxihart de-branding** — pass an accent override so the Loxihart artifact is visibly NOT
-FlashFusion purple:
+**INT de-branding** — pass an accent override so the INT artifact is visibly NOT
+Loxihart purple:
 ```python
 INT_ACCENT = """:root{ --surface-base:#0B1220; --accent-primary:#64748B;
   --gradient-accent:linear-gradient(90deg,#475569 0%,#64748B 55%,#0EA5E9 100%);
@@ -199,12 +199,12 @@ print(len(pr), sum(1 for r in pr if r['type']=='CRON'), sum(1 for r in pr if r['
 print("hardcoded 'of 20':", "of 20" in h)                       # must be False
 # schedule collisions?
 print({k:v for k,v in Counter(r['trigger'] for r in pr if r['type']=='CRON').items() if v>1} or "NONE")
-# lane leak — Loxihart routine titles must NOT appear in PERSONAL:
-leak = [r['title'] for r in pr if r['title'] in {"Skills Library Compliance Check","Loxihart Lane Isolation Check"}]
+# lane leak — INT routine titles must NOT appear in PERSONAL:
+leak = [r['title'] for r in pr if r['title'] in {"Skills Library Compliance Check","INT Lane Isolation Check"}]
 print("leak:", leak or "NONE")
 ```
-Confirm: counts match data, no `of 20` hardcode, no cron collisions, no Loxihart
-titles in PERSONAL, Loxihart file applies the slate accent (`#64748B`) and carries a
+Confirm: counts match data, no `of 20` hardcode, no cron collisions, no INT
+titles in PERSONAL, INT file applies the slate accent (`#64748B`) and carries a
 "do not run in Cowork" banner (≥2 mentions).
 
 ---
@@ -216,8 +216,8 @@ titles in PERSONAL, Loxihart file applies the slate accent (`#64748B`) and carri
    block was appended without updating the hardcoded stats or the `X of 20`
    results line). Always count `ROUTINES.length` and make every stat dynamic.
 
-2. **"Aggregate then mask" is still lane bleed.** A routine that pulls Loxihart +
-   PERSONAL into one report and then says "don't surface Loxihart externally" already
+2. **"Aggregate then mask" is still lane bleed.** A routine that pulls INT +
+   PERSONAL into one report and then says "don't surface INT externally" already
    commingled the lanes in context. The fix is to split the data source, not to
    mask the output.
 
@@ -227,12 +227,12 @@ titles in PERSONAL, Loxihart file applies the slate accent (`#64748B`) and carri
    a fresh context with none of that. Without a guard they emit hollow output.
    Add the data-source guard; fail safe.
 
-4. **Loxihart routines must never execute in Cowork.** Loxihart is SOC 2 / ISO 27001
-   aligned; Cowork activity is not captured in audit logs. Extracted Loxihart
+4. **INT routines must never execute in Cowork.** INT is SOC 2 / ISO 27001
+   aligned; Cowork activity is not captured in audit logs. Extracted INT
    artifacts are reference specs only — banner them in red and say so.
 
 5. **Shared infra across lanes is a decision, not a code fix.** `krosebrook.app.
-   n8n.cloud` is claimed by LOXIHART in CLAUDE.md but used by FlashFusion routines;
+   n8n.cloud` is claimed by INT in CLAUDE.md but used by Loxihart routines;
    a single PROJECT_STATE.md holds all lanes. You can't resolve tenancy by
    editing instructions — flag it for Kyle and make the routines read-only + lane-noted.
 
@@ -262,7 +262,7 @@ titles in PERSONAL, Loxihart file applies the slate accent (`#64748B`) and carri
 
 - ☐ Read the full data array, not just the header — actual count recorded
 - ☐ All four axes audited (lane bleed / governance / runtime-empty / integrity)
-- ☐ Loxihart routines extracted to a reference-only Loxihart artifact with SOC2 banner
+- ☐ INT routines extracted to a reference-only INT artifact with SOC2 banner
 - ☐ Cross-connector routines lane-scoped with an "Unscoped — review" bucket
 - ☐ Scheduled writes gated (draft → confirm → first-3-runs hold)
 - ☐ Data-source guards on every "reads today's session/memory" routine
@@ -276,12 +276,12 @@ titles in PERSONAL, Loxihart file applies the slate accent (`#64748B`) and carri
 
 ## CLAIMS / COUNTEREXAMPLES / CONTRADICTIONS
 
-- [SOURCED — CLAUDE.md] Three strictly isolated lanes; Loxihart is SOC 2/ISO aligned;
+- [SOURCED — CLAUDE.md] Three strictly isolated lanes; INT is SOC 2/ISO aligned;
   "Cowork activity NOT in audit logs"; "Never schedule tasks that … write to
   shared services"; "First 3 runs of any new scheduled task: surface for review."
 - [SOURCED — this session] The audited artifact's array held 40 routines while
-  header/stats/audit all hardcoded 20; Loxihart routines (#9, #18) and an Loxihart-spanning
-  #14 lived inside a FlashFusion artifact; CRON #3/#7 wrote Notion on a schedule;
+  header/stats/audit all hardcoded 20; INT routines (#9, #18) and an INT-spanning
+  #14 lived inside a Loxihart artifact; CRON #3/#7 wrote Notion on a schedule;
   CRON #12/#20 + API #16 read session/memory in a fresh context.
 - [GENERATED] The single-source generator (json.dumps injection + dynamic counts)
   is the lowest-risk rebuild vehicle — reasoned from hitting the triple-quote and

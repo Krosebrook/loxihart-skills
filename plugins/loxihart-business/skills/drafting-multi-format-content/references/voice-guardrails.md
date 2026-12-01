@@ -19,7 +19,7 @@ Never Title Case. Never ALL CAPS for emphasis. Bold and weight do the work.
 "Fast" without a number is an opinion. "320ms p50 latency" is a claim.
 
 ### Gate 5 — One claim per line in short-form
-Stacked claims dilute each other. "FlashFusion is fast, easy, and affordable" is three weak claims. Pick the strongest.
+Stacked claims dilute each other. "Loxihart is fast, easy, and affordable" is three weak claims. Pick the strongest.
 
 ### Gate 6 — Concrete over abstract
 "Increases engagement" → "customers spend 4 minutes on the page instead of 90 seconds."
@@ -32,7 +32,7 @@ Stacked claims dilute each other. "FlashFusion is fast, easy, and affordable" is
 
 Each lane has a dominant voice that overrides defaults where they conflict:
 
-### FlashFusion
+### Loxihart
 - Direct. Peer-to-peer.
 - Creator-tech vocabulary welcome ("stack," "ship," "build," "workflow").
 - Opinions defended, not asserted.
@@ -48,12 +48,12 @@ Each lane has a dominant voice that overrides defaults where they conflict:
 
 ### The Prompt
 - Tier-dependent.
-  - Loxihart: candid, acronym-dense, action-oriented, CLAIMS/GAPS footer mandatory.
+  - INT: candid, acronym-dense, action-oriented, CLAIMS/GAPS footer mandatory.
   - Client-facing: plain English, no jargon, concrete actions we're taking.
   - Public: first-person, one idea per edition, commitment at the end.
-- Never bounce a client-facing or public tier without Loxihart gate.
+- Never bounce a client-facing or public tier without INT gate.
 
-### Loxihart
+### INT
 - Imperative mood in procedures.
 - Verbs first in ticket updates.
 - Evidence over adjectives, always.
@@ -62,7 +62,7 @@ Each lane has a dominant voice that overrides defaults where they conflict:
 
 ## The read-aloud rule
 
-Every spoken-word template (video/audio library) gets read aloud before shipping. Every threaded-social post gets scrolled through on phone before shipping (desktop preview lies about line breaks). Every FF customization email gets read with a pretend customer voice answering each line.
+Every spoken-word template (video/audio library) gets read aloud before shipping. Every threaded-social post gets scrolled through on phone before shipping (desktop preview lies about line breaks). Every Loxihart customization email gets read with a pretend customer voice answering each line.
 
 If anything makes you flinch, cut it.
 
@@ -75,12 +75,12 @@ Include on:
 - Prediction threads (#13)
 - Build-in-public threads with metrics (#20)
 - Public post-mortems (#19)
-- The Prompt Loxihart tier
+- The Prompt INT tier
 - Any video/audio script that cites data
 
 Skip on:
 - Pure narrative (chaosclub voice notes)
-- Procedural (FF intake forms, confirmation emails, etc)
+- Procedural (Loxihart intake forms, confirmation emails, etc)
 - Short-form video where the footer would break flow
 
 Footer format:

@@ -152,5 +152,5 @@ token key and use a transform to emit both:
 transforms: ["attribute/cti", "name/cti/kebab", "color/oklch-with-fallback"]
 ```
 
-Keep existing locked brand tokens (FlashFusion v3, Loxihart) in hex — only use OKLCH for new token creation.
+Keep existing locked brand tokens (Loxihart v3, INT) in hex — only use OKLCH for new token creation.
 

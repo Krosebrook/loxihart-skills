@@ -1,6 +1,6 @@
 # Loxihart Design Tokens
 
-Enterprise-clean, accessibility-forward, dark dense aesthetic.
+Neon-glass, dark-mode primary, glassmorphic card aesthetic.
 Sourced from managing-design-briefs v3.0.0 — do not modify without updating both.
 
 ---
@@ -10,44 +10,51 @@ Sourced from managing-design-briefs v3.0.0 — do not modify without updating bo
 ```css
 :root {
   /* === SURFACES === */
-  --surface-base:    #0a0a0f;   /* page background */
-  --surface-raised:  #111118;   /* cards, panels */
-  --surface-overlay: #18181f;   /* modals, dropdowns */
+  --surface-base:    #0F0618;   /* page background — deep void purple */
+  --surface-raised:  #1A0B2E;   /* cards, panels */
+  --surface-overlay: #251443;   /* modals, elevated layers */
 
   /* === BORDERS === */
-  --border-primary:   #2a2a38;  /* structural dividers, card borders */
-  --border-secondary: #1e1e28;  /* subtle separators */
+  --border-primary:   rgba(168, 85, 247, 0.2);  /* default card/panel borders */
+  --border-active:    rgba(168, 85, 247, 0.4);  /* focused, hovered, selected */
 
-  /* === ACCENT === */
-  /* Electric violet — max 10% of visible surface. Signal only. */
-  --accent:          hsl(262, 83%, 68%);
-  --accent-dim:      hsl(262, 60%, 45%);  /* background tints, badge fills */
-  --accent-glow:     hsl(262, 83%, 68%, 0.15); /* for box-shadow glows */
+  /* === ACCENT — GLOW TRIAD === */
+  --accent-primary:   #A855F7;  /* purple — primary actions, highlights */
+  --accent-secondary: #F472B6;  /* pink — secondary, decorative */
+  --accent-cyan:      #22D3EE;  /* cyan — data, confirmation, contrast accent */
+
+  /* Gradient — use on hero text, key CTAs, progress fills */
+  --gradient-accent: linear-gradient(90deg, #A855F7 0%, #F472B6 55%, #22D3EE 100%);
+
+  /* Glow effects — use sparingly for active/hover depth */
+  --glow-primary:  0 0 20px rgba(168, 85, 247, 0.4);
+  --glow-secondary: 0 0 20px rgba(244, 114, 182, 0.3);
+  --glow-subtle:   0 0 12px rgba(168, 85, 247, 0.2);
 
   /* === TEXT === */
-  --text-primary:    #f0f0f5;   /* headings, primary content */
-  --text-secondary:  #9898a8;   /* secondary labels, metadata */
-  --text-tertiary:   #52525e;   /* disabled, placeholder — large text only */
-  --text-inverse:    #0a0a0f;   /* on light backgrounds (rare) */
+  --text-primary:   #F8FAFC;   /* headings, primary content */
+  --text-secondary: #CBD5E1;   /* secondary labels, metadata */
+  --text-tertiary:  #64748B;   /* disabled, placeholder */
 
   /* === TYPOGRAPHY === */
-  --font-heading: 'Space Grotesk', 'DM Sans', sans-serif;
-  --font-body:    'Inter', 'DM Sans', system-ui, sans-serif;
-  --font-code:    'IBM Plex Mono', 'Fira Code', monospace;
+  --font-heading: 'Instrument Serif', Georgia, serif;
+  --font-body:    'Geist', system-ui, sans-serif;
+  --font-code:    'Geist Mono', 'Courier New', monospace;
 
   /* === TYPE SCALE === */
-  --text-xs:   11px;
-  --text-sm:   13px;
-  --text-base: 14px;
-  --text-md:   16px;
-  --text-lg:   20px;
-  --text-xl:   24px;
-  --text-2xl:  32px;
-  --text-3xl:  48px;
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   20px;
+  --text-lg:   24px;
+  --text-xl:   32px;
+  --text-2xl:  48px;
+  --text-3xl:  64px;
 
   /* === FONT WEIGHTS === */
   --weight-regular: 400;
   --weight-medium:  500;
+  --weight-semibold: 600;
   --weight-bold:    700;
 
   /* === LINE HEIGHT === */
@@ -68,28 +75,35 @@ Sourced from managing-design-briefs v3.0.0 — do not modify without updating bo
   --space-16: 64px;
 
   /* === BORDER RADIUS === */
-  --radius-sm:  4px;   /* inputs, badges */
-  --radius-md:  6px;   /* cards, modals */
-  --radius-lg:  8px;   /* panels */
+  --radius-sm:  8px;    /* inputs, small elements */
+  --radius-md:  12px;   /* cards, panels */
+  --radius-lg:  16px;   /* glassmorphic cards */
+  --radius-xl:  24px;   /* hero sections, large containers */
   --radius-full: 999px; /* pills, avatars */
 
-  /* === SEMANTIC COLORS === */
-  --color-success:  #22c55e;
-  --color-warning:  #f59e0b;
-  --color-error:    #ef4444;
-  --color-info:     #38bdf8;
+  /* === GLASS EFFECT (signature) === */
+  --glass-bg:     rgba(15, 6, 24, 0.6);
+  --glass-blur:   backdrop-filter: blur(12px);
+  --glass-border: 1px solid rgba(168, 85, 247, 0.2);
+  /* Usage: background: var(--glass-bg); backdrop-filter: blur(12px);
+     border: var(--glass-border); border-radius: var(--radius-lg); */
 
-  /* Muted variants for background fills */
-  --color-success-bg: rgba(34, 197, 94, 0.1);
-  --color-warning-bg: rgba(245, 158, 11, 0.1);
-  --color-error-bg:   rgba(239, 68, 68, 0.1);
-  --color-info-bg:    rgba(56, 189, 248, 0.1);
+  /* === SEMANTIC COLORS === */
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error:   #f87171;
+  --color-info:    #22D3EE;  /* same as accent-cyan — intentional */
+
+  --color-success-bg: rgba(74, 222, 128, 0.1);
+  --color-warning-bg: rgba(251, 191, 36, 0.1);
+  --color-error-bg:   rgba(248, 113, 113, 0.1);
+  --color-info-bg:    rgba(34, 211, 238, 0.1);
 
   /* === SHADOWS === */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
-  /* On dark surfaces — always near-black shadows, never colored */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.7);
+  --shadow-glow: var(--glow-primary);  /* for highlighted cards */
 
   /* === Z-INDEX === */
   --z-base:     1;
@@ -107,29 +121,99 @@ Sourced from managing-design-briefs v3.0.0 — do not modify without updating bo
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 ```
 
 ---
 
 ## Loxihart Aesthetic Rules
 
-**Flat, not glossy.** Loxihart uses no glassmorphism. Cards are flat with a 1px border.
-**Accent is a signal.** Violet appears on active states, badges, focus rings, and key metrics. Never decorative.
-**Dense but breathable.** Use 8pt grid. Don't add whitespace for aesthetics — use it for hierarchy.
-**Navigation is flat.** Command palette is primary. Max 4 icon tabs. No nested menus.
+**Glass is the signature.** Cards use backdrop-filter blur + semi-transparent background.
+Every card has a subtle purple border — not solid, rgba only.
+**Glow is earned.** Apply `--glow-primary` on active states and hero elements only.
+Max 1–2 glowing elements per screen. Overuse kills the effect.
+**Gradient accent = hero moments.** Use `--gradient-accent` on:
+- Hero text / display headlines
+- Primary CTA buttons
+- Progress bars / completion indicators
+Never on body text, secondary labels, or background fills.
+**Navigation:** Bottom nav for mobile. Top nav for desktop. Never a sidebar.
 
 ---
 
 ## Base Component Styles
 
-### Card
+### Glass Card
 ```css
-.card {
-  background: var(--surface-raised);
-  border: 1px solid var(--border-primary);
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.glass-card:hover {
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: var(--glow-subtle);
+}
+```
+
+### Gradient Text
+```css
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+```
+
+### Primary Button
+```css
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-md);
-  padding: var(--space-4);
+  background: var(--gradient-accent);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: opacity 150ms ease, box-shadow 200ms ease;
+}
+.btn-primary:hover {
+  opacity: 0.92;
+  box-shadow: var(--glow-primary);
+}
+```
+
+### Secondary Button (Glass)
+```css
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.btn-secondary:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.5);
 }
 ```
 
@@ -138,72 +222,30 @@ Sourced from managing-design-briefs v3.0.0 — do not modify without updating bo
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  backdrop-filter: blur(4px);
 }
-
-.badge--accent  { background: var(--accent-dim);      color: var(--accent); }
+.badge--purple  { background: rgba(168, 85, 247, 0.15); color: var(--accent-primary); border: 1px solid rgba(168, 85, 247, 0.3); }
+.badge--pink    { background: rgba(244, 114, 182, 0.15); color: var(--accent-secondary); border: 1px solid rgba(244, 114, 182, 0.3); }
+.badge--cyan    { background: rgba(34, 211, 238, 0.15); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.3); }
 .badge--success { background: var(--color-success-bg); color: var(--color-success); }
 .badge--error   { background: var(--color-error-bg);   color: var(--color-error); }
-.badge--warning { background: var(--color-warning-bg); color: var(--color-warning); }
-```
-
-### Button
-```css
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-  transition: background 150ms ease, opacity 150ms ease;
-  border: 1px solid transparent;
-}
-
-.btn--primary {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
-.btn--primary:hover { opacity: 0.9; }
-
-.btn--secondary {
-  background: transparent;
-  color: var(--text-primary);
-  border-color: var(--border-primary);
-}
-.btn--secondary:hover { background: var(--surface-raised); }
-
-.btn--ghost {
-  background: transparent;
-  color: var(--text-secondary);
-  border-color: transparent;
-}
-.btn--ghost:hover { color: var(--text-primary); background: var(--surface-raised); }
-
-.btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
 ```
 
 ### Input
 ```css
 .input {
   width: 100%;
-  background: var(--surface-base);
-  border: 1px solid var(--border-primary);
+  background: rgba(15, 6, 24, 0.8);
+  border: 1px solid rgba(168, 85, 247, 0.2);
   border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   font-family: var(--font-body);
   font-size: var(--text-base);
   color: var(--text-primary);
@@ -212,10 +254,9 @@ Sourced from managing-design-briefs v3.0.0 — do not modify without updating bo
 .input::placeholder { color: var(--text-tertiary); }
 .input:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
 }
-.input:invalid { border-color: var(--color-error); }
 ```
 
 ---
@@ -223,8 +264,8 @@ Sourced from managing-design-briefs v3.0.0 — do not modify without updating bo
 ## Cross-Profile Isolation
 
 **Never use in Loxihart outputs:**
-- FlashFusion glow: `#A855F7` at FlashFusion saturation
-- Glassmorphism (backdrop-filter, frosted glass effects)
-- Poppins font
-- `#0F0618` background
-- Gradient overlays for decorative purposes
+- INT void surface: `#0a0a0f`
+- Space Grotesk font
+- Flat card style (no blur, no gradient border)
+- Solid-fill accent usage above 10% of surface
+- INT's `hsl(262, 83%, 68%)` variant — Loxihart uses `#A855F7`

@@ -63,8 +63,8 @@ Fix failures before proceeding.
 3. Pattern is consistent with the active profile
 
 **Profile nav constraints:**
-- Loxihart: command palette or flat icon tabs (max 4). No sidebar without justification. No pill nav.
-- FlashFusion: floating pill with blur. No sidebar. No flat tab bar on desktop.
+- INT: command palette or flat icon tabs (max 4). No sidebar without justification. No pill nav.
+- Loxihart: floating pill with blur. No sidebar. No flat tab bar on desktop.
 
 **FAIL:** Pattern unnamed, unjustified, or profile-mismatched.
 
@@ -128,7 +128,7 @@ After running all 7, produce this block:
 
 ```
 Anti-slop audit complete.
-Profile: [Loxihart | FlashFusion]
+Profile: [INT | Loxihart]
 Gate 1 — Language:       [✓ PASS | ✗ FAIL — reason]
 Gate 2 — Accent:         [✓ PASS | ✗ FAIL — reason]
 Gate 3 — Differentiator: [✓ PASS | ✗ FAIL — reason]

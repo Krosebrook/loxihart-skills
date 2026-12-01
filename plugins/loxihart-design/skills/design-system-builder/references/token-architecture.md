@@ -268,6 +268,6 @@ equal across hues. HSL 500→600 steps look inconsistent when hue changes (e.g.,
 - Output: emit both `oklch()` value and hex fallback in CSS using `@supports`
 - Or: keep hex as token value, use OKLCH in gradient-specific utility classes only
 
-**Do not migrate locked brand profiles to OKLCH** — FlashFusion v3 and Loxihart tokens are managed
+**Do not migrate locked brand profiles to OKLCH** — Loxihart v3 and INT tokens are managed
 in `managing-design-briefs` as hex. OKLCH is for new token system authoring only.
 

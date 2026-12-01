@@ -1,4 +1,4 @@
-# Voice Rules — Kyle Rosebrook / Abstrekkt / Loxihart
+# Voice Rules — Kyle Rosebrook / Abstrekkt / INT
 
 ## Non-negotiable constraints
 

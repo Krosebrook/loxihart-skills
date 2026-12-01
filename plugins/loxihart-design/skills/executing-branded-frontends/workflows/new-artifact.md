@@ -13,7 +13,7 @@ Document confirmed answers as a comment block at the top of the output:
 
 ```
 <!-- 
-  Profile: Loxihart
+  Profile: INT
   Component: Ticket status panel showing open/in-progress/resolved counts
   Differentiator: Monospaced counts to signal precision; left column intentionally wider
   States: loading (skeleton), empty (no tickets yet), error (API failure), idle (data)
@@ -29,10 +29,10 @@ Do not proceed to Step 2 without confirmed answers.
 
 Based on confirmed profile:
 
-**Loxihart** → Read `designs/Loxihart-tokens.md`
+**INT** → Read `designs/INT-tokens.md`
 Copy the full `:root { }` CSS variable block into the artifact's `<style>` or `GlobalStyles` component.
 
-**FlashFusion** → Read `designs/FlashFusion-tokens.md`
+**Loxihart** → Read `designs/Loxihart-tokens.md`
 Copy the full `:root { }` CSS variable block.
 
 **Custom** → Define tokens inline based on brief answers.

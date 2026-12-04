@@ -95,7 +95,7 @@ What do you need?
 
 **Symptom:** Workflows calling Base44 APIs return 401 Unauthorized or
 silently fail without execution. Affects the 11 workflows connected to
-the Loxihart platform (app.flashfusion.co).
+the Loxihart platform (app.loxihart.com).
 
 **Root cause:** Base44 uses short-lived Bearer tokens, not static API keys.
 n8n credential stores treat these as static credentials. When the token

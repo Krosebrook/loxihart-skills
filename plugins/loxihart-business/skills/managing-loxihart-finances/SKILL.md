@@ -138,7 +138,7 @@ Log all business expenses throughout the year — do not reconstruct at tax time
 
 **Likely Loxihart deductible categories:**
 - Software and SaaS (Claude, Vercel, Supabase, Notion, n8n, all tools used for client work)
-- Domain and hosting (flashfusion.co, all platform costs)
+- Domain and hosting (loxihart.com, all platform costs)
 - Equipment (laptop, monitor, peripherals — if purchased for business)
 - Home office (requires dedicated space, consistent use — consult CPA before claiming)
 - Professional development (courses, books, conferences)

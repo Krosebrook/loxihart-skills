@@ -57,7 +57,7 @@ font: Instrument Serif (display) + Geist (body) + Geist Mono (labels)
 - Anti-hype, ROI-grounded, sales-coded but not sales-y
 - Peer-level B2B register — competence story, not productivity story
 - No fabricated case study numbers. All claims need sources or [GENERATED] tags.
-- CTA block allowed at bottom: links to `audit.flashfusion.co`
+- CTA block allowed at bottom: links to `audit.loxihart.com`
 
 ### Forbidden
 - ChaosClubCo / ChaosCollective (retired — never in new copy)

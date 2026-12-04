@@ -22,16 +22,16 @@ describe("model allowlist", () => {
 });
 
 describe("origin allowlist", () => {
-  const allowed = ["https://tools.flashfusion.co"];
+  const allowed = ["https://tools.loxihart.com"];
   it("reflects only allowlisted origins", () => {
-    expect(isAllowedOrigin("https://tools.flashfusion.co", allowed)).toBe(true);
+    expect(isAllowedOrigin("https://tools.loxihart.com", allowed)).toBe(true);
     expect(isAllowedOrigin("https://evil.example", allowed)).toBe(false);
     expect(isAllowedOrigin(null, allowed)).toBe(false);
   });
   it("cors omits ACAO for a disallowed origin", () => {
     expect(corsHeaders("https://evil.example", allowed)["Access-Control-Allow-Origin"]).toBeUndefined();
-    expect(corsHeaders("https://tools.flashfusion.co", allowed)["Access-Control-Allow-Origin"]).toBe(
-      "https://tools.flashfusion.co"
+    expect(corsHeaders("https://tools.loxihart.com", allowed)["Access-Control-Allow-Origin"]).toBe(
+      "https://tools.loxihart.com"
     );
   });
 });

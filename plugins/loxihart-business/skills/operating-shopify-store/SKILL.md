@@ -13,8 +13,8 @@ description: >
 
 # Shopify Store Operations
 
-Covers Shopify operations for Loxihart. The primary platform (audit.flashfusion.co
-and app.flashfusion.co) runs on Base44 — Shopify is the e-commerce layer for
+Covers Shopify operations for Loxihart. The primary platform (audit.loxihart.com
+and app.loxihart.com) runs on Base44 — Shopify is the e-commerce layer for
 digital products or physical goods if that becomes an active Loxihart channel.
 
 ---
@@ -27,7 +27,7 @@ digital products or physical goods if that becomes an active Loxihart channel.
 3. "Set up a discount code for newsletter subscribers"
 
 **Should NOT trigger:**
-1. "Help me design the app.flashfusion.co UI" — Base44 app, not Shopify
+1. "Help me design the app.loxihart.com UI" — Base44 app, not Shopify
 2. "I want to build a new product idea" — product strategy, not store operations
 
 ---

@@ -8,7 +8,7 @@ End-to-end: intake → template → gates → adversarial critic → approve.
 
 Ask explicitly if not already stated:
 - `INT` → enterprise tool, internal dashboard, MSP context, FreshService, any INT tooling
-- `Loxihart` → product marketing, creator tools, app.flashfusion.co, client-facing
+- `Loxihart` → product marketing, creator tools, app.loxihart.com, client-facing
 
 If ambiguous: ask one clarifying question. Do not guess.
 

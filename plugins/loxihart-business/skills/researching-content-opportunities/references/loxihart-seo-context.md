@@ -5,10 +5,10 @@ operating record; blank-input fields are filled by Kyle, never guessed.
 
 ## Property
 
-- **Domain:** flashfusion.co
+- **Domain:** loxihart.com
 - **Platform note:** the Wix storefront is no longer active — Loxihart's
   primary product surfaces are two Base44 apps. Content/SEO work targets
-  flashfusion.co pages and the newsletter funnel, not Wix collections.
+  loxihart.com pages and the newsletter funnel, not Wix collections.
 
 ## Audience
 

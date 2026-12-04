@@ -27,7 +27,7 @@ Reference essay to copy from: any `lb-essay-*.html` (e.g. `lb-essay-01`,
 - **Claim tags:** `<span class="tag tag-s">[SOURCED]</span>` /
   `<span class="tag tag-g">[GENERATED]</span>`.
 - **Footer note (standard):** "Load-Bearing covers AI tools tested in real use —
-  no hype, no sales pitch, just what holds. flashfusion.co"
+  no hype, no sales pitch, just what holds. loxihart.com"
 
 ⚠ **Brand-token drift.** Shipped essays use `--accent:#c9a96e`; the Abstrekkt
 brand doc specifies brass `#C8A86A`. MATCH the shipped assets for consistency,

@@ -22,7 +22,7 @@ Load `references/loxihart-seo-context.md` before running any search step.
 Finds keywords where Loxihart's competitors rank but Loxihart does not.
 
 1. Semrush → Keyword Gap tool
-2. Enter `flashfusion.co` + 2–3 competitor domains from the context file's competitor list
+2. Enter `loxihart.com` + 2–3 competitor domains from the context file's competitor list
 3. Filter results:
    - Competitors rank positions 1–20
    - Loxihart does not rank in top 100
@@ -49,7 +49,7 @@ Finds what's gaining traction right now in Loxihart's content pillars.
 
 Finds Loxihart content already ranking in positions 10–50 — "almost there" opportunities that need a push, not new content.
 
-1. Ahrefs → Site Explorer → `flashfusion.co`
+1. Ahrefs → Site Explorer → `loxihart.com`
 2. Organic keywords → filter position 10–50
 3. Note 3–5 terms where a content refresh or targeted internal link could move rankings
 
@@ -127,4 +127,4 @@ Do not run both tools on the same task — pick the better one per job.
 - **Don't produce more than 15 prioritized targets.** Longer lists don't get used.
 - **Don't skip the competitor gap step.** Writing what you want vs. what has a gap are different activities.
 - **Don't confuse social reach with SEO.** LinkedIn impressions have no bearing on Google rankings.
-- **Don't run this without a live content hub.** SEO research is premature if `flashfusion.co/blog` doesn't exist yet. If the hub isn't live, the first output of this skill should be: "Build the content hub first."
+- **Don't run this without a live content hub.** SEO research is premature if `loxihart.com/blog` doesn't exist yet. If the hub isn't live, the first output of this skill should be: "Build the content hub first."

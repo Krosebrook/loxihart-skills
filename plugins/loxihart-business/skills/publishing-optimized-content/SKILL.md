@@ -113,7 +113,7 @@ Output the JSON-LD block. It goes in the `<head>` of the published page, not inl
 - [ ] Schema block generated (Step 2)
 - [ ] Canonical URL set (no duplicate indexing risk)
 - [ ] Open Graph title, description, and image set
-- [ ] Publishing to `flashfusion.co/blog` (not Substack as primary) and URL submitted to Google Search Console
+- [ ] Publishing to `loxihart.com/blog` (not Substack as primary) and URL submitted to Google Search Console
 
 ---
 
@@ -126,8 +126,8 @@ Brand: Loxihart — AI consulting and workflow automation
 Audience: AI practitioners, consultants, IT professionals
 Tone: Direct, specific, no filler. Technical when appropriate. First-person where natural.
 Content pillars: AI agents, workflow automation, AI enablement, tool consolidation, consulting operations
-Domain: flashfusion.co
-Primary content hub: flashfusion.co/blog
+Domain: loxihart.com
+Primary content hub: loxihart.com/blog
 Newsletter: Substack (syndication only, not primary SEO surface)
 Keyword difficulty target: under 40
 ```
@@ -137,7 +137,7 @@ Keyword difficulty target: under 40
 ## Anti-Patterns
 
 - **Don't skip PRE-WRITE mode.** Writing without a brief and then trying to optimize the resulting post is consistently worse than brief-first. Structure matters before the first sentence.
-- **Don't publish on Substack as the primary surface.** Google indexes Substack poorly relative to a self-hosted blog. Publish on `flashfusion.co/blog` first, then syndicate.
+- **Don't publish on Substack as the primary surface.** Google indexes Substack poorly relative to a self-hosted blog. Publish on `loxihart.com/blog` first, then syndicate.
 - **Don't treat keyword density as a ceiling.** The checklist sets a floor (keyword appears in opening, H1, at least one H2). Going beyond that to stuff keywords degrades the content.
 - **Don't skip schema.** It's a five-minute step with compounding value. Rich results in Google Search come from schema. Always generate it.
 - **Don't publish without the internal links.** They're the most skipped step and also among the highest-ROI. Two minimum, planned during PRE-WRITE.

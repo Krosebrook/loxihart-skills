@@ -88,11 +88,11 @@ Query patterns to cover (no bundled reference file; write against the live schem
 - [ ] Data provenance annotated (system + date range)
 - [ ] Data quality flags present if n < 30
 - [ ] No service_role keys in output
-- [ ] Output formatted for The Prompt or .docx (via loxihart-doc-generator)
+- [ ] Output formatted for In the Abstrekkt or .docx (via loxihart-doc-generator)
 - [ ] Dashboard: Notion link + last-updated timestamp
 
 ## Integration
-→ **the-prompt-newsletter** — research input
+→ **producing-ai-newsletter**: research input for In the Abstrekkt
 → **loxihart-doc-generator** — Loxihart-branded .docx output
 → **loxihart-ai-enablement-pm** — data backing for proposals
 → **staff-engineer-v4** — observability + system performance analysis

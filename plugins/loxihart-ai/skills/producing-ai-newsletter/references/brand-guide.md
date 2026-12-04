@@ -1,165 +1,148 @@
-# Brand Guide — The Prompt Newsletter
+# Brand Guide: In the Abstrekkt Newsletter
 
 ## Newsletter Identity
 
 | Field | Value |
 |-------|-------|
-| **Name** | The Prompt |
-| **Tagline** | by INT · Your weekly AI intelligence brief |
-| **Visual signature** | `> THE PROMPT█` — terminal prompt `>` + blinking block cursor |
-| **Design concept** | Terminal/code aesthetic. The `>` is the universal "something is about to happen in AI" symbol. The blinking cursor signals the next output is coming — this is it. |
+| **Name** | In the Abstrekkt |
+| **Publisher** | Loxihart (an Abstrekkt venture) |
+| **Tagline** | Your weekly AI intelligence brief |
+| **Visual signature** | `> IN THE ABSTREKKT_`: terminal prompt `>` + block cursor |
+| **Design concept** | Terminal aesthetic on Loxihart dark glass. The `>` says something is about to run; the cursor says this edition is the output. |
+| **Home** | blog.abstrekkt.com (the In the Abstrekkt blog) |
 
-## INT Brand Colors
+## Brand Tokens (Loxihart v3)
 
-| Color | Name | Hex | Usage |
-|-------|------|-----|-------|
-| 🟠 Orange | Meteor | `#E2690E` | Primary accent, `>` cursor, callout borders, Stat of the Week box, left/top border bar |
-| 🔵 Light Blue | Deep Space | `#5391AA` | Secondary accent, links, Did You Know box, section dividers, tier badges |
-| 🔷 Dark Blue | Eclipse | `#00405F` | Header background, headings, sign-off block, model table headers |
-| ⬜ White | — | `#FFFFFF` | Body background, title text on dark backgrounds |
-| ⬛ Dark Gray | — | `#333333` | Body text |
-| 🔲 Light Gray | — | `#F5F5F5` | Alternating table rows, quote background boxes |
-| ⬛ Dark BG | — | `#001624` | Bottom bar background in header, reading time badge background |
+| Token | Value | Usage |
+|-------|-------|-------|
+| Base | `#0B0B14` | Header and page background (dark-mode primary) |
+| Raised | `#13131F` | Cards, callout boxes, table header rows |
+| Magenta | `#EC4899` | Primary accent: `>` prompt, cursor, Stat of the Week border |
+| Violet border | `rgba(139,92,246,0.12)` | Card borders, dividers |
+| Violet accent | `#A855F7` | Links, tier badges, Did You Know box |
+| Gradient | 135deg, `#A855F7` to `#EC4899` | Header rule, Free This Week badge |
+| Body text (dark) | `#E5E7EB` | Body copy on dark backgrounds |
+| Body text (light fallback) | `#1F2937` | Body copy where email clients force light mode |
 
 ## Typography
 
-- **Headings:** Arial Bold (web-safe fallback for all email clients)
-- **Body:** Arial, Helvetica, sans-serif
-- **Monospace (code/CLI/terminal elements):** Courier New, monospace (all tiers — the terminal aesthetic is part of the brand)
-- **Size:** Body 14px, Headings 18–24px, Callout boxes 13px
-- **Newsletter title display:** ALL CAPS, heavyweight font, letterSpacing 2–3px
+- **Headings and body:** Geist, with Arial, Helvetica, sans-serif fallback for email
+- **Monospace (prompts, CLI, terminal elements):** Geist Mono, with Courier New fallback
+- **Logo only:** Poppins
+- **Size:** body 15px, headings 18-24px, callouts 13px
+- **Title display:** ALL CAPS, heavy weight, letter-spacing 2-3px
 
 ## Newsletter Header Format
 
-### Visual Design Spec (all formats)
-
-The header uses a terminal prompt metaphor:
-
 ```
-[orange left bar] > THE PROMPT█  [blinking cursor]
-                  ─────────────────────────────────
-                  by INT • Your weekly AI intelligence brief
+[magenta left bar] > IN THE ABSTREKKT_
+                   --------------------------------
+                   a Loxihart publication | Your weekly AI intelligence brief
 
-                  WEEK [N]  ·  [DATE]
+                   WEEK [N]  |  [DATE]
 
-                  [ALL STAFF] [TECH DEPT] [AI TEAM]    ⏱ 3 MIN READ
+                   [EXECUTIVE] [TECHNICAL] [BUILDER]    [N] MIN READ
 ```
 
 Key elements:
-- **`>`** in Meteor orange (`#E2690E`) — terminal prompt symbol, left of title
-- **`THE PROMPT`** in white, bold, all-caps
-- **Blinking cursor block** (`█`) after title — orange, CSS animation in HTML/React
-- **Orange underline** below the full title line
-- **Diagonal brand stripes** on right side — Eclipse/Deep Space gradient
-- **Circuit node** decoration top-right — orange center node, Deep Space satellite nodes
-- **Ghost terminal text** (decorative, right zone): `$ claude --model opus-4.6 / Analyzing sources... / ✓ Week N ready`
-- **Tier badges** — pill shapes, color-coded: All Staff = Deep Space, Tech Dept = green, AI Team = orange
-- **Reading time badge** — Eclipse background, Meteor orange border and text
-- **Bottom bar** — Dark BG with `loxihart.com · Our Purpose is Your Business`
+- **`>`** in magenta, left of the title
+- **`IN THE ABSTREKKT`** in white, bold, all caps
+- **Cursor block** after the title: magenta; animated only on the web, static in email
+- **Gradient rule** below the title line
+- **Tier badges:** pill shapes. Executive = violet, Technical = cyan `#22D3EE`, Builder = magenta
+- **Reading time badge:** Raised background, magenta border and text
+- **Footer bar:** Base background with `loxihart.com | abstrekkt.com`
 
 ### Tier-Specific Subtitles
 
 | Tier | Subtitle |
 |------|----------|
-| Non-Tech (All Staff) | What happened in AI this week — and what it means for INT |
-| Tech Department | Tools, APIs, benchmarks, and action items for engineering and service desk. |
-| AI Team | Competitive intelligence, architecture patterns, and strategic positioning for INT's AI practice. |
+| Executive | What happened in AI this week, and what it means for your business. |
+| Technical | Tools, APIs, benchmarks, and action items for the people who run the stack. |
+| Builder | Architecture patterns, ecosystem reads, and the Loxihart Angle for people building with agents. |
 
 ### Per-Format Header Implementation
 
-**HTML email:** Full-width banner. Eclipse background. Inline CSS only (no `<style>` blocks — Outlook strips them). Static version of the header (no animation). Max-width 600px.
+**HTML email:** Full-width banner on Base background. Inline CSS only (Outlook strips
+`<style>` blocks). Static cursor. Max width 600px.
 
-**DOCX:** Text-based header. "THE PROMPT" as H1 in Eclipse dark blue, orange horizontal rule below, subtitle in Deep Space, tier identifier as styled paragraph. No images required.
+**Blog markdown (blog.abstrekkt.com):** Title line `# > In the Abstrekkt: Week [N]`, then
+the tier badge and reading time as the first paragraph.
 
-**Teams post:** No visual banner (Teams strips styling). Use: `# > THE PROMPT — Week [N]` as the opening line. Follow with bold tier indicator and reading time.
+**DOCX:** Text header. "IN THE ABSTREKKT" as H1, gradient-colored rule (magenta), subtitle
+in violet, tier identifier as a styled paragraph.
 
-**SharePoint / React:** Use the full animated React component with blinking cursor and typewriter terminal effect.
+**Social cross-post drafts:** No banner. Open with `> In the Abstrekkt, Week [N]` and the
+one-liner quote. Drafts only; never post.
 
-## Hidden Gem Features — Full Specification
+## Hidden Gem Features: Full Specification
 
-These 9 features appear in EVERY issue. They are non-negotiable. They are what make
-The Prompt feel crafted, not automated. The "Free This Week" section is the highest-retention
-feature — it turns the newsletter from a read into a tool.
+These 9 features appear in every issue. They make the newsletter feel crafted, not
+automated. "Free This Week" is the highest-retention feature: it turns a read into a tool.
 
-### 1. Reading Time Estimate ⏱
-- **Position:** Immediately after the date/tier line in the header block
-- **Format:** `⏱ Reading time: ~[N] minutes`
+### 1. Reading Time Estimate
+- **Position:** Immediately after the date and tier line
+- **Format:** `Reading time: ~[N] minutes`
 - **Calculation:** ~250 words per minute
-- **Non-Tech:** ~2 min | **Tech Dept:** ~4 min | **AI Team:** ~5 min (weekly)
+- **Executive:** ~2 min | **Technical:** ~4 min | **Builder:** ~5 min (weekly)
 
-### 2. Stat of the Week 📊
-- **Position:** First content element after header, before "Last Week We Said..."
-- **Format:** Callout box with Meteor orange (`#E2690E`) left border
-- **Content:** One compelling statistic. Number + plain-English context + source URL.
+### 2. Stat of the Week
+- **Position:** First content element after the header
+- **Format:** Callout box with a magenta left border
+- **Content:** One compelling statistic: number + plain-English context + source URL
 - **Framing per tier:**
-  - Non-Tech: Plain English with comparison ("roughly the value of...")
-  - Tech Dept: Technical metric with benchmark name
-  - AI Team: Strategic context with InVelo implication
-- **Rules:** Same stat can be used across tiers with different framing. Do not repeat a
-  stat within 4 weeks (track in continuity log).
+  - Executive: plain English with a comparison ("roughly the cost of...")
+  - Technical: technical metric with the benchmark name
+  - Builder: ecosystem context with a Loxihart Angle
+- **Rules:** The same stat can run across tiers with different framing. Do not repeat a
+  stat within 4 weeks (track in the continuity log).
 
-### 3. "Last Week We Said..." Callback 🔁
-- **Position:** After Stat of the Week, before main content sections
-- **Format:** Indented block with Deep Space (`#5391AA`) left border
-- **Content:** 2–3 sentences. Reference a specific claim or prediction from the previous
-  edition. Connect to this week's developments. Must include the update or status.
+### 3. "Last Week We Said..." Callback
+- **Position:** After Stat of the Week, before main sections
+- **Format:** Indented block with a violet left border
+- **Content:** 2-3 sentences referencing a specific claim from the previous edition, with
+  this week's update or status
 - **Source:** Continuity log (`workflows/continuity.md`)
-- **If no previous edition:** Skip and note `[First edition — no callback]`
+- **If no previous edition:** skip and note `[First edition: no callback]`
 
-### 4. Shareable One-Liner Quote 💬
-- **Position:** Flexible — after the most impactful section or between sections 2 and 3
-- **Format:** Boxed with Light Gray (`#F5F5F5`) background, slightly larger font. Designed
-  to be copy-pasted into Slack, email, Teams, or LinkedIn.
-- **Content:** A single standalone quotable sentence. Works without context.
-- **Tone per tier:**
-  - Non-Tech: Accessible, conversational
-  - Tech Dept: Technical precision
-  - AI Team: Strategic depth — suitable for Kyle's LinkedIn
+### 4. Shareable One-Liner Quote
+- **Position:** After the most impactful section
+- **Format:** Boxed on Raised background, slightly larger font, built to be copy-pasted
+- **Content:** One standalone quotable sentence that works without context
+- **Tone per tier:** Executive accessible; Technical precise; Builder strategic, suitable
+  for a LinkedIn draft
 
-### 5. Source Citations with Clickable Links 🔗
-- **Format:** Inline hyperlinks in body text. For contentious claims: `(Source: [Publication](URL), [Date])`
-- **Rules:** Every factual claim needs a source. No exceptions. Internal INT knowledge:
-  note `(Source: INT internal)`.
-- **HTML:** `<a>` tags with `target="_blank"`
-- **DOCX:** Hyperlinked text
-- **Teams:** `[text](URL)` markdown
+### 5. Source Citations with Clickable Links
+- **Format:** Inline hyperlinks. For contentious claims: `(Source: [Publication](URL), [Date])`
+- **Rules:** Every factual claim needs a source. Kyle's own build results: note
+  `(Source: Loxihart build log)`.
 
-### 6. Visual Header/Banner 🎨
-- See full spec in "Newsletter Header Format" section above.
-- The header is the brand. Consistent across all formats, adapted to each medium's constraints.
+### 6. Visual Header / Banner
+- See "Newsletter Header Format" above. Consistent across formats, adapted to each medium.
 
-### 7. "Did You Know?" Short Fact 💡
-- **Position:** Between sections (flexible — natural break point)
-- **Format:** Small callout box with Deep Space (`#5391AA`) accent
-- **Content:** 1–2 sentences. Surprising, curious AI fact. Does not need to be this week's
-  news — general AI facts, historical context, or counterintuitive data points all work.
-- **Tone:** Light, interesting. Not critical information — a palate cleanser.
-- **Tracking:** Log in continuity file to avoid repetition.
+### 7. "Did You Know?" Short Fact
+- **Position:** At a natural break between sections
+- **Format:** Small callout with a violet accent
+- **Content:** 1-2 surprising AI facts; need not be this week's news
+- **Tracking:** Log in the continuity file to avoid repetition
 
-### 8. "I Wish a Veteran Told Me" Beginner Tip 🎓
-- **Position:** Near end of edition, before sign-off
-- **Format:** Callout box with Meteor orange (`#E2690E`) accent, friendly tone
-- **Content:** A practical, specific tip for using AI tools. Friendly advice from someone
-  who's been there. Voice: "When [situation], try [specific action]. It saves [time/effort]
-  because [reason]."
-- **Tier:** **NON-TECH EDITION ONLY.** Do not include in Tech Dept or AI Team.
-- **Tracking:** Log in continuity file to avoid repetition.
+### 8. "I Wish a Veteran Told Me" Beginner Tip
+- **Position:** Near the end, before the sign-off
+- **Format:** Callout with a magenta accent, friendly tone
+- **Voice:** "When [situation], try [specific action]. It saves [time/effort] because [reason]."
+- **Tier:** **EXECUTIVE EDITION ONLY.**
+- **Tracking:** Log in the continuity file
 
-### 9. Free This Week 🎁  ← NEW
-- **Position:** After "Did You Know?" — before sign-off in all tiers
-- **Format:** Distinct callout box. Green "FREE" badge. Copyable prompt box for Non-Tech,
-  code block for Tech/AI Team.
-- **Content:** A ready-to-use deliverable tied to the week's top story. One per issue.
-  - **Non-Tech:** A copy-paste AI prompt for a real work task related to the week's news.
-    Example: "Paste this into Claude to summarize your next vendor contract in plain English."
-  - **Tech Dept:** A code snippet, API example, or CLI command from the week's developments.
-    Example: Gemini 3.1 Pro migration one-liner, or a new MCP server config snippet.
-  - **AI Team:** A strategic analysis template, framework, or prompt tied to the week's
-    story. Example: "Use this prompt to generate a vendor risk assessment for your clients."
-- **Why this matters:** This section turns The Prompt from a read into a tool. People will
-  forward the issue specifically to share the Free This Week deliverable. It is the
-  highest-retention feature in the newsletter. Never skip it.
-- **Tracking:** Log each deliverable type in continuity file to maintain variety.
+### 9. Free This Week
+- **Position:** Before the sign-off in all tiers
+- **Format:** Distinct callout with a gradient "FREE" badge. Copyable prompt box for
+  Executive; code block for Technical and Builder.
+- **Content:** One ready-to-use deliverable tied to the week's top story:
+  - **Executive:** a copy-paste AI prompt for a real business task
+  - **Technical:** a code snippet, API example, config, or CLI command
+  - **Builder:** an agent spec, workflow template, evaluation rubric, or strategic prompt
+- **Why it matters:** readers forward the issue to share this deliverable. Never skip it.
+- **Tracking:** Log each deliverable type in the continuity file to keep variety.
 
 ## Email-Specific HTML Patterns
 
@@ -175,12 +158,12 @@ feature — it turns the newsletter from a read into a tool.
 <![endif]-->
 ```
 
-### Callout Box Pattern (Stat of the Week / Free This Week)
+### Callout Box Pattern (Stat of the Week)
 ```html
 <table width="100%" cellpadding="12" cellspacing="0" border="0"
-       style="border-left: 4px solid #E2690E; background-color: #F5F5F5; margin: 16px 0;">
+       style="border-left: 4px solid #EC4899; background-color: #13131F; margin: 16px 0;">
   <tr>
-    <td style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+    <td style="font-family: Geist, Arial, sans-serif; font-size: 14px; color: #E5E7EB;">
       <strong>Stat of the Week:</strong> [content]
     </td>
   </tr>
@@ -190,12 +173,12 @@ feature — it turns the newsletter from a read into a tool.
 ### Free This Week Box
 ```html
 <table width="100%" cellpadding="12" cellspacing="0" border="0"
-       style="border-left: 4px solid #3da05a; background-color: #f0fff4; margin: 16px 0;">
+       style="border-left: 4px solid #A855F7; background-color: #13131F; margin: 16px 0;">
   <tr>
-    <td style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
-      <span style="background:#3da05a;color:#fff;padding:2px 8px;border-radius:3px;
-                   font-size:11px;font-family:monospace;">FREE</span>&nbsp;
-      <strong>This Week:</strong> [prompt / code snippet / framework]
+    <td style="font-family: Geist, Arial, sans-serif; font-size: 14px; color: #E5E7EB;">
+      <span style="background:#EC4899;color:#fff;padding:2px 8px;border-radius:3px;
+                   font-size:11px;font-family:'Geist Mono',monospace;">FREE</span>&nbsp;
+      <strong>This Week:</strong> [prompt / code snippet / template]
     </td>
   </tr>
 </table>
@@ -203,43 +186,36 @@ feature — it turns the newsletter from a read into a tool.
 
 ### Link Style
 ```html
-<a href="URL" target="_blank"
-   style="color: #5391AA; text-decoration: underline;">Link Text</a>
+<a href="URL" target="_blank" style="color: #A855F7; text-decoration: underline;">Link Text</a>
 ```
 
 ## DOCX Style Guide
 
-- **Title style:** 24pt, Eclipse dark blue (`#00405F`), Arial Bold
-- **Heading 1:** 18pt, Eclipse dark blue, Arial Bold
-- **Heading 2:** 14pt, Meteor orange (`#E2690E`), Arial Bold
-- **Body:** 11pt, Dark Gray (`#333333`), Arial
-- **Callout boxes:** Table cells with colored left borders (no native callout in docx)
-- **Tables:** Header row in Eclipse background with white text. Alternating Light Gray rows.
-- **Horizontal rules:** Meteor orange (`#E2690E`) line between major sections
-- **Footer:** "Kyle Rosebrook | Staff Engineer & AI SME | INT" + page number
+- **Title:** 24pt, Base `#0B0B14` on light page (or white on dark cover), Geist Bold
+- **Heading 1:** 18pt, Geist Bold
+- **Heading 2:** 14pt, magenta `#EC4899`, Geist Bold
+- **Body:** 11pt, `#1F2937`, Geist (Arial fallback)
+- **Callout boxes:** table cells with colored left borders
+- **Tables:** header row on Raised background with white text
+- **Footer:** "In the Abstrekkt | Kyle Rosebrook, Loxihart" + page number
 
-## Voice Reference — Kyle's Newsletter Voice
+## Voice Reference: Kyle's Newsletter Voice
 
-Extracted from Q1 Catch-Up and Week 10 example editions:
-
-**Non-Tech voice:**
-- First person plural for INT ("Our Claude-first strategy...")
-- Direct address to reader ("Here is the bottom line")
+**Executive voice:**
+- Direct address ("Here is the bottom line")
 - Explains without condescending ("Think of it as...")
-- Takes ownership of clarity ("If something was unclear, that is my fault")
-- Confident but not arrogant ("We're well-positioned because...")
+- Takes ownership of clarity ("If something was unclear, that is on me")
+- Confident, not hyped; construction over recovery: what to build next, not what went wrong
 
-**Tech Dept voice:**
+**Technical voice:**
 - Terse, scannable, implementation-focused
 - Version numbers and dates always included
 - "ACTION REQUIRED" in caps for urgent deprecations
-- Error codes mentioned when relevant
-- Tables preferred over prose for comparisons
+- Tables over prose for comparisons
 
-**AI Team voice:**
+**Builder voice:**
 - "The strategic read:" as a framing device
-- "For InVelo, this means..." as a recurring pattern
-- Opinionated analysis ("Brilliant execution." "This is overwhelmingly positive for us.")
-- Market data with hard numbers
+- "The Loxihart Angle:" as a recurring pattern on every major story
+- Opinionated, defensible analysis with hard numbers and sources
 - Competitive framing ("OpenAI is betting that..." / "Anthropic's counter is that...")
-- Named action items with clear ownership
+- Named next steps with clear ownership

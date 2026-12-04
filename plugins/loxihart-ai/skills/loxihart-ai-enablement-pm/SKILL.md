@@ -69,7 +69,7 @@ See [REFERENCE-templates.md](REFERENCE-templates.md) for the complete PRD struct
 ## Integration
 → **loxihart-doc-generator** — format as Loxihart-branded .docx
 → **loxihart-data-analyst** — pull metrics to back proposals
-→ **the-prompt-newsletter** — communicate rollouts to org
+→ **producing-ai-newsletter**: communicate rollouts through In the Abstrekkt
 → **staff-engineer-v4** — implementation planning from approved PRD
 
 ---

@@ -18,7 +18,7 @@ Jump to a template by its number. Each section is self-contained; you don't need
 | 5 | Voiceover script (narrated content) | ~178 |
 | 6 | Gemini Lyria audio piece prompt (chaosclub) | ~218 |
 | 7 | Chaosclub voice note (spoken-word layer on a lyric) | ~265 |
-| 8 | Interview prep doc (for The Prompt or any long-form) | ~301 |
+| 8 | Interview prep doc (for In the Abstrekkt or any long-form) | ~301 |
 
 Cross-template notes at the bottom (read-aloud rule, timecode trap, music rights, caption/transcript rule).
 
@@ -306,7 +306,7 @@ RECORDING NOTES:
 
 ---
 
-## 8. Interview prep doc (for The Prompt or any long-form)
+## 8. Interview prep doc (for In the Abstrekkt or any long-form)
 
 **Use:** Prepping for a recorded conversation — podcast, video interview, live panel. Internal doc.
 

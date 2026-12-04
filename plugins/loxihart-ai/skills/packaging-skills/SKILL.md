@@ -98,7 +98,7 @@ version: "1.0.0"             # Semver — must match plugin.json if in a plugin
 The first hyphen-separated segment of the skill name must be a present participle (ending in "-ing"). This is a WARN, not a FAIL — legacy skills may retain non-gerund names.
 
 **Valid:** packaging-skills, creating-hooks, engineering-staff-workflows, producing-ai-newsletter
-**Invalid:** skill-packager, create-hooks, staff-engineer-v4, the-prompt-newsletter
+**Invalid:** skill-packager, create-hooks, staff-engineer-v4, in-the-abstrekkt-newsletter
 
 ### Legacy Detection
 

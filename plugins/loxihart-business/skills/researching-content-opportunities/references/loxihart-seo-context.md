@@ -29,7 +29,7 @@ actually built. Banned-phrase list and anchor-sentence rule per
    Supabase, Base44); the writing-workflow-tutorials skill owns format
 2. **Tool breakdowns** — hands-on reviews with receipts, not roundups
 3. **Build logs** — what got shipped, what broke, what it cost
-4. **The Prompt (Loxihart edition)** — newsletter; editions feed evergreen posts
+4. **In the Abstrekkt (Loxihart newsletter)**: editions feed evergreen posts
 
 ## Working inputs [Kyle fills — do not fabricate]
 

@@ -186,7 +186,7 @@ tokens to the Abstrekkt/design-brief gates. No duplication here.
 6. Images: checklist run, any "no" regenerated
 
 ## CLAIMS
-- Pattern rules outlive word lists; the delve-decay evidence is the load-bearing argument (Kobak, arXiv 2406.07016)
+- Pattern rules outlive word lists; the delve-decay evidence is the central argument (Kobak, arXiv 2406.07016)
 - Density thresholds shipped here are [GENERATED] defaults — uncalibrated until run against the user's own clean corpus
 - Style detection is not authorship detection; this skill never supports "prove X used AI" claims
 
@@ -197,3 +197,7 @@ tokens to the Abstrekkt/design-brief gates. No duplication here.
 ## CONTRADICTIONS
 - "Ban these words" vs "don't paste ban-lists into prompts" (ironic rebound) — resolved by splitting generation-time digest from lint-time full corpus, but the tension is real
 - Register calibration says `significant` is fine in stats while Tier-3 caps it — a stats-heavy doc will warn on legitimate usage until calibrated
+
+## Kyle’s editorial rule
+
+Reject the joined, spaced, and hyphenated forms matched by `(?i)\bload[\s\-‐‑–—]*bearing\b` in generated prose, headings, and captions. Name the specific dependency or consequence. Use the exact essay-series title **Tax the damage**.

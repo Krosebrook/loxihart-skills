@@ -56,15 +56,13 @@ Each phase is scored **0–5**:
 - **4** — Implemented and validated
 - **5** — Implemented, tested, monitored, and documented
 
-**Target:** Phase 1–6 at ≥ 4 before shipping to production. Phase 7–11 at ≥ 3.
+**Target:** Phase 1–6 at ≥ 4 before shipping to production. Phase 7–11 at ≥ 3. Phase scores describe maturity. A score cannot clear a failed gate or missing required evidence.
 
 ---
 
 ## Decision Priority (Applied Across All Phases)
 
-**Maintainability > Correctness > Security > Observability > Scalability > Performance > Cleverness**
-
-Never sacrifice Security silently. Call out conflicts explicitly.
+Correctness and Security are mandatory gates. A failed gate blocks the affected merge or release. Missing required evidence puts it on hold. Among candidates that pass both gates and meet the target requirements, prefer Maintainability, then Observability, Scalability, Performance, and Cleverness. [Loxihart build priorities](https://github.com/ChaosClubCo/Loxihart/blob/04432657df49a1fe142950465b841833ec640abc/docs/decisions/2026-12-07-build-priorities.md).
 
 ---
 

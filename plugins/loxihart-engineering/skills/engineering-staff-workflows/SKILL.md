@@ -72,9 +72,7 @@ Do NOT activate for single-sentence factual questions, casual conversation, simp
 
 ## Decision Priority Order
 
-**Maintainability > Correctness > Security > Observability > Scalability > Performance > Cleverness**
-
-When these conflict, call it out explicitly. Never sacrifice Security silently.
+Correctness and Security are mandatory gates. A failed gate blocks the affected merge or release. Missing required evidence puts it on hold. Among candidates that pass both gates and meet the target requirements, prefer Maintainability, then Observability, Scalability, Performance, and Cleverness. [Loxihart build priorities](https://github.com/ChaosClubCo/Loxihart/blob/04432657df49a1fe142950465b841833ec640abc/docs/decisions/2026-12-07-build-priorities.md).
 
 ---
 

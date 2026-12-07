@@ -6,7 +6,7 @@ shipped essay verbatim — do not re-derive it. Set `active_brand` in
 
 ---
 
-## Load-Bearing (default, confirmed)
+## Tax the damage (default, confirmed)
 
 Reference essay to copy from: any `lb-essay-*.html` (e.g. `lb-essay-01`,
 `lb-essay-04`, `lb-essay-07`).
@@ -17,7 +17,7 @@ Reference essay to copy from: any `lb-essay-*.html` (e.g. `lb-essay-01`,
   `--text-primary:#f0ede8`, `--text-secondary:#8a8680`, `--text-tertiary:#52504e`,
   `--accent:#c9a96e`, `--accent-dim:rgba(201,169,110,0.12)`, `--green:#6db87a`,
   `--red:#c75c5c`.
-- **Masthead:** name "Load-Bearing" + tag "AI tools, tested under load".
+- **Masthead:** name "Tax the damage" + tag "AI tools, tested under load".
 - **Badge:** `Essay <span>NN</span> — <Act Name>`. Acts: I = **Under Load**,
   II = **The Systems**, III = **The Builder**.
 - **Structure (in order):** masthead → series-badge → essay-meta (date / topic /
@@ -26,7 +26,7 @@ Reference essay to copy from: any `lb-essay-*.html` (e.g. `lb-essay-01`,
   (footer-meta + footer-note).
 - **Claim tags:** `<span class="tag tag-s">[SOURCED]</span>` /
   `<span class="tag tag-g">[GENERATED]</span>`.
-- **Footer note (standard):** "Load-Bearing covers AI tools tested in real use —
+- **Footer note (standard):** "Tax the damage covers AI tools tested in real use —
   no hype, no sales pitch, just what holds. loxihart.com"
 
 ⚠ **Brand-token drift.** Shipped essays use `--accent:#c9a96e`; the Abstrekkt
@@ -48,10 +48,10 @@ Only run this block after confirming the display/body fonts — do not invent th
   `t1:#FFFFFF`, `t2:#C7C7D1`, `t3:#9A9AA6`, `ok:#10b981`, `warn:#f59e0b`,
   `err:#ef4444`.
 - **Fonts:** UNCONFIRMED. Ask Kyle or read a shipped Loxihart page before first use.
-  Do not reuse the Load-Bearing font stack by default — different brand.
+  Do not reuse the Tax the damage font stack by default — different brand.
 - **Masthead / badge / act names:** UNCONFIRMED — derive from the Loxihart series spec
-  at run time, mirror the Load-Bearing structure, confirm with Kyle.
-- **Footer:** Loxihart-appropriate line, not the Load-Bearing one.
+  at run time, mirror the Tax the damage structure, confirm with Kyle.
+- **Footer:** Loxihart-appropriate line, not the Tax the damage one.
 
 When adding a third brand: copy this block's shape, fill only confirmed values,
 and mark everything unconfirmed as UNCONFIRMED rather than guessing.

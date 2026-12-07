@@ -4,197 +4,136 @@ Triggered by: `draft week [N]`, `draft [tier]`, `special edition [topic]`
 
 ## Prerequisites
 
-Before drafting, you need:
-1. **A research brief** — either from the research workflow or pasted by Kyle
-2. **Continuity context** — either from the project knowledge continuity log or provided by Kyle
-3. **Edition type confirmation** — weekly, monthly, or special
+1. **A research brief** from the research workflow (or pasted by Kyle)
+2. **Continuity context** from the continuity log
+3. **Edition type:** weekly, monthly, or special
 
-If any prerequisite is missing, ask for it before proceeding.
+If any prerequisite is missing, ask for it first.
 
 ## Step 1: Confirm Parameters
 
 ```
 Drafting: Week [N] [Weekly/Monthly/Special]
-Date: [publication date, typically Monday]
-Tiers requested: [All 3 / specific tier]
+Date: [publication date]
+Tiers requested: [All 3 / Executive / Technical / Builder]
 Research brief: [Available / Need to research first]
 Continuity log: [Available / Need from Kyle]
-Output formats requested: [HTML / DOCX / Teams / All]
+Output formats: [HTML email / Blog markdown / DOCX / Social drafts / All]
 ```
 
 ## Step 2: Content Selection Per Tier
 
-Using the research brief and the Content Routing Matrix (in SKILL.md), select stories
-for each tier independently. This is the critical step — each tier is a separate
-editorial decision.
-
-For each tier, identify:
-- **Lead story** (highest relevance score for that tier)
-- **Supporting stories** (2-4 depending on tier and edition type)
-- **Stat of the Week** (same stat across all 3 tiers, but framed differently)
-- **Shareable one-liner** (can differ per tier)
-- **"Last Week We Said..." callback** (from continuity log)
-- **"Did You Know?" fact** (same across tiers or tier-specific)
-- **"I Wish a Veteran Told Me" tip** (Non-Tech tier ONLY)
+Using the research brief and the Content Routing Matrix in SKILL.md, select stories for
+each tier independently. Each tier is a separate editorial decision. For each tier pick:
+- **Lead story** (highest relevance for that tier)
+- **Supporting stories** (2-4)
+- **Stat of the Week** (same stat, framed per tier)
+- **Shareable one-liner** (may differ per tier)
+- **"Last Week We Said..." callback** (from the continuity log)
+- **"Did You Know?" fact**
+- **"I Wish a Veteran Told Me" tip** (Executive only)
 
 ## Step 3: Draft Each Tier
 
-Read the appropriate template before drafting:
-- `templates/non-tech-issue.md` for Tier 1
-- `templates/tech-dept-issue.md` for Tier 2
-- `templates/ai-team-issue.md` for Tier 3
+Read the template before drafting:
+- `templates/executive-issue.md` for Tier 1
+- `templates/technical-issue.md` for Tier 2
+- `templates/builder-issue.md` for Tier 3
 
-Follow the template section structure exactly. Every section, every hidden gem feature,
-in the correct position. Do not skip sections even if content is thin — note it instead.
+Follow the section structure exactly. If content is thin, note it rather than skip it.
 
 ### Tier-Specific Writing Rules
 
-**Non-Tech (Tier 1):**
-- No acronyms without definition. First use: "Model Context Protocol (MCP) — a standard
-  way for AI tools to connect to business systems." After that, "MCP" is fine.
-- Every statistic in plain English: not "$730B valuation" alone, but "$730 billion — roughly
-  the combined value of Nike, Starbucks, and Goldman Sachs."
-- No benchmark names (SWE-Bench, GPQA, etc.) — translate to outcomes: "performs better at
-  coding tasks" or "answers expert-level questions more accurately."
-- Analogies encouraged. The Q1 examples used: "similar to email or cloud storage a decade ago,"
-  "think of it as vibe working."
-- Client talking points are Q&A format: `"If a client asks X..." — "Here's what to say..."`
-- Sign-off: "Questions? Reach out to Kyle Rosebrook. This newsletter is designed to keep
-  everyone informed without the jargon. If something was unclear, that is my fault — let
-  me know and I will fix it for next week."
+**Executive (Tier 1):**
+- Define every acronym at first use.
+- Every statistic in plain English with a comparison.
+- No benchmark names; translate to outcomes.
+- Talking points as Q&A: `"If your team asks X..." / "Here's what to say..."`
+- Sign-off: "Questions? Reply to this email. If something was unclear, that is on me;
+  tell me and I will fix it next week. Kyle Rosebrook, Loxihart"
 
-**Tech Dept (Tier 2):**
-- Benchmark tables required for any model comparison. Use the established table format:
-  `Model | SWE-Bench | Context | Input $/1M | Status`
-- Version numbers, deprecation dates, and migration paths are expected.
-- Action items are numbered and specific: "1. Migrate off X before [date]. Switch to Y."
-- Error codes and API endpoints are welcome.
-- Code references and CLI commands OK.
+**Technical (Tier 2):**
+- Benchmark table for any model comparison:
+  `Model | Benchmark | Context | Input $/1M | Status`
+- Version numbers, deprecation dates, and migration paths expected.
+- Numbered, specific action items: "1. Migrate off X before [date]. Switch to Y."
 - Deprecation warnings in **bold**.
-- Sign-off: "— Kyle Rosebrook, Staff Engineer & AI SME" with contact info.
+- Sign-off: "Kyle Rosebrook, Loxihart" with a reply link.
 
-**AI Team (Tier 3):**
-- InVelo positioning angles on every major story. "For InVelo, this means..."
-- Competitive intel framing: vendor strategy reads, not just feature announcements.
-- Market data with hard numbers and sources.
-- Strategic implications made explicit — don't leave the reader to infer.
-- HumanX talking points when relevant.
-- Architecture pattern observations.
-- Pricing analysis with per-token cost comparisons.
-- Sign-off: "— Kyle Rosebrook / Staff Engineer & AI SME | InVelo Lead | INT"
+**Builder (Tier 3):**
+- A **Loxihart Angle** on every major story: "The Loxihart Angle: ..."
+- Vendor strategy reads, not feature lists.
+- Hard numbers with sources; strategic implications made explicit.
+- Architecture pattern observations and per-token cost comparisons.
+- Sign-off: "Kyle Rosebrook, Loxihart | In the Abstrekkt"
 
 ## Step 4: Apply Hidden Gem Features
 
-Before presenting any draft, verify ALL hidden gems are present. See `references/brand-guide.md`
-for exact specs. Checklist:
-
-- [ ] Reading time estimate (top of issue, right after date/tier line)
-- [ ] Stat of the Week callout box
-- [ ] "Last Week We Said..." continuity callback (top of body or after lead)
-- [ ] Shareable one-liner quote (boxed/highlighted, designed to be copy-pasted for Slack/email)
-- [ ] Source citations with clickable URLs (every claim)
-- [ ] Visual header/banner concept (described in text for docx, HTML for email)
-- [ ] "Did You Know?" short fact
-- [ ] "I Wish a Veteran Told Me" beginner tip (Non-Tech tier ONLY)
-- [ ] "Free This Week" deliverable (ALL tiers — prompt / code snippet / framework tied to lead story)
+Verify all hidden gems from `references/brand-guide.md`:
+- [ ] Reading time estimate
+- [ ] Stat of the Week
+- [ ] "Last Week We Said..." callback
+- [ ] Shareable one-liner
+- [ ] Source citations with clickable URLs
+- [ ] Header / banner
+- [ ] "Did You Know?" fact
+- [ ] "I Wish a Veteran Told Me" tip (Executive only)
+- [ ] "Free This Week" deliverable (all tiers)
 
 ## Step 5: Format Output
 
-Kyle may request one or more output formats. Default to all three if not specified.
+Default to HTML email and blog markdown if Kyle does not specify.
 
-### HTML Email Format
+### HTML Email
+- Inline CSS only; table-based layout; MSO conditional comments
+- Loxihart v3 tokens from the brand guide; max width 600px
+- Web-safe font fallbacks; `target="_blank"` on links; alt text on images; preheader text
 
-Outlook/Gmail compatible. Requirements:
-- Inline CSS only (no `<style>` blocks — Outlook strips them)
-- Table-based layout for Outlook rendering
-- MSO conditional comments for Outlook-specific fixes
-- Brand colors: Orange `#E2690E`, Light Blue `#5391AA`, Dark Blue `#00405F`
-- Max width: 600px
-- Web-safe fonts: Arial, Helvetica, sans-serif
-- All links with `target="_blank"`
-- Alt text on any images
-- Preheader text for email clients
+Save as: `InTheAbstrekkt_Wk[N]_[Tier].html`
 
-Structure:
-```html
-<!-- Preheader -->
-<!-- Banner/Header (brand colors, tier name, week number, date) -->
-<!-- Reading Time + Stat of the Week -->
-<!-- Last Week We Said... -->
-<!-- Main Content Sections -->
-<!-- Hidden Gem Features (Did You Know, Quote, Veteran Tip) -->
-<!-- Footer (Kyle contact, feedback link) -->
-```
+### Blog Markdown (blog.abstrekkt.com)
+- Title: `> In the Abstrekkt: Week [N] ([Tier])`
+- Standard markdown, callouts as blockquotes, code in fenced blocks
 
-Save as: `ThePrompt_Wk[N]_[Tier].html`
+Save as: `InTheAbstrekkt_Wk[N]_[Tier].md`
 
-### Word .docx Format
+### Word .docx
+Use the docx skill. Header "IN THE ABSTREKKT", subheader "Week [N] | [Date] | [Tier]",
+brand tokens for headings, tables for comparisons, callouts as bordered cells.
 
-Use the docx skill (`/mnt/skills/public/docx/SKILL.md`) to generate a properly formatted
-Word document. Key requirements:
-- Header: "THE PROMPT" (or monthly equivalent)
-- Subheader: "Week [N] — [Date] | [Tier Name]"
-- INT brand colors for headings and accent elements
-- Tables for benchmark comparisons (Tech Dept and AI Team)
-- Callout boxes for Stat of the Week, Client Talking Points, hidden gems
-- Page numbers in footer
-- Kyle's contact info in footer
+Save as: `InTheAbstrekkt_Wk[N]_[Tier].docx`
 
-Save as: `ThePrompt_Wk[N]_[Tier].docx`
+### Social Cross-Post Drafts
+One LinkedIn draft and one X draft built from the one-liner and lead story. Drafts only;
+never post.
 
-### Microsoft Teams Post Format
-
-Teams-compatible markdown. Requirements:
-- Use Teams markdown syntax (bold, italic, headers, bullet lists)
-- No HTML — Teams strips it
-- Tables using markdown pipe syntax (Teams renders these)
-- Adaptive Card format NOT required (standard message)
-- Break into sections with `---` dividers
-- Keep under 28KB (Teams message size limit)
-- Emoji sparingly for visual scanning: 📊 for stats, ⚠️ for warnings, 🔗 for links
-
-Save as: `ThePrompt_Wk[N]_[Tier]_Teams.md`
+Save as: `InTheAbstrekkt_Wk[N]_Social_Drafts.md`
 
 ## Step 6: Generate Continuity Update
 
-After completing all drafts, automatically generate the continuity update block.
-See `workflows/continuity.md` for format. Present it to Kyle with instructions:
-"Copy this continuity block into your project knowledge to replace the previous one.
-It captures this week's key claims, threads, and talking points for next week's
-'Last Week We Said...' callback."
+After all drafts, generate the continuity block (see `workflows/continuity.md`) and tell
+Kyle: "Copy this into project knowledge to replace the previous log."
 
 ## Step 7: Present to Kyle
 
-Present all outputs with:
-1. A quick summary of what was drafted
-2. Any flags (unverified claims, thin sections, editorial judgment calls)
+1. Summary of what was drafted
+2. Flags (unverified claims, thin sections, judgment calls)
 3. The continuity update block
-4. Ask: "Ready for review. Anything to adjust before I produce the final formatted files?"
+4. Ask: "Anything to adjust before I produce the final files?"
 
-## Special Edition Handling
+## Special Editions
 
-For breaking news or event coverage (e.g., HumanX, Google I/O):
+- Same 3-tier structure, lead with the event in all tiers
+- Executive 300-400 words; Technical 500-600; Builder 800-1000
+- Label "SPECIAL EDITION" in the header and note when the regular edition returns
 
-- Use the same 3-tier structure but with adjusted sections
-- Lead with the event/breaking news in all 3 tiers
-- Non-Tech: "What happened and what it means for you" (tighter, 300-400 words)
-- Tech Dept: "Technical implications and action items" (500-600 words)
-- AI Team: "Full strategic analysis" (800-1000 words)
-- Label clearly: "SPECIAL EDITION" in header
-- Include a note: "Regular weekly edition will publish on [next Monday]"
+## Monthly Editions
 
-## Monthly Edition Handling
+- Executive Monthly (~1200 words): Executive Summary, Month in Review, Competitive
+  Landscape (plain English), Talking Points, What's Coming, Decisions for the Month
+- Technical Monthly (~2000 words): TL;DR, Model Landscape table, Platform & Tool Changes,
+  Security Digest, MCP & Integrations, Action Items, Watch Next Month
+- Builder Monthly (~3000 words): TL;DR, Model Landscape + analysis, Vendor Deep-Dive,
+  Competitor Intelligence, Agentic Architecture, The Loxihart Angle, Radar
 
-Monthly editions are significantly longer and follow expanded blueprints:
-
-- Non-Tech Monthly: ~1200 words with Executive Summary, Month in Review, Competitive
-  Landscape (non-technical), Client Conversation Guide, What's Coming, INT Action Items
-- Tech Dept Monthly: ~2000 words with TL;DR, Full Model Landscape table, Platform & Tool
-  Changes by vendor, Security Digest, MCP & Integrations, Infrastructure Implications,
-  Action Items by Team, Watch Next Month
-- AI Team Monthly: ~3000 words with TL;DR, Full Model Landscape + analysis, Anthropic
-  Deep-Dive, Competitor Intelligence, Enterprise Market Data, Agentic AI & Architecture,
-  Strategic Implications for INT, Action Items, Radar & Watch List
-
-Confirm edition type before drafting: "This is Week [N] — is this a standard weekly or
-the monthly edition?"
+Confirm edition type before drafting.

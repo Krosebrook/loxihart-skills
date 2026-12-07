@@ -46,12 +46,12 @@ Each lane has a dominant voice that overrides defaults where they conflict:
 - One particular before any universal.
 - The liner note is the only place to speak directly, and under 150 words.
 
-### The Prompt
-- Tier-dependent.
-  - INT: candid, acronym-dense, action-oriented, CLAIMS/GAPS footer mandatory.
-  - Client-facing: plain English, no jargon, concrete actions we're taking.
-  - Public: first-person, one idea per edition, commitment at the end.
-- Never bounce a client-facing or public tier without INT gate.
+### In the Abstrekkt
+- Tier-dependent (Executive, Technical, Builder).
+  - Executive: plain English, no jargon, concrete decisions and talking points.
+  - Technical: terse, version numbers and dates, numbered action items.
+  - Builder: candid, opinionated, the Loxihart Angle on every major story, CLAIMS/GAPS footer mandatory.
+- Never ship a tier without a source URL on every factual claim.
 
 ### INT
 - Imperative mood in procedures.
@@ -75,7 +75,7 @@ Include on:
 - Prediction threads (#13)
 - Build-in-public threads with metrics (#20)
 - Public post-mortems (#19)
-- The Prompt INT tier
+- In the Abstrekkt Builder tier
 - Any video/audio script that cites data
 
 Skip on:

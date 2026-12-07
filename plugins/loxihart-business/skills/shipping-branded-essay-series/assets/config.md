@@ -6,7 +6,7 @@ unset, ask (AskUserQuestion) or ask directly — never hardcode these in SKILL.m
 ```yaml
 # Which brand this series is. Loads the matching block in
 # references/brand-template-contract.md.
-active_brand: load-bearing        # load-bearing | loxihart
+active_brand: tax-the-damage        # tax-the-damage | loxihart
 
 # The ONE shipped essay every subagent copies the template from.
 # Must be an existing, correct, shipped page for the active brand.
@@ -15,7 +15,7 @@ reference_essay_path: /home/claude/lb-essay-01-benchmark-that-wasnt.html
 # Where finished essays get saved back (Projects tool namespace).
 project_store_path: claude/
 
-# Act names for the series badges (Load-Bearing default).
+# Act names for the series badges (Tax the damage default).
 act_names:
   I: "Under Load"
   II: "The Systems"

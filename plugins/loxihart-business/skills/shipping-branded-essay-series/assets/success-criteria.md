@@ -27,7 +27,7 @@ The acceptance gate. A run is a pass only if every item holds.
 
 - Employer named or day-job incident described, even anonymized.
 - Memoir-lane material (percentiles, clinical, [PERSON], "Construction Not
-  Recovery" origin) appears in Load-Bearing copy.
+  Recovery" origin) appears in Tax the damage copy.
 - A reused essay was regenerated instead of renumbered.
 - An editorial/review note ([NEEDS MATERIAL], cut-form) shipped in an HTML file.
 - A `[SOURCED]` tag with no openable citation behind it.

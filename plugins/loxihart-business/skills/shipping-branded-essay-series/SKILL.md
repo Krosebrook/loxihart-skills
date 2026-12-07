@@ -1,16 +1,16 @@
 ---
 name: shipping-branded-essay-series
 description: >-
-  Use whenever Kyle hands over a content-series brief or spec (Load-Bearing,
+  Use whenever Kyle hands over a content-series brief or spec (Tax the damage,
   Loxihart blog, any Abstrekkt-lane essay series) and wants it turned into
   finished, brand-templated, publishable pages. Triggers on "synthesize the
   series spec", "build out the rest", "build the rest of the posts", "draft the
   series", "turn the spec into posts", "template the essays", "ship the series",
-  "ship it", "build the Load-Bearing series", "renumber these essays", "make
+  "ship it", "build the Tax the damage series", "renumber these essays", "make
   these into standalone pages", or any request to take a multi-post writing plan
   to shipped HTML. Use even if Kyle only says "continue" or "ship" after a spec
   exists — a bare terse command mid-series means execute this pipeline. Fires on
-  Load-Bearing / Abstrekkt / Loxihart content work even when the brand isn't
+  Tax the damage / Abstrekkt / Loxihart content work even when the brand isn't
   named. NOT for INT/day-job content, a single post or newsletter issue (use
   producing-ai-newsletter for a regular issue), or the memoir — those have their
   own lanes and skills.
@@ -58,7 +58,7 @@ The body covers a normal run. Pull these only for the depth they name.
 
 | You need | Read |
 |---|---|
-| Exact template CSS/structure per brand (Load-Bearing + Loxihart) | `references/brand-template-contract.md` |
+| Exact template CSS/structure per brand (Tax the damage + Loxihart) | `references/brand-template-contract.md` |
 | The full hard-rule / lane-separation table + provenance rules | `references/hard-rules-and-lanes.md` |
 | Voice rules, openers/closers, banned words | `references/voice-spec.md` |
 | Subagent templating pattern + the verification scan in detail | `references/templating-and-verification.md` |
@@ -202,9 +202,7 @@ User: "ship"
    after a spec exists means run the pipeline with documented defaults, not ask
    more questions. State the defaults, proceed.
 
-9. **Overlaps `producing-ai-newsletter` — Load-Bearing IS the newsletter.** This
-   skill owns the multi-post *series → shipped HTML* pipeline. A single regular
-   newsletter issue belongs to `producing-ai-newsletter`. Chain, don't collide.
+9. **Route by publication.** This skill produces Tax the damage essays. Use `producing-ai-newsletter` for In the Abstrekkt business editions. Use The Reading Room’s own brief and template for that publication.
 
 ---
 
@@ -233,13 +231,13 @@ Positive (must activate):
 
 Negative (must stay silent):
 - "write me one LinkedIn post about AI adoption" → `generating-social-posts`, not this
-- "draft this week's Load-Bearing newsletter issue" → `producing-ai-newsletter`, not this
+- "draft this week's In the Abstrekkt newsletter issue" → `producing-ai-newsletter`, not this
 
 ---
 
 ## CLAIMS
 
-- [SOURCED] The Load-Bearing template and hard rules — shipped essays
+- [SOURCED] The Tax the damage template and hard rules — shipped essays
   `lb-essay-04`, `lb-essay-07`, and Abstrekkt project instructions (Jul 7 2026).
 - [SOURCED] Loxihart color tokens (void-dark `#0B0B14`, violet `#A855F7`) —
   project design-token artifacts.

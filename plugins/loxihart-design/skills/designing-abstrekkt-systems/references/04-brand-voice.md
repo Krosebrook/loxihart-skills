@@ -162,7 +162,7 @@ const errorMessages = {
 ### Service Descriptions
 ```
 Loxihart: "B2B AI enablement. One domain expert trained per engagement."
-Load-Bearing: "AI tools, tested under load. No hype, no sales pitch."
+Tax the damage: "AI tools, tested under load. No hype, no sales pitch."
 Abstrekkt: "Holding company for Loxihart and adjacent products."
 ```
 

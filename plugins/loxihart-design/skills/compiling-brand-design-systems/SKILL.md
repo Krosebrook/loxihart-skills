@@ -86,8 +86,8 @@ Nav/Sidebar/Breadcrumb, Dropdown, Table) → voice.md, accessibility.md,
 patterns.md, example page → compile gate → zip.
 
 **Example 2 — Sub-brand extension.**
-User: "Extend the design system for Load-Bearing."
-→ Load parent core (immutable). Generate ONLY `[data-brand="load-bearing"]`
+User: "Extend the design system for Tax the damage."
+→ Load parent core (immutable). Generate ONLY `[data-brand="tax-the-damage"]`
 semantic overrides + type-hierarchy flip. No new primitives. Validate that
 zero primitive tokens were touched. Compile gate still mandatory.
 

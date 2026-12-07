@@ -138,9 +138,9 @@ Score each phase 0–5. Target: phases 1–6 ≥ 4 before production. Phases 7�
 
 ## Decision Priority Check
 
-Review each significant architectural decision against the priority order:
+For each significant decision, record candidate and target, Correctness and Security results, supporting evidence, and any blocker or missing check.
 
-**Maintainability > Correctness > Security > Observability > Scalability > Performance > Cleverness**
+Correctness and Security are mandatory gates. A failed gate blocks the affected merge or release. Missing required evidence puts it on hold. Among candidates that pass both gates and meet the target requirements, prefer Maintainability, then Observability, Scalability, Performance, and Cleverness. [Loxihart build priorities](https://github.com/ChaosClubCo/Loxihart/blob/04432657df49a1fe142950465b841833ec640abc/docs/decisions/2026-12-07-build-priorities.md).
 
 - Is any decision optimizing for performance at the expense of maintainability? ___
 - Is any decision "clever" in a way that will confuse the next engineer? ___

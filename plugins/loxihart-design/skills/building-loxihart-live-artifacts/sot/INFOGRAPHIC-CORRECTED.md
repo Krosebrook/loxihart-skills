@@ -66,7 +66,7 @@ The original Section 6 and Section 7 appeared to be two takes on the same rules 
 **MAX SIZE:** 1,000–1,500 tokens (Anthropic: under 200 lines)
 
 **INCLUDE ONLY:**
-- Architecture rules ("Maintainability > Correctness > Security ...")
+- Architecture rules, including the mandatory Correctness and Security gates in [Loxihart build priorities](https://github.com/ChaosClubCo/Loxihart/blob/04432657df49a1fe142950465b841833ec640abc/docs/decisions/2026-12-07-build-priorities.md).
 - Forbidden actions ("Never deploy on Friday afternoon")
 - API patterns ("All endpoints return JSON")
 - Lane identity ("PERSONAL: Loxihart, ChaosClubCo, [PERSON] Apps")

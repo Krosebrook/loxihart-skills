@@ -1,6 +1,6 @@
 # Rebuild Targets
 
-## lb-essay (Load-Bearing Essay)
+## lb-essay (Tax the damage Essay)
 
 ### Visual Tokens
 ```css
@@ -18,7 +18,7 @@
 ```
 
 ### Structure
-masthead ("Load-Bearing" + "AI tools, tested under load") →
+masthead ("Tax the damage" + "AI tools, tested under load") →
 series-badge → essay-meta (date, topic, word count) →
 h1 → deck (italic) → body sections → claims → gaps → footer
 

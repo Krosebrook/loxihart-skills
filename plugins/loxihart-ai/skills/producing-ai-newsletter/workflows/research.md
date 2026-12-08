@@ -7,7 +7,17 @@ Triggered by: `research week [N]` or `research [topic]`
 Produce one structured research brief that feeds all three tier drafts (Executive,
 Technical, Builder). One research pass, three outputs.
 
-## Step 1: Loxihart Build Log Intake (always first)
+## Select scope before collecting inputs
+
+- Weekly roundup: cover the past 7 days. Start with the weekly intake below.
+- Monthly roundup: cover the past 30 days. Go directly to the category sweep.
+- Named topic or special edition: skip intake and the category sweep. Research only
+  the requested subject and its relevant primary sources, then proceed to step 4.
+  A date window limits that research. Use as many verified stories as the topic
+  warrants. Weekly story counts, category coverage and build-log confirmation apply
+  only to roundups with those inputs.
+
+## Step 1: Weekly Loxihart Build Log Intake
 
 Before running web searches, collect Category 5 content from Kyle. Present this block and
 wait for answers:
@@ -31,16 +41,7 @@ After Kyle responds:
 - Route any correction (#6) to the continuity update and "Last Week We Said..." callback
 - If everything is skipped, note `[No build log updates this week]` and continue
 
-## Step 2: Determine Scope
-
-- **Weekly edition:** past 7 days
-- **Monthly edition:** past 30 days
-- **Special edition:** a single event, depth over breadth
-
-Confirm: "Researching Week [N] ([date range]). Standard weekly scope, or anything to
-prioritize?"
-
-## Step 3: Execute Research Sweep
+## Category sweep for weekly and monthly roundups
 
 Run 8-12 targeted searches across the six categories in `references/content-categories.md`.
 Fetch vendor blogs directly when possible.
@@ -59,7 +60,7 @@ Fetch vendor blogs directly when possible.
 ## Step 4: Produce Research Brief
 
 ```
-# Research Brief: Week [N] ([Date Range])
+# Research Brief: [Week, month, topic or event] ([Date Range])
 Compiled: [timestamp]
 Sources consulted: [count]
 
@@ -105,7 +106,7 @@ compatible brief; reuse it when available.
 ## Step 5: Present to Kyle
 
 1. Summarize: "Found [N] stories across [N] categories. Top 3 per tier: [list]."
-2. Confirm build log items (Category 5).
+2. Confirm build log items when collected.
 3. Ask for the latest continuity log.
 4. Wait for sign-off before drafting.
 

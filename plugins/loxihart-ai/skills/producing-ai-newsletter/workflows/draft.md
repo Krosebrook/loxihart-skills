@@ -21,7 +21,18 @@ Continuity log: [Available / Need from Kyle]
 Output formats: [HTML email / Blog markdown / DOCX / Social drafts / All]
 ```
 
-## Step 2: Content Selection Per Tier
+## Select the draft structure
+
+For a Loxihart creator issue, use the single-tier structure and formats in
+`references/loxihart-config.md`. For In the Abstrekkt, route each requested tier:
+
+- Weekly: follow steps 2–4 and the corresponding weekly template.
+- Monthly: use Monthly Editions below for sections and lengths. Apply tier writing
+  rules and brand styling, then continue at step 5.
+- Special: use Special Editions below for the event lead, length, and header.
+  Apply tier writing rules, then continue at step 5.
+
+## Step 2: Weekly Content Selection Per Tier
 
 Using the research brief and the Content Routing Matrix in SKILL.md, select stories for
 each tier independently. Each tier is a separate editorial decision. For each tier pick:
@@ -35,7 +46,7 @@ each tier independently. Each tier is a separate editorial decision. For each ti
 
 ## Step 3: Draft Each Tier
 
-Read the template before drafting:
+For weekly editions, read the corresponding template:
 - `templates/executive-issue.md` for Tier 1
 - `templates/technical-issue.md` for Tier 2
 - `templates/builder-issue.md` for Tier 3
@@ -81,6 +92,9 @@ Verify all hidden gems from `references/brand-guide.md`:
 - [ ] "Free This Week" deliverable (all tiers)
 
 ## Step 5: Format Output
+
+For monthly and special outputs, replace the weekly title and Wk[N] filename token
+with the publication month or dated event name in every format.
 
 Default to HTML email and blog markdown if Kyle does not specify.
 

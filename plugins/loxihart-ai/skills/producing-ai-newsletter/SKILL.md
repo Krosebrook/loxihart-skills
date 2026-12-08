@@ -61,7 +61,7 @@ Both configurations use the same 5-stage pipeline. Only the audience profiles an
 formats change.
 
 ### Stage 1: Research
-Scan AI news sources for the target week. Score each story for relevance. Produce a
+Select the research scope in `workflows/research.md` before intake or search. Score each story for relevance. Produce a
 structured research brief with source URLs, confidence ratings, and tier routing
 (ABSTREKKT) or depth tagging (LOXIHART). See `workflows/research.md`.
 
@@ -94,6 +94,9 @@ delivered as drafts only; never post them.
 | Trigger | Action |
 |---------|--------|
 | `research week [N]` | Run research sweep, produce structured brief |
+| `research [topic]` | Run focused subject research |
+| `research month [month]` | Run the monthly roundup |
+| `draft monthly [tier/all]` | Use the monthly outlines for the requested tiers |
 | `draft week [N]` | Draft all editions from research brief |
 | `draft [tier]` | Draft a single tier (executive, technical, builder) |
 | `continuity update` | Generate or review the continuity log (ABSTREKKT) |

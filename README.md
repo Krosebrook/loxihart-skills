@@ -136,6 +136,12 @@ Client names, people, hostnames, subnets, emails, and compliance specifics were 
 
 The ops skills (`operating-loxihart-service-desk`, `imaging-loxihart-endpoints`, and related) are effectively **templates**: configure the placeholders for your environment before use. `Invoke-DeploymentValidation.ps1` refuses to run until `[CLIENT]`, `[SUBNET]` and `[HOSTNAME]` are set.
 
+## Branch workflow
+
+`main` is the only permanent branch. Start each change from an up-to-date `main` and open a pull request back to it.
+
+After merging, check that the source branch has no newer commits and no open pull requests depend on it. If the branch still exists, use **Delete branch** on the merged pull request. Run `git fetch --prune origin` to clear stale remote-tracking references locally.
+
 ## License
 
 This repository is released under the MIT License. See [LICENSE](LICENSE). That license applies to everything outside `vendor/`, which carries its own license. `vendor/tonone` is third-party MIT-licensed software; see [NOTICE.md](NOTICE.md) and `vendor/tonone/LICENSE`.

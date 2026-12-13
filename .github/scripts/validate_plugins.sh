@@ -8,7 +8,7 @@ claude plugin validate --strict .
 echo "::group::vendor/tonone"
 claude plugin validate --strict vendor/tonone
 echo "::endgroup::"
-for p in plugins/*/; do
+for p in plugins/*/ portable/plugins/*/; do
   echo "::group::$p"
   claude plugin validate --strict "$p"
   echo "::endgroup::"

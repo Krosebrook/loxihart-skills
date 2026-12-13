@@ -41,6 +41,9 @@ jobs:
       - name: claude plugin validate --strict
         run: bash .github/scripts/validate_plugins.sh
 
+      - name: Check portable skill exports
+        run: python3 -B scripts/test_personalize.py
+
       - name: Frontmatter and link check
         run: |
           python3 .github/scripts/check_repo.py frontmatter

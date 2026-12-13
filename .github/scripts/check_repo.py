@@ -41,9 +41,20 @@ def frontmatter():
             errs.append(f"{p}: name '{name}' != dir")
         if not desc or len(desc) > 1024:
             errs.append(f"{p}: description length {len(desc)}")
-        if name in names and "vendor/" not in str(p):
+        edition = "portable" if p.relative_to(ROOT).parts[0] == "portable" else "original"
+        if (edition, name) in names and "vendor/" not in str(p):
             errs.append(f"{p}: duplicate name {name}")
-        names[name] = p
+        names[edition, name] = p
+    originals = {p.relative_to(ROOT) for p in ROOT.glob("plugins/*/skills/*/SKILL.md")}
+    public = {p.relative_to(ROOT / "portable") for p in ROOT.glob("portable/plugins/*/skills/*/SKILL.md")}
+    for path in sorted(originals ^ public):
+        errs.append(f"Missing counterpart for {path}")
+    for path in sorted(public):
+        text = (ROOT / "portable" / path).read_text(encoding="utf-8")
+        if "## First use in this task" not in text or "reset setup" not in text:
+            errs.append(f"Missing first-use guidance in {path}")
+        if re.search(r"(?i)\b(kyle|flashfusion|abstrekkt|loxihart)\b", text.split("\n", 2)[-1]):
+            errs.append(f"Review identity or organization default in {path}")
     return errs
 
 

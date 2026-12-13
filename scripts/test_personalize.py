@@ -1,0 +1,40 @@
+import unittest
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from zipfile import ZipFile
+from unittest.mock import patch
+import personalize as app
+
+
+class Personalization(unittest.TestCase):
+    @patch("builtins.print")
+    def test_answers(self, _):
+        ask = lambda values: app.interview(lambda prompt: next(values))
+        self.assertIsNone(ask(iter(["q"])))
+        self.assertEqual(ask(iter([""] * len(app.QUESTIONS))), {})
+        answers = ask(iter(["invalid", "2", "1", "1", "2", "1", "", "1", "1"]))
+        self.assertEqual(list(answers.values()), ["ChatGPT", "GUI", "Web browser", "Phone", "Text only", "Checklist", "No connectors"])
+        remote = ask(iter(["3", "2", "4", "1", "4", "", "", ""]))
+        self.assertEqual(list(remote.values()), ["Codex", "CLI", "IDE or editor", "Desktop or laptop", "Remote workspace"])
+
+    def test_packages(self):
+        skills = list(app.ROOT.glob("*/skills/*/SKILL.md"))
+        self.assertTrue(skills)
+        with TemporaryDirectory() as folder:
+            for skill in skills:
+                path = Path(folder) / (skill.parent.name + ".zip")
+                with self.assertRaises(ValueError):
+                    app.export(skill, path, {"prompt": "run code"})
+                app.export(skill, path, {app.QUESTIONS[5][0]: "Summarize decisions"})
+                with ZipFile(path) as archive:
+                    self.assertEqual(len(archive.namelist()), 2)
+                    text = archive.read(skill.parent.name + "/SKILL.md").decode()
+                    self.assertIn("Summarize decisions", text)
+                    self.assertIn("reset setup", text)
+                    self.assertIn("GUI clicks or taps from CLI commands", text)
+                with self.assertRaises(FileExistsError):
+                    app.export(skill, path, {})
+
+
+if __name__ == "__main__":
+    unittest.main()

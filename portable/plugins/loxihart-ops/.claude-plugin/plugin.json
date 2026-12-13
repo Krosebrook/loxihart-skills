@@ -1,0 +1,13 @@
+{
+  "name": "loxihart-ops",
+  "version": "2.0.0-rc.1",
+  "description": "Portable ops workflows. Ask for relevant preferences on first use. Text only.",
+  "author": {
+    "name": "Kyle Rosebrook"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ops",
+    "loxihart"
+  ]
+}

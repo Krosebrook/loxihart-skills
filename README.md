@@ -1,7 +1,26 @@
 # Loxihart Toolchest · Skill Foundry
 
+## Choose your interface
+
+| Interface | Where you work | First step |
+| --- | --- | --- |
+| [GUI guide](access/GUI.md) | Web browser, desktop app, mobile app or IDE panel | Open a portable SKILL.md and use the workflow text. |
+| [CLI guide](access/CLI.md) | Local terminal, IDE terminal or remote shell | Run the optional Python interview to export a ZIP. |
+
+The builder runs on the machine with Python 3.10+. It writes a ZIP there only after confirmation. The destination assistant can be on another device. The portable edition includes no plugins, hooks or MCP servers in the exported ZIP.
+
+## Optional local interview
+
+Run `python3 scripts/personalize.py` with Python 3.10+ to list IDs. For example, run `python3 scripts/personalize.py operating-loxihart-service-desk`. Choose the destination assistant, interface, client, device, runtime, guidance level, output and tools. Enter skips, q cancels. Only y writes a new ZIP with one SKILL.md and its license. No upload, installation or network access. Host choice is context only. Extract and review before importing into a compatible host. Remove the previous copy before switching editions to avoid duplicate triggers. Rebuild from the original to change saved choices. Reset within chat ignores them for that task only.
+
+## First use
+
+The five first-party marketplace installs now use portable/plugins. These 99 compact text workflows keep skill IDs, with no bundled scripts, brand assets or client profiles. The original detailed playbooks under plugins are historical, environment-specific sources. Do not install them as universal defaults. Vendored packages are separate and unchanged.
+
+Try “Set this up for my workflow” with a specific task. Answer only what matters, say “skip” for a generic draft, or “reset setup” to start over. Answers stay in the task instructions. Host chat retention still applies. No automatic account sync or profile storage.
+
 > **Loxihart Suite:** `Loxihart Toolchest` (`loxihart-toolchest`) · **Architectural Role:** Skill Foundry · **Lexicon:** *Toolchest*
-> **Purpose:** Claude Code plugin marketplace housing 98 Loxihart ops, engineering, design, and business skills.
+> **Purpose:** Claude Code plugin marketplace housing 99 Loxihart ops, engineering, design, and business skills.
 
 Claude Code marketplace of Loxihart skills, grouped by domain: 5 plugins plus vendored tonone.
 
@@ -14,7 +33,7 @@ Claude Code marketplace of Loxihart skills, grouped by domain: 5 plugins plus ve
 |---|---|---|
 | loxihart-ai | 37 | Loxihart AI enablement, solution architecture, agent building, and leadership communication. |
 | loxihart-business | 14 | Business operations, marketing, content, and digital product launches. |
-| loxihart-design | 19 | UI/UX, design systems, frontend execution, and the verified UI pattern library. |
+| loxihart-design | 19 | UI/UX, design systems, frontend execution, and interface review. |
 | loxihart-engineering | 22 | Engineering workflows: debugging, testing, refactoring, scripts, stack operations. |
 | loxihart-ops | 7 | Loxihart service desk, endpoint imaging, and knowledge-base operations. |
 | tonone (vendor, MIT, third-party) | 189 skills + 100 agents | Vendored snapshot; catalog trimmed to locally present plugins. See [NOTICE.md](NOTICE.md) and [vendor/tonone/LOXIHART-PATCHES.md](vendor/tonone/LOXIHART-PATCHES.md) |

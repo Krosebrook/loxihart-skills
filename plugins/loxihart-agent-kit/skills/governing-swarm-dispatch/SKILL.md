@@ -5,7 +5,8 @@ description: >
   example the open-source Agent Swarm service). Read-only calls (list swarms, task details, health,
   settings) run freely; sending, steering or cancelling a task waits for the owner's yes on a short
   dispatch card. Use when someone says: send this to the swarm, dispatch to workers, steer the task,
-  cancel the swarm job, check swarm status, run this in parallel agents.
+  cancel the swarm job, check swarm status, run this in parallel agents. Not for designing approval
+  steps inside an agent workflow you are building (use designing-hitl-workflows).
 ---
 
 # Governing swarm dispatch
@@ -66,5 +67,5 @@ Proceed only on a yes to that card. A changed goal, data set or ceiling needs a 
 
 ## GAPS / BLINDSPOTS / UNKNOWN-UNKNOWNS
 
-- Kyle's existing Governor (spend cutoff) repo may already enforce ceilings; wire this skill to it rather than duplicate.
+- A separate spend-cutoff service may already enforce ceilings where this is installed; wire this skill to it rather than duplicate.
 - Billing visibility depends on what the connector reports.

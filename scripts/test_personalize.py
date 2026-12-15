@@ -17,6 +17,14 @@ class Personalization(unittest.TestCase):
         remote = ask(iter(["3", "2", "4", "1", "4", "", "", ""]))
         self.assertEqual(list(remote.values()), ["Codex", "CLI", "IDE or editor", "Desktop or laptop", "Remote workspace"])
 
+    def test_catalog_lists_released_plugins_only(self):
+        catalog = app.skill_catalog()
+        self.assertTrue(catalog)
+        self.assertTrue(app.released())
+        self.assertTrue(all(p.parents[2].name in app.released() for p in catalog.values()))
+        unreleased = {p.name for p in app.ROOT.iterdir() if p.is_dir()} - app.released()
+        self.assertFalse(any(p.parents[2].name in unreleased for p in catalog.values()))
+
     def test_packages(self):
         skills = list(app.ROOT.glob("*/skills/*/SKILL.md"))
         self.assertTrue(skills)

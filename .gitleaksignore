@@ -1,5 +1,5 @@
 # Narrowly scoped Gitleaks fingerprint baseline for Issue #4
-# All 16 entries are verified upstream unit-test and Terraform cost-estimation fixtures
+# The first 16 entries are verified upstream unit-test and Terraform cost-estimation fixtures
 # synced byte-for-byte from tonone-ai/tonone@f0987b5a310bf49e434ae92869d866cd8c2ed4b4 in commit e9f47bdc.
 # Format: <commit_sha>:<file_path>:<rule_id>:<start_line>
 # Do NOT replace with path or vendor/ directory wildcards so new or modified files remain scanned.

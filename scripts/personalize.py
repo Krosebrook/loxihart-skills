@@ -49,8 +49,19 @@ def export(skill, target, answers):
         archive.writestr(skill.parent.name + "/LICENSE", license_text)
 
 
+def released():
+    """Portable plugins listed in the marketplace. Drafts in portable/plugins stay out of exports."""
+    marketplace = json.loads((ROOT.parents[1] / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    return {Path(p["source"]).name for p in marketplace["plugins"] if Path(p["source"]).parent.as_posix().endswith("portable/plugins")}
+
+
+def skill_catalog():
+    names = released()
+    return {p.parent.name: p for p in ROOT.glob("*/skills/*/SKILL.md") if p.parents[2].name in names}
+
+
 def main():
-    catalog = {p.parent.name: p for p in ROOT.glob("*/skills/*/SKILL.md")}
+    catalog = skill_catalog()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill", nargs="?", choices=sorted(catalog))
     parser.add_argument("--out", type=Path)

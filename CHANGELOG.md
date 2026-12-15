@@ -5,7 +5,10 @@ All notable changes to this marketplace are documented here. Versions follow [Se
 ## [Unreleased]
 
 ### Added
-- Draft `loxihart-agent-kit` (0.1.0-draft) in `plugins/` with portable counterparts in `portable/plugins/`: six governed skills (field-touch log, owner-story site copy, untrusted-input checks with a local stdlib guard script and 71 tests, skill performance review, swarm dispatch approvals, small-business incident playbooks). Not yet listed in the marketplace.
+- Draft `loxihart-agent-kit` (0.1.0-draft) in `plugins/` with portable counterparts in `portable/plugins/`: six governed skills (field-touch log, owner-story site copy, untrusted-input checks with a local stdlib guard script and 93 tests, skill performance review, swarm dispatch approvals, small-business incident playbooks). Not yet listed in the marketplace. CI runs the guard tests.
+
+### Changed
+- `scripts/personalize.py` now lists only portable plugins that the marketplace lists, so draft plugins in `portable/plugins/` stay out of exports.
 - Idempotent vendored-tonone patch and sync scripts (`.github/scripts/patch_tonone.py`): `apply` / `--check` rewrite GitHub tree sources, drop catalog entries whose paths are not in the snapshot, sync versions to `plugin.json`, and strip the unknown top-level `type` field, and move a plugin-root `CLAUDE.md` to `docs/` so `--strict` still passes on newer upstream snapshots. `sync --ref` fetches upstream into `vendor/tonone`, preserves `LOXIHART-PATCHES.md` and the upstream LICENSE, then applies those patches. CI runs `--check`. A weekly (and manual) workflow opens a PR when upstream has a new release; it does not auto-merge. See `vendor/tonone/LOXIHART-PATCHES.md`.
 
 ### Changed

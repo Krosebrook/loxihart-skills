@@ -19,6 +19,8 @@ Read only the sessions the user points to. Count a correction only when the huma
 
 For each problem, quote the evidence, name the instruction that led to it and propose one specific edit. Describe what the skill did, not the person using it.
 
+Never propose loosening a safety rule, approval step or cost limit because it slowed the work; report the friction instead. Do not build a profile of a person from history, mail or files.
+
 Propose only. Edit a skill file only after the user approves that edit, and show the change afterwards.
 
 Before returning, compare the result with the stated goal and constraints. Label assumptions, separate proposed actions from observed results and identify one check the user can perform.

@@ -1,8 +1,10 @@
 {
   "name": "loxihart-agent-kit",
   "version": "0.1.0-draft",
-  "description": "Loxihart operational agent kit for businesses under 200 people: a field-touch CRM log, owner-story site copy, local untrusted-input checks, governed skill review, swarm dispatch approvals and small-business incident playbooks. Read-only checks run freely; every change, send, post, payment, delete or install waits for a human yes, and outside text is checked as data.",
-  "author": { "name": "Kyle Rosebrook" },
+  "description": "Six Loxihart skills for businesses under 200 people: a customer touch log, website copy from the owner's story, safety checks on outside text, commands and code, skill reviews, approvals for multi-agent work, and outage playbooks. Every change, send, post, payment, delete or install waits for a person's yes.",
+  "author": {
+    "name": "Kyle Rosebrook"
+  },
   "license": "MIT",
   "keywords": ["loxihart", "governed-agents", "small-business", "human-release-gate"]
 }

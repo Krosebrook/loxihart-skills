@@ -5,6 +5,8 @@ description: >
   instructions, backed by evidence from the session. Proposes only; a human approves each change
   before any skill file is edited. Use when someone says: review this skill, why did the agent get
   that wrong, improve this skill, skill retro, what should we change in the instructions, tune the agent.
+  Not for scoring an agent against a test set (use evaluating-ai-agents) or writing a new skill
+  (use developing-skills).
 ---
 
 # Reviewing skill performance
@@ -49,5 +51,5 @@ Agents get better when someone looks at what went wrong and changes the instruct
 
 ## GAPS / BLINDSPOTS / UNKNOWN-UNKNOWNS
 
-- Overlaps Kyle's existing memory and spell-refining skills; decide which one owns skill edits before installing both.
+- May overlap memory or skill-refining skills already installed; decide which one owns skill edits before installing both.
 - No metrics store; evidence is read from the session each time.

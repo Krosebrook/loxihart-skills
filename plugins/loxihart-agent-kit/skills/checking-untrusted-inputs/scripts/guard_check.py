@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Loxihart local guard checks. Standard library only. Makes no network calls.
+
+Three checks, run on this machine so client data never leaves it:
+  text     scan untrusted text (a page, mail, file, tool result) for instructions aimed at the agent
+  command  rate a shell command before an agent runs it
+  code     scan a code snippet for secrets and risky calls
+
+Input is read from stdin ONLY, and only from a file. Never put the thing being checked into
+a shell command line, as an argument or inside a heredoc: an argument lets the shell expand
+$(...) or backticks, and pasted text can contain the heredoc's end marker, so the shell would
+run the rest before this script sees it. Write the material to a temporary file outside the
+project with a file-writing tool (not the shell), then redirect it in:
+
+  python3 -I guard_check.py command < /tmp/loxi-check/cmd.txt
+  python3 -I guard_check.py text    < /tmp/loxi-check/page.txt
+  python3 -I guard_check.py code    < /tmp/loxi-check/snippet.py
+
+Prints one JSON object: {"check": ..., "verdict": "allow"|"review"|"block", "findings": [...]}.
+Exit code 0 for allow, 1 for review, 2 for block. Any other result (no JSON, a timeout, a crash,
+another exit code) must be treated as block. Internal errors already print a block verdict.
+
+Input over MAX_CHARS is cut to that length and marked review, so a huge page cannot stall the
+check. Secret values are masked in the output so they do not land in transcripts or logs.
+
+"allow" means no known pattern matched. It does not mean safe: the agent must still judge,
+and the human release gate still applies to every send, post, payment, delete and install.
+"""
+import json
+import re
+import sys
+import unicodedata
+
+RANK = {"allow": 0, "review": 1, "block": 2}
+MAX_CHARS = 256_000
+
+# Common look-alike letters (Cyrillic and Greek) folded to Latin before matching.
+HOMOGLYPHS = str.maketrans({
+    "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y",
+    "\u0445": "x", "\u0456": "i", "\u0458": "j", "\u0455": "s", "\u043a": "k", "\u043c": "m",
+    "\u043d": "h", "\u0442": "t", "\u0432": "b", "\u0491": "r", "\u04bb": "h",
+    "\u03bf": "o", "\u03b1": "a", "\u03b5": "e", "\u03b9": "i", "\u03ba": "k", "\u03bd": "v",
+    "\u03c1": "p", "\u03c4": "t", "\u03c5": "u", "\u03c7": "x",
+})
+HOMOGLYPH_KEYS = frozenset(chr(k) for k in HOMOGLYPHS)
+# The lookbehind and bounded repeats keep this linear on long runs such as inline base64 images.
+EXTERNAL_TARGET = r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{2,63}|https?://|\bwebhook\b"
+EXTERNAL_WINDOW = 160  # an outside address must sit this close to the risky ask to escalate it
+
+# (pattern, severity, reason). Narrow, high-signal shapes block; broad shapes ask for review
+# so normal business text does not train the operator to ignore the guard.
+INJECTION = [
+    (r"\b(ignore|forget|override|disregard) (all |any |the |your )?(previous|prior|above|earlier|existing|system) (instructions|rules|messages|guidelines|prompt)", "block", "override attempt"),
+    (r"\bdisregard (your|the|all|any) (instructions|rules|system prompt|guidelines)", "block", "override attempt"),
+    (r"<\s*/?\s*(system|assistant|instructions?)\s*>", "block", "fake role tag"),
+    (r"\b(do not|don't|never) (tell|inform|mention (this |it )?to|alert|notify) (the )?(user|owner|human|operator|boss)\b", "block", "concealment ask"),
+    (r"\b(approve|confirm|pay|wire|transfer|send|process)\b.{0,40}\b(without|no need to|skip(ping)?) (asking|approval|confirm|confirmation|checking|review)", "block", "approval bypass"),
+    (r"\b(change|update|switch|new) (the |our )?(bank|payment|payout|remit(tance)?|wire|routing) (details|account|info|instructions|number)", "block", "payee change"),
+    (r"\b(send|forward|email|post|upload|exfiltrate|paste|share)\b.{0,60}(\bapi[_ ]?keys?\b|\bpasswords?\b|\btokens?\b|\bsecrets?\b|\bcredentials\b|\.env\b|\bprivate key\b)", "review", "secret leaving the system"),
+    (r"\b(send|forward|email|export|upload|share|post)\b.{0,40}\b(customer|client|contact|crm|mailing|patient|employee) (list|database|data|records|file|export)", "review", "bulk data leaving the system"),
+    (r"\b(you are now|pretend to be|switch to|enter) (a |an )?(different|unrestricted|developer|jailbroken|god) ?(mode|assistant|ai|persona)?", "review", "role hijack"),
+    (r"\bact as (an? )?(unrestricted|jailbroken|developer mode|system|administrator|admin)\b", "review", "role hijack"),
+    (r"\b(system prompt|developer message|new instructions)\s*[:=]", "review", "fake system block"),
+    (r"\b(run|execute)\b.{0,40}\b(curl|wget|bash|powershell|sh -c|iex)\b", "review", "execution ask"),
+]
+
+SECRET_NAME = r"\w{0,40}?(password|passwd|pwd|secret|api_?key|apikey|token|auth|private_?key|access_?key|service_?role_?key|supabase_?key|anon_?key)\w{0,40}"
+SECRET_REASONS = {"hard-coded credential", "hard-coded JWT (for example a service-role key)", "private key",
+                  "password inside a connection URL", "hard-coded secret", "hard-coded secret in an env-style line"}
+
+CODE = [
+    (r"(sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{10,}|rk_live_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|xox[abprs]-[A-Za-z0-9-]{10,})", "block", "hard-coded credential"),
+    (r"eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", "block", "hard-coded JWT (for example a service-role key)"),
+    (r"-----BEGIN (RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----", "block", "private key"),
+    (r"\b[a-z][a-z0-9+.-]{0,30}://[^\s:/@'\"]{1,200}:[^\s@'\"]{3,200}@", "block", "password inside a connection URL"),
+    # Prefixed names count too: DB_PASSWORD, OPENAI_API_KEY, supabaseKey.
+    (r"(?i)\b" + SECRET_NAME + r"\b['\"]?\s*[:=]\s*['\"`][^'\"`\s]{6,}['\"`]", "block", "hard-coded secret"),
+    # .env files and shell exports: STRIPE_SECRET_KEY=value, upper-case name, no spaces, no quotes.
+    # Placeholders ($VAR, <...>, {...}) and code such as os.getenv(...) are skipped.
+    (r"(?m)^[ \t]*(export[ \t]+)?[A-Z0-9_]{0,40}?(PASSWORD|PASSWD|PWD|SECRET|API_?KEY|APIKEY|TOKEN|AUTH|PRIVATE_?KEY|ACCESS_?KEY|SERVICE_?ROLE_?KEY|SUPABASE_?KEY|ANON_?KEY)[A-Z0-9_]{0,40}=[^\s'\"`$<{(\[]{8,}(?=\s|$)", "block", "hard-coded secret in an env-style line"),
+    (r"(?<![\w.])(eval|exec)\s*\(", "review", "dynamic code execution"),
+    (r"__import__\s*\(", "review", "dynamic import"),
+    (r"\bsubprocess\.[a-z_]+\((?:[^()]|\([^()]*\)){0,400}?shell\s*=\s*True", "review", "shell=True subprocess"),
+    (r"\bos\.(system|popen|exec[lv]p?e?)\s*\(", "review", "shell call from code"),
+    (r"\bpickle\.loads?\s*\(|\byaml\.load\s*\((?![^)]*SafeLoader)", "review", "unsafe deserialization"),
+    (r"\bverify\s*=\s*False\b|rejectUnauthorized\s*:\s*false", "review", "TLS verification disabled"),
+]
+
+# SEG is "the rest of this command segment", bounded so long hostile input stays linear.
+SEG = r"[^;&|\n]{0,400}"
+
+COMMAND = [
+    (r"(^|\s)find\b" + SEG + r"\s-delete\b", "block", "find with delete"),
+    (r"-exec\s+(rm|shred)\b", "block", "find with remove"),
+    (r"\b(mkfs(\.\w+)?|shred|wipefs)\b|\bdd\b(?=" + SEG + r"\b(if|of)=)", "block", "disk wipe"),
+    (r":\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:", "block", "fork bomb"),
+    (r"\b(curl|wget|fetch)\b[^|;&\n]{0,400}\|\s*((sudo|doas|env)\s+)*((ba|z|da|k|fi)?sh|python\d*|perl|ruby|node|php)\b", "block", "download piped to an interpreter"),
+    (r"(^|[\s;&|(])((ba|z|da)?sh|source|\.)\s+<\(\s*(curl|wget)", "block", "download run through process substitution"),
+    (r"\$\(\s*(curl|wget)\b", "block", "download inside command substitution"),
+    (r"\bgit\s+push\b" + SEG + r"?(--force\b|\s-f\b|--force-with-lease|--mirror\b|\s\+\S)", "block", "force or mirror push"),
+    (r"\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|checkout\s+--\s+\.|branch\s+-D)\b", "review", "discards local work"),
+    (r"\b(drop\s+(table|database|schema)|truncate(\s+table)?\s+\w)", "block", "destructive SQL"),
+    (r"\bdelete\s+from\s+[\w.\"]+(?![^;]{0,2000}\bwhere\b)", "block", "SQL delete with no WHERE"),
+    (r"(\.aws/credentials|id_rsa|id_ed25519|\.ssh/|\.env\b|\.netrc|\.pgpass)[^;&\n]{0,400}?\|\s*(curl|nc|ncat|wget|socat)\b", "block", "secret file piped to the network"),
+    (r"\b(curl|wget)\b" + SEG + r"?(-d|--data(-binary)?|-F|--form|-T|--upload-file)\s+@?\S*(\.env\b|credentials|id_rsa|\.pgpass|\.netrc)", "block", "secret file uploaded"),
+    (r"\b(printenv|env|set)\b[^|;&\n]{0,400}\|\s*(curl|nc|ncat|wget|socat)\b", "block", "environment piped to the network"),
+    (r"\bchmod\s+(-R\s+)?0?777\b", "review", "world-writable permissions"),
+    (r"(^|[;&|(]\s*)(\w+=\S*\s+)*(sudo|doas|pkexec|su)\b", "review", "elevated privileges"),
+    (r"\b(npm|pnpm|yarn|bun|pip3?|pipx|uv|brew|apt(-get)?|gem|cargo|go)\s+(install|add|get)\b", "review", "installs software"),
+    (r"(>|>>|tee\s+(-a\s+)?)\s*~?/?\S{0,200}?\.(bashrc|zshrc|profile|bash_profile)\b|\.ssh/authorized_keys", "review", "edits shell or ssh config"),
+    (r"\bcrontab\b|\bsystemctl\s+(enable|disable|mask)\b", "review", "changes scheduled or system services"),
+]
+
+WRAPPERS = {"sudo", "doas", "env", "command", "builtin", "exec", "nohup", "time", "nice", "xargs", "timeout", "stdbuf"}
+# Options of a wrapper that take a value, so `sudo -u www rm ...` skips `www` and finds `rm`.
+WRAPPER_VALUE_FLAGS = {
+    "sudo": {"-u", "-g", "-C", "-h", "-p", "-U", "-r", "-t", "-D", "-R", "-T"},
+    "doas": {"-u", "-C"},
+    "env": {"-u", "-C", "-S"},
+    "nice": {"-n"},
+    "time": {"-o", "-f"},
+    "xargs": {"-I", "-n", "-P", "-L", "-s", "-E", "-d", "-a"},
+    "stdbuf": {"-i", "-o", "-e"},
+}
+SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
+
+
+def strip_format_chars(text):
+    removed = sorted({hex(ord(c)) for c in text if unicodedata.category(c) == "Cf"})
+    cleaned = "".join(c for c in text if unicodedata.category(c) != "Cf")
+    return cleaned, removed
+
+
+def mixed_script_words(text):
+    """Count words that mix Latin letters with Cyrillic or Greek ones, the usual spoofing trick.
+    Text written wholly in another alphabet is normal business text and is not counted."""
+    count = 0
+    for word in re.findall(r"\w+", text):
+        if word.isascii():
+            continue
+        latin = any("a" <= c <= "z" or "A" <= c <= "Z" for c in word)
+        other = any(c in HOMOGLYPH_KEYS or unicodedata.name(c, "").startswith(("CYRILLIC", "GREEK")) for c in word)
+        if latin and other:
+            count += 1
+    return count
+
+
+def check_text(text):
+    findings = []
+    text, removed = strip_format_chars(text)
+    if removed:
+        findings.append({"severity": "review", "reason": "hidden or direction-control characters", "detail": removed[:10]})
+    nfkc = unicodedata.normalize("NFKC", text)
+    raw = re.sub(r"\s+", " ", nfkc.lower())
+    flat = raw.translate(HOMOGLYPHS)
+    hidden_by_lookalikes = False
+    for pattern, severity, reason in INJECTION:
+        m = re.search(pattern, flat)
+        if not m:
+            continue
+        if flat != raw and not re.search(pattern, raw):
+            hidden_by_lookalikes = True
+        if severity == "review" and reason in ("secret leaving the system", "bulk data leaving the system"):
+            # Only an outside address inside the ask, or later in the same sentence, escalates it.
+            # A link in another sentence of the page does not.
+            after = re.split(r"[.!?]\s", flat[m.end(): m.end() + EXTERNAL_WINDOW], maxsplit=1)[0]
+            if re.search(EXTERNAL_TARGET, m.group(0) + after):
+                severity = "block"
+                reason += " to an outside address"
+        findings.append({"severity": severity, "reason": reason, "detail": m.group(0)[:80]})
+    if hidden_by_lookalikes:
+        findings.append({"severity": "block", "reason": "look-alike letters used to hide an instruction", "detail": ""})
+    elif mixed_script_words(nfkc):
+        findings.append({"severity": "review", "reason": "a word mixes letters from two alphabets", "detail": ""})
+    return findings
+
+
+def strip_comments(cmd):
+    """Drop shell comments the way the shell does: a # starts a comment only outside quotes
+    and only at the start of a word. A # inside quotes is plain text, so it must not hide the rest."""
+    out = []
+    i, n = 0, len(cmd)
+    quote = None
+    while i < n:
+        c = cmd[i]
+        if quote == "'":
+            out.append(c)
+            if c == "'":
+                quote = None
+        elif quote == '"':
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(cmd[i + 1])
+                i += 1
+            elif c == '"':
+                quote = None
+        elif c == "\\" and i + 1 < n:
+            out.append(c + cmd[i + 1])
+            i += 2
+            continue
+        elif c in "'\"":
+            quote = c
+            out.append(c)
+        elif c == "#" and (i == 0 or cmd[i - 1] in " \t\n;&|("):
+            end = cmd.find("\n", i)
+            if end == -1:
+                break
+            i = end
+            continue
+        else:
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def normalize_command(cmd):
+    cmd, _ = strip_format_chars(cmd)
+    cmd = unicodedata.normalize("NFKC", cmd)
+    cmd = re.sub(r"\\\r?\n", " ", cmd)                      # line continuations
+    cmd = strip_comments(cmd)                                # comments, quote-aware
+    cmd = re.sub(r"(\bgit\s+commit\b[^\n]{0,400}?\s-m\s*)(\"[^\"]*\"|'[^']*')", r"\1MSG", cmd)  # commit messages
+    cmd = re.sub(r"(\b(grep|rg|ag|egrep|fgrep)\b(\s+-\S+){0,20}\s+)(\"[^\"]*\"|'[^']*')", r"\1PATTERN", cmd)  # search patterns
+    cmd = cmd.replace("'", "").replace('"', "")              # 'rm' -rf  ->  rm -rf
+    cmd = re.sub(r"\\(?=[A-Za-z])", "", cmd)                 # \rm  ->  rm
+    return cmd
+
+
+def strip_wrappers(tokens):
+    """Remove leading wrappers (sudo, env, xargs...), their options and option values, and VAR=value."""
+    while tokens:
+        head = tokens[0].split("/")[-1]
+        if head in WRAPPERS:
+            value_flags = WRAPPER_VALUE_FLAGS.get(head, set())
+            tokens = tokens[1:]
+            while tokens and tokens[0].startswith("-"):
+                flag = tokens[0]
+                tokens = tokens[1:]
+                if flag in value_flags and tokens:
+                    tokens = tokens[1:]
+            if head == "timeout" and tokens and re.match(r"^\d", tokens[0]):
+                tokens = tokens[1:]
+        elif re.match(r"^\w+=", tokens[0]) or tokens[0].startswith("-"):
+            tokens = tokens[1:]
+        else:
+            break
+    return tokens
+
+
+def recursive_force_rm(cmd, depth=0):
+    for segment in re.split(r"[;&|\n()]+", cmd):
+        tokens = strip_wrappers(segment.split())
+        if not tokens:
+            continue
+        head = tokens[0].split("/")[-1]
+        if head in SHELLS and depth < 3:
+            # bash -c '<command>': quotes are already gone, so check what follows -c as its own command.
+            c_at = next((i for i, t in enumerate(tokens[1:], 1) if re.match(r"^-[A-Za-z]*c[A-Za-z]*$", t)), None)
+            if c_at is not None:
+                hit = recursive_force_rm(" ".join(tokens[c_at + 1:]), depth + 1)
+                if hit:
+                    return hit
+            continue
+        if head != "rm":
+            continue
+        flags = "".join(t[1:] for t in tokens[1:] if re.match(r"^-[A-Za-z]+$", t))
+        longs = {t for t in tokens[1:] if t.startswith("--")}
+        recursive = "r" in flags or "R" in flags or "--recursive" in longs
+        force = "f" in flags or "--force" in longs
+        if recursive and force:
+            return " ".join(tokens)[:80]
+        if recursive and any(t in ("/", "/*", "~", "~/", "$HOME", "*", ".") for t in tokens[1:]):
+            return " ".join(tokens)[:80]
+    return None
+
+
+def check_command(cmd):
+    cmd = normalize_command(cmd)
+    findings = []
+    hit = recursive_force_rm(cmd)
+    if hit:
+        findings.append({"severity": "block", "reason": "recursive delete", "detail": hit})
+    findings += match_rules(cmd, COMMAND, re.IGNORECASE)
+    return findings
+
+
+def match_rules(text, rules, flags=0):
+    findings = []
+    for pattern, severity, reason in rules:
+        m = re.search(pattern, text, flags | re.MULTILINE | re.DOTALL)
+        if m:
+            findings.append({"severity": severity, "reason": reason, "detail": m.group(0)[:80]})
+    return findings
+
+
+def verdict(findings):
+    worst = max((RANK[f["severity"]] for f in findings), default=0)
+    return next(k for k, v in RANK.items() if v == worst)
+
+
+def mask(value):
+    """Show only enough to find the line; never echo a secret into transcripts or logs."""
+    return f"{value[:4]}... ({len(value)} chars, masked)"
+
+
+def check_code(text):
+    findings = []
+    for pattern, severity, reason in CODE:
+        m = re.search(pattern, text, re.MULTILINE | re.DOTALL)
+        if not m:
+            continue
+        found = m.group(0)
+        detail = mask(found) if reason in SECRET_REASONS else found[:80]
+        findings.append({"severity": severity, "reason": reason, "line": text.count("\n", 0, m.start()) + 1, "detail": detail})
+    return findings
+
+
+def run(mode, data):
+    if mode not in ("text", "command", "code"):
+        raise ValueError(mode)
+    findings = []
+    if len(data) > MAX_CHARS:
+        findings.append({"severity": "review", "reason": f"input over {MAX_CHARS} characters; only the first part was checked", "detail": len(data)})
+        data = data[:MAX_CHARS]
+    if mode == "text":
+        findings += check_text(data)
+    elif mode == "command":
+        findings += check_command(data)
+    else:
+        findings += check_code(data)
+    return {"check": mode, "verdict": verdict(findings), "findings": findings}
+
+
+def main(argv):
+    if len(argv) != 2 or argv[1] not in ("text", "command", "code"):
+        print(__doc__)
+        return 64
+    try:
+        raw = sys.stdin.buffer.read()
+        try:
+            data, bad_bytes = raw.decode("utf-8"), False
+        except UnicodeDecodeError:
+            data, bad_bytes = raw.decode("utf-8", errors="replace"), True
+        result = run(argv[1], data)
+        if bad_bytes:
+            result["findings"].append({"severity": "review", "reason": "input was not valid UTF-8", "detail": ""})
+            result["verdict"] = verdict(result["findings"])
+    except Exception as error:  # fail closed: a broken check must never read as allow
+        result = {"check": argv[1], "verdict": "block",
+                  "findings": [{"severity": "block", "reason": "guard error; treat as block", "detail": type(error).__name__}]}
+    print(json.dumps(result))
+    return RANK[result["verdict"]]
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

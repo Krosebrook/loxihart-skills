@@ -1,0 +1,13 @@
+{
+  "name": "loxihart-agent-kit",
+  "version": "0.1.0-draft",
+  "description": "Portable agent-kit workflows. Ask for relevant preferences on first use. Text only.",
+  "author": {
+    "name": "Kyle Rosebrook"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "loxihart"
+  ]
+}

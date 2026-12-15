@@ -20,3 +20,7 @@ e9f47bdc7d3b1bcb40885f796ae0c66691f5c1ee:vendor/tonone/team/warden/tests/test-wa
 e9f47bdc7d3b1bcb40885f796ae0c66691f5c1ee:vendor/tonone/team/warden/tests/test-warden-guard.js:generic-api-key:561
 e9f47bdc7d3b1bcb40885f796ae0c66691f5c1ee:vendor/tonone/team/warden/tests/test-warden-guard.js:github-pat:126
 e9f47bdc7d3b1bcb40885f796ae0c66691f5c1ee:vendor/tonone/team/warden/tests/test-warden-guard.js:slack-bot-token:127
+
+# Two fake test values in commit 4f33d3a (PR #19), fixed in the next commit by building them from parts.
+4f33d3a0bf2876bd6b7691627caade2bf95e1f08:plugins/loxihart-agent-kit/tests/test_guard_check.py:generic-api-key:214
+4f33d3a0bf2876bd6b7691627caade2bf95e1f08:plugins/loxihart-agent-kit/tests/test_guard_check.py:generic-api-key:217

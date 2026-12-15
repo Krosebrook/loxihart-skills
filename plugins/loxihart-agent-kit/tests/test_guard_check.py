@@ -20,6 +20,7 @@ RM = "r" + "m"
 FAKE_KEY_HEADER = "-----BEGIN RSA " + "PRIVATE " + "KEY-----"
 FAKE_JWT = "eyJ" + "hbGciOiJIUzI1NiJ9" + ".eyJ" + "yb2xlIjoic2VydmljZSJ9" + "." + "abcdefghijklmnop"
 FAKE_LIVE = "sk_" + "live_" + "0123456789abcdef"
+FAKE_SECRET = "abcd1234" + "efgh5678"
 FAKE_GOOGLE = "AI" + "za" + "SyA0123456789abcdefghijklmnopqrstu"
 
 
@@ -211,10 +212,10 @@ class Commands(unittest.TestCase):
 
 class Code(unittest.TestCase):
     def test_hard_coded_secret(self):
-        self.assertEqual(v("code", "api_key = 'abcd1234efgh5678'"), "block")
+        self.assertEqual(v("code", "api_key = '" + FAKE_SECRET + "'"), "block")
 
     def test_colon_assignment_secret(self):
-        self.assertEqual(v("code", "config = {'api_key': 'abcd1234efgh5678'}"), "block")
+        self.assertEqual(v("code", "config = {'api_key': '" + FAKE_SECRET + "'}"), "block")
 
     def test_private_key_block(self):
         self.assertEqual(v("code", FAKE_KEY_HEADER + "\nMIIE..."), "block")

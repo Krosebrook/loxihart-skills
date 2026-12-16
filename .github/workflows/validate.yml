@@ -44,6 +44,10 @@ jobs:
       - name: Check portable skill exports
         run: python3 -B scripts/test_personalize.py
 
+      - name: Agent kit guard tests
+        working-directory: plugins/loxihart-agent-kit/skills/checking-untrusted-inputs
+        run: python3 -I -m unittest discover -s tests -p 'test_*.py'
+
       - name: Frontmatter and link check
         run: |
           python3 .github/scripts/check_repo.py frontmatter

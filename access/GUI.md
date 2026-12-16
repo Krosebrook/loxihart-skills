@@ -1,25 +1,17 @@
 # Toolchest in a graphical interface (GUI)
 
-Find the desired skill under portable/plugins/<domain>/skills/<id>. Review its instructions, then paste only the workflow and your task into an approved chat. For native import, verify the host accepts that format first.
+## Not a developer? Start here
 
-## Web browser
+Most of the 99 skills in `loxihart-skills` are built for business operations, software engineering, and technical teams. If you are an everyday Claude or Claude Duet user, start with the [Claude Duet 7-Day Starter Runbook](https://krosebrook.github.io/duet.html) and the 1-click blank-page unblocker skill from this repo:
 
-Use the open chat or workspace. A browser on a phone is still the web interface. If import is unavailable, use text. Keep private data out of shared chats.
+1. Download [using-fart-prompt.zip](https://krosebrook.github.io/downloads/using-fart-prompt.zip) (do not unzip it).
+2. In Claude on the web, open **Settings > Capabilities** and turn on **Create and edit files** (Code execution).
+3. Open **Customize > Skills**, click **+ Add > Upload skill**, upload `using-fart-prompt.zip`, and toggle it on.
 
-## Desktop app
+## Browsing intermediate and business skills
 
-Check the selected workspace and any visible import or connector controls. Use only explicitly selected files. Confirm the runtime and permissions before relying on local integrations.
-
-## Mobile app or tablet
-
-Choose one task and give a short, redacted example. Ask for tap-by-tap guidance. If a required control is absent, continue in text or hand off the task and remaining checks to a supported environment. Do not assume anything synced.
-
-## IDE or editor panel
-
-Check which project is open and whether the editor is attached to a local folder, WSL, a container or a remote workspace. Use the [CLI guide](CLI.md) only when you have a terminal in the intended environment.
+Find any of the 99 portable skills under `portable/plugins/<domain>/skills/<id>/SKILL.md`. Review its instructions, then paste only the workflow and your task into an approved chat.
 
 ## Where work runs
 
-The builder runs on the machine with Python 3.10+. It writes a ZIP there only after confirmation. The destination assistant can be on another device. The portable edition includes no plugins, hooks or MCP servers in the exported ZIP.
-
-These are manual usage paths. Native app availability, file imports and account permissions require a check in the specific client.
+The portable edition includes no plugins, hooks, or MCP servers. For terminal or Claude Code marketplace installation, use the [CLI guide](CLI.md).

@@ -42,6 +42,9 @@ jobs:
       - name: Tonone patch regression tests
         run: python3 -m unittest discover -s .github/scripts -p test_patch_tonone.py
 
+      - name: Test timestamp-only PR suppression
+        run: node .github/scripts/tonone-pr.cjs --test
+
       - name: Sync vendored tonone
         id: sync
         env:
@@ -68,6 +71,13 @@ jobs:
           SYNC_RC: ${{ steps.sync.outputs.rc }}
         run: |
           set -euo pipefail
+          if [ "$SYNC_RC" = "0" ]; then
+            decision=$(node .github/scripts/tonone-pr.cjs)
+            if [ "$decision" = skip ]; then
+              echo "Only last_sync changed. Skipping PR."
+              exit 0
+            fi
+          fi
           if [ -z "$(git status --porcelain -- vendor/tonone)" ]; then
             echo "No changes to vendor/tonone"
             if [ "${SYNC_RC:-0}" != "0" ]; then

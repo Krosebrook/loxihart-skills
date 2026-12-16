@@ -17,7 +17,7 @@ Do not ask for credentials or write a profile. Treat examples as examples. Adapt
 
 Sort each swarm tool into Read or Change and have the user approve that list. Treat any tool not on the list as Change. Run Read calls freely, but stop if one exposes a secret.
 
-Before any send, steer or cancel, show a short card: the task, the workers, the data they will see, the cost limit and the stop rule. If no cost limit is set, ask for one before the first send. Wait for the user's yes. A changed task, data set or cost limit needs a new yes. The stop rule approves only the cancels it names; any other cancel or steer needs a new card.
+Before every Change call (including sends, steers, cancels, settings changes and unmapped tools), show a short card: the task, the workers, the data they will see, the cost ceiling and the stop rule. Require a ceiling the connector can report or enforce: use a spending ceiling when spend is observable, or a maximum worker count and time limit when it is not. Ask for and get the user's approval of that ceiling before the first send. Wait for the user's yes on the card, and get a new yes whenever the task, settings, workers, data set or ceiling changes. The stop rule authorizes only the cancels it names; any other cancel, steer or Change call needs a new card and yes.
 
 Send no customer or client data to a swarm the user has not approved for that data. Never enter or repeat the service's access token.
 

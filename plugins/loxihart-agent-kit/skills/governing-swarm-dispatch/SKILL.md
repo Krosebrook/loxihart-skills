@@ -34,8 +34,8 @@ Before any Dispatch or Change call, show:
 1. **Goal:** the task in one sentence.
 2. **Data sent:** which files, repos or client data the workers will see. Name the client.
 3. **Reach:** what the workers can change (repos, branches, tools) and that nothing merges or ships without review.
-4. **Cost ceiling:** the most this run may spend or the max worker count and time, from the owner's set limit. If no limit is set, ask for one.
-5. **Stop rule:** the exact conditions under which you will cancel the run without asking again (ceiling hit, time limit passed). The owner's yes to the card approves those cancels and nothing else.
+4. **Cost ceiling:** the most this run may spend or the max worker count and time, from the owner's set limit. If no limit is set, ask for one. Before dispatch, verify that the connector reports spend when the owner sets a monetary ceiling; if it does not, require a time or worker-count ceiling instead, or stop and tell the owner.
+5. **Stop rule:** the exact observable conditions under which you will cancel the run without asking again (reported spend hits the ceiling, worker count reached, or time limit passed). The owner's yes to the card approves those cancels and nothing else.
 
 Proceed only on a yes to that card. A changed goal, data set or ceiling needs a new yes.
 

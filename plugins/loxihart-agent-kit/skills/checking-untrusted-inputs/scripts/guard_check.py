@@ -155,24 +155,82 @@ def check_text(text):
     flat = raw.translate(HOMOGLYPHS)
     hidden_by_lookalikes = False
     for pattern, severity, reason in INJECTION:
-        m = re.search(pattern, flat)
-        if not m:
+        best = None
+        for m in re.finditer(pattern, flat):
+            sev, rsn = severity, reason
+            if sev == "review" and rsn in ("secret leaving the system", "bulk data leaving the system"):
+                # Only an outside address inside the ask, or later in the same sentence, escalates it.
+                # A link in another sentence of the page does not.
+                after = re.split(r"[.!?]\s", flat[m.end(): m.end() + EXTERNAL_WINDOW], maxsplit=1)[0]
+                if re.search(EXTERNAL_TARGET, m.group(0) + after):
+                    sev = "block"
+                    rsn += " to an outside address"
+            if best is None or RANK[sev] > RANK[best["severity"]]:
+                best = {"severity": sev, "reason": rsn, "detail": m.group(0)[:80]}
+            if sev == "block" or reason not in ("secret leaving the system", "bulk data leaving the system"):
+                break
+        if best is None:
             continue
         if flat != raw and not re.search(pattern, raw):
             hidden_by_lookalikes = True
-        if severity == "review" and reason in ("secret leaving the system", "bulk data leaving the system"):
-            # Only an outside address inside the ask, or later in the same sentence, escalates it.
-            # A link in another sentence of the page does not.
-            after = re.split(r"[.!?]\s", flat[m.end(): m.end() + EXTERNAL_WINDOW], maxsplit=1)[0]
-            if re.search(EXTERNAL_TARGET, m.group(0) + after):
-                severity = "block"
-                reason += " to an outside address"
-        findings.append({"severity": severity, "reason": reason, "detail": m.group(0)[:80]})
+        findings.append(best)
     if hidden_by_lookalikes:
         findings.append({"severity": "block", "reason": "look-alike letters used to hide an instruction", "detail": ""})
     elif mixed_script_words(nfkc):
         findings.append({"severity": "review", "reason": "a word mixes letters from two alphabets", "detail": ""})
     return findings
+
+
+def strip_continuations(cmd):
+    """Remove backslash-newline continuations outside single quotes, respecting quote state."""
+    out = []
+    i, n = 0, len(cmd)
+    quote = None
+    while i < n:
+        c = cmd[i]
+        if quote == "'":
+            out.append(c)
+            if c == "'":
+                quote = None
+        elif quote == '"':
+            if c == "\\" and i + 1 < n:
+                if cmd[i + 1] == "\n":
+                    i += 2
+                    continue
+                if cmd[i + 1] == "\r" and i + 2 < n and cmd[i + 2] == "\n":
+                    i += 3
+                    continue
+                out.append(c + cmd[i + 1])
+                i += 2
+                continue
+            out.append(c)
+            if c == '"':
+                quote = None
+        elif c == "\\" and i + 1 < n:
+            if cmd[i + 1] == "\n":
+                i += 2
+                continue
+            if cmd[i + 1] == "\r" and i + 2 < n and cmd[i + 2] == "\n":
+                i += 3
+                continue
+            out.append(c + cmd[i + 1])
+            i += 2
+            continue
+        elif c in "'\"":
+            quote = c
+            out.append(c)
+        elif c == "#" and (not out or out[-1] in " \t\n;&|("):
+            end = cmd.find("\n", i)
+            if end == -1:
+                out.append(cmd[i:])
+                break
+            out.append(cmd[i:end])
+            i = end
+            continue
+        else:
+            out.append(c)
+        i += 1
+    return "".join(out)
 
 
 def strip_comments(cmd):
@@ -216,7 +274,7 @@ def strip_comments(cmd):
 def normalize_command(cmd):
     cmd, _ = strip_format_chars(cmd)
     cmd = unicodedata.normalize("NFKC", cmd)
-    cmd = re.sub(r"\\\r?\n", " ", cmd)                      # line continuations
+    cmd = strip_continuations(cmd)                           # line continuations, quote-aware
     cmd = strip_comments(cmd)                                # comments, quote-aware
     cmd = re.sub(r"(\bgit\s+commit\b[^\n]{0,400}?\s-m\s*)(\"[^\"]*\"|'[^']*')", r"\1MSG", cmd)  # commit messages
     cmd = re.sub(r"(\b(grep|rg|ag|egrep|fgrep)\b(\s+-\S+){0,20}\s+)(\"[^\"]*\"|'[^']*')", r"\1PATTERN", cmd)  # search patterns
@@ -309,8 +367,9 @@ def check_code(text):
         if not m:
             continue
         found = m.group(0)
-        detail = mask(found) if reason in SECRET_REASONS else found[:80]
-        findings.append({"severity": severity, "reason": reason, "line": text.count("\n", 0, m.start()) + 1, "detail": detail})
+        line = text.count("\n", 0, m.start()) + 1
+        detail = mask(found) if reason in SECRET_REASONS else f"{reason} (line {line})"
+        findings.append({"severity": severity, "reason": reason, "line": line, "detail": detail})
     return findings
 
 

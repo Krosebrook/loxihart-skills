@@ -1,10 +1,12 @@
 # Loxihart Toolchest · Skill Foundry
 
+> **Not a developer? Using Claude in your browser or desktop app?** Most packs in this repository are built for operators, designers, and engineers. For beginner-friendly, 1-click `.zip` downloads (including `using-fart-prompt.zip`), start with the [7-Day Claude Duet Quick-Start](https://krosebrook.github.io/duet.html) or open the [GUI guide](access/GUI.md).
+
 ## Choose your interface
 
 | Interface | Where you work | First step |
 | --- | --- | --- |
-| [GUI guide](access/GUI.md) | Web browser, desktop app, mobile app or IDE panel | Open a portable SKILL.md and use the workflow text. |
+| [GUI guide](access/GUI.md) | Web browser, desktop app, mobile app or IDE panel | Upload a 1-click `.zip` skill or open a portable `SKILL.md`. |
 | [CLI guide](access/CLI.md) | Local terminal, IDE terminal or remote shell | Run the optional Python interview to export a ZIP. |
 
 The builder runs on the machine with Python 3.10+. It writes a ZIP there only after confirmation. The destination assistant can be on another device. The portable edition includes no plugins, hooks or MCP servers in the exported ZIP.
@@ -17,7 +19,7 @@ Run `python3 scripts/personalize.py` with Python 3.10+ to list IDs. For example,
 
 The five first-party marketplace installs now use portable/plugins. These 99 compact text workflows keep skill IDs, with no bundled scripts, brand assets or client profiles. The original detailed playbooks under plugins are historical, environment-specific sources. Do not install them as universal defaults. Vendored packages are separate and unchanged.
 
-Try “Set this up for my workflow” with a specific task. Answer only what matters, say “skip” for a generic draft, or “reset setup” to start over. Answers stay in the task instructions. Host chat retention still applies. No automatic account sync or profile storage.
+Try "Set this up for my workflow" with a specific task. Answer only what matters, say "skip" for a generic draft, or "reset setup" to start over. Answers stay in the task instructions. Host chat retention still applies. No automatic account sync or profile storage.
 
 > **Loxihart Suite:** `Loxihart Toolchest` (`loxihart-toolchest`) · **Architectural Role:** Skill Foundry · **Lexicon:** *Toolchest*
 > **Purpose:** Claude Code plugin marketplace housing 99 Loxihart ops, engineering, design, and business skills.

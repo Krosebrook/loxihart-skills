@@ -28,7 +28,7 @@ Agents get better when someone looks at what went wrong and changes the instruct
 
 ## Gates
 
-- No self-editing. The skill never writes to its own file or any other skill file without an approval that names the change.
+- No self-editing. The skill never writes to its own file or any other skill file without the owner's approval of that change, or a named set, given in their own turn of the live conversation (see step 6).
 - No profiling. Do not build a profile of a person from git history, mail, chats or workspace files. Use only what is in the work under review. A single correction stays a proposal; a preference goes into memory only when the person asks for it to be remembered and approves the exact wording.
 - Do not loosen a safety rule, approval gate or cost limit because it slowed the work down. Flag it for the owner instead.
 - Evidence only from the work under review. Nothing from another client's work.

@@ -52,7 +52,17 @@ def export(skill, target, answers):
 def released():
     """Portable plugins listed in the marketplace. Drafts in portable/plugins stay out of exports."""
     marketplace = json.loads((ROOT.parents[1] / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
-    return {Path(p["source"]).name for p in marketplace["plugins"] if Path(p["source"]).parent.as_posix().endswith("portable/plugins")}
+    names = set()
+    for entry in marketplace.get("plugins", []):
+        source = entry.get("source") if isinstance(entry, dict) else None
+        if not isinstance(source, str):
+            continue  # git or URL sources are never local portable plugins
+        parts = Path(source).parts
+        if parts[:1] == (".",):
+            parts = parts[1:]
+        if len(parts) == 3 and parts[:2] == ("portable", "plugins"):
+            names.add(parts[2])
+    return names
 
 
 def skill_catalog():

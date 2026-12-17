@@ -13,7 +13,7 @@ wrong, the concrete case that breaks it, and the smallest fix.
 
 1. **Guard bypasses.** `plugins/loxihart-agent-kit/skills/checking-untrusted-inputs/scripts/guard_check.py`
    must never return `allow` for something it used to `block` or `review`. For any change to
-   its patterns or parsing, try to write an input that slips through: pipes into a shell
+   its patterns or parsing, work out (by reading, not running) an input that slips through: pipes into a shell
    (`| sh`, `|& sh`, `| bash -c`), subshells, `eval`, command substitution, quoting tricks,
    unicode look-alikes, very long or truncated input, and secrets split across lines. A
    loosened pattern without a test that proves the old attack still fails is a finding.
@@ -39,5 +39,6 @@ wrong, the concrete case that breaks it, and the smallest fix.
 ## Limits
 
 - Do not run the PR's code or tests. CI does that; judge the tests by reading them.
+  Find bypasses by reading the patterns and describing the input, not by executing it.
 - Do not touch `vendor/tonone/` findings unless the PR edits vendored files directly
   instead of adding a patch in `.github/scripts/patch_tonone.py`.

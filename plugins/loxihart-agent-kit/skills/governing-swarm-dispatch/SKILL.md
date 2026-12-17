@@ -2,8 +2,9 @@
 name: governing-swarm-dispatch
 description: >
   Puts a human approval gate and a cost ceiling in front of a multi-agent swarm connector (for
-  example the open-source Agent Swarm service). Read-only calls (list swarms, task details, health)
-  run freely once the owner approves the tool mapping; sending, steering or cancelling a task waits for the owner's yes on a short
+  example the open-source Agent Swarm service). Read-only calls (list swarms, task status, health, and details
+  or results of tasks sent under a card approved in this session) run freely once the owner approves
+  the tool mapping; reading any other task's details needs a card; sending, steering or cancelling a task waits for the owner's yes on a short
   dispatch card. Use when someone says: send this to the swarm, dispatch to workers, steer the task,
   cancel the swarm job, check swarm status, run this in parallel agents. Not for designing approval
   steps inside an agent workflow you are building (use designing-hitl-workflows).
@@ -21,11 +22,11 @@ A swarm turns one request into many paid agent runs on outside machines. Each di
 
 | Class | Examples | Rule |
 |---|---|---|
-| Read | list swarms, get tasks, task details, health check | Run without asking, once the mapping is approved |
+| Read | list swarms, task status, health check; task details or results only for tasks dispatched under a card approved in this session | Run without asking, once the mapping is approved |
 | Dispatch | send a task | Dispatch card, wait for yes |
-| Change | steer a task, cancel a task, change settings, read settings or profile (these can return secrets or client data) | Card, wait for yes |
+| Change | steer a task, cancel a task, change settings, read settings or profile, read details of any other task (these can return secrets or client data) | Card, wait for yes; for a read, the card's cost ceiling and stop rule do not apply |
 
-Tool names differ by connector. Before first use, propose a class for each tool and get the owner's yes on the whole mapping. Until the owner approves it, every tool counts as Change. Any tool missing from the approved mapping (a new or renamed tool) also counts as Change. If a Read call's response turns out to expose secrets or change state, stop and tell the owner.
+Tool names differ by connector. Before first use, propose a class for each tool, and for a tool that can do more than one thing (read, send, change settings), a class for each operation, and get the owner's yes on the whole mapping. An operation the mapping does not name counts as Change. Until the owner approves it, every tool counts as Change. Any tool missing from the approved mapping (a new or renamed tool) also counts as Change. If a Read call's response turns out to expose secrets or change state, stop and tell the owner.
 
 ## Dispatch card
 
@@ -63,7 +64,7 @@ Proceed only on a yes to that card. A changed goal, data set or ceiling needs a 
 ## CLAIMS / COUNTEREXAMPLES / CONTRADICTIONS
 
 - [SOURCED] Agent Swarm is listed as MIT and open source on its directory page and project README (read 2026-12-14).
-- [GENERATED] Read-only calls are safe to run unasked. Counterexample: a settings or profile read can expose secrets, so those count as Change here.
+- [GENERATED] After the owner approves the tool mapping, the listed Read calls can run without a dispatch card. Counterexample: settings or profile reads can expose secrets, so they stay Change calls here.
 
 ## GAPS / BLINDSPOTS / UNKNOWN-UNKNOWNS
 

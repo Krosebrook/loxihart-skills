@@ -22,7 +22,7 @@ The six first-party marketplace installs now use portable/plugins. These 105 com
 Try "Set this up for my workflow" with a specific task. Answer only what matters, say "skip" for a generic draft, or "reset setup" to start over. Answers stay in the task instructions. Host chat retention still applies. No automatic account sync or profile storage.
 
 > **Loxihart Suite:** `Loxihart Toolchest` (`loxihart-toolchest`) · **Architectural Role:** Skill Foundry · **Lexicon:** *Toolchest*
-> **Purpose:** Claude Code plugin marketplace housing 99 Loxihart ops, engineering, design, and business skills.
+> **Purpose:** Claude Code plugin marketplace housing 105 Loxihart ops, AI, engineering, design, business and agent-kit skills.
 
 Claude Code marketplace of Loxihart skills, grouped by domain: 6 plugins plus vendored tonone.
 

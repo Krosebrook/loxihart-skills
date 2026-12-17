@@ -21,6 +21,6 @@ For each problem, quote the evidence, name the instruction that led to it and pr
 
 Never propose loosening a safety rule, approval step or cost limit because it slowed the work; report the friction instead. Do not build a profile of a person from history, mail or files.
 
-Propose only. Edit a skill file only after the user approves that edit in their own turn, show the change afterwards, and rerun its test scenario and report the result.
+Propose only. Edit a skill file only after the user approves that edit in their own turn, after you have shown them the proposals; an earlier yes does not count, show the change afterwards, and rerun its test scenario and report the result.
 
 Before returning, compare the result with the stated goal and constraints. Label assumptions, separate proposed actions from observed results and identify one check the user can perform.

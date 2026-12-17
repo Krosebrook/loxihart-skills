@@ -92,12 +92,12 @@ SEG = r"[^;&|\n]{0,400}"
 
 COMMAND = [
     (r"(^|\s)find\b" + SEG + r"\s-delete\b", "block", "find with delete"),
-    (r"-(exec|execdir|ok|okdir)\s+(\S*/)?(rm|shred)\b", "block", "find with remove"),
+    (r"-(exec|execdir|ok|okdir)\s+([^\s;&|()`$]{0,200}/)?(rm|shred)\b", "block", "find with remove"),
     (r"\b(mkfs(\.\w+)?|shred|wipefs)\b|\bdd\b(?=" + SEG + r"\b(if|of)=)", "block", "disk wipe"),
     (r":\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:", "block", "fork bomb"),
     (r"\b(curl|wget|fetch)\b[^|;&\n]{0,400}\|\s*((sudo|doas|env)\s+)*((ba|z|da|k|fi)?sh|python\d*|perl|ruby|node|php)\b", "block", "download piped to an interpreter"),
     (r"(^|[\s;&|(])((ba|z|da)?sh|source|\.)\s+<\(\s*(curl|wget)", "block", "download run through process substitution"),
-    (r"(\$\(|`)\s*(\S*/)?(curl|wget)\b", "block", "download inside command substitution"),
+    (r"(\$\(|`)\s*([^\s;&|()`$]{0,200}/)?(curl|wget)\b", "block", "download inside command substitution"),
     (r"\bgit\s+push\b" + SEG + r"?(--force\b|\s-f\b|--force-with-lease|--mirror\b|\s\+\S)", "block", "force or mirror push"),
     (r"\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|checkout\s+--\s+\.|branch\s+-D)\b", "review", "discards local work"),
     (r"\b(drop\s+(table|database|schema)|truncate(\s+table)?\s+\w)", "block", "destructive SQL"),
@@ -105,7 +105,7 @@ COMMAND = [
     (r"(\.aws/credentials|id_rsa|id_ed25519|\.ssh/|\.env\b|\.netrc|\.pgpass)[^;&\n]{0,400}?\|\s*(curl|nc|ncat|wget|socat)\b", "block", "secret file piped to the network"),
     (r"\b(curl|wget)\b" + SEG + r"?(-d|--data(-binary|-raw|-urlencode)?|-F|--form|-T|--upload-file)(=|\s+)?@?\S*(\.env\b|credentials|id_rsa|\.pgpass|\.netrc)", "block", "secret file uploaded"),
     (r"\b(printenv|env|set)\b[^|;&\n]{0,400}\|\s*(curl|nc|ncat|wget|socat)\b", "block", "environment piped to the network"),
-    (r"(^|[;&|(`]\s*)(\w+=\S*\s+)*eval\b", "review", "dynamic shell evaluation"),
+    (r"(^|[;&|(`{]\s*)(\w+=\S*\s+){0,10}((command|builtin|exec|nohup|time|nice|sudo|doas|env)\s+(-\S+\s+){0,10}){0,5}eval\b", "review", "dynamic shell evaluation"),
     (r"\b((ba|z|da|k)?sh)\b[^;&|\n]{0,40}?\s-[A-Za-z]*c[A-Za-z]*\s+[^;&|\n]{0,200}?(\$\(|`)", "review", "shell runs a command built at run time"),
     (r"(^|[;&|(]\s*)(\$\(|`)", "review", "command name built at run time"),
     (r"\bchmod\s+(-R\s+)?0?777\b", "review", "world-writable permissions"),
@@ -301,29 +301,36 @@ def normalize_command(cmd):
 
 
 def strip_wrappers(tokens):
-    """Remove leading wrappers (sudo, env, xargs...), their options and option values, and VAR=value."""
-    while tokens:
-        head = tokens[0].split("/")[-1]
+    """Remove leading wrappers (sudo, env, xargs...), their options and option values, and VAR=value.
+    Walks an index instead of re-slicing the list, so a long run of options stays linear."""
+    i, n = 0, len(tokens)
+    while i < n:
+        head = tokens[i].split("/")[-1]
         if head in WRAPPERS:
             value_flags = WRAPPER_VALUE_FLAGS.get(head, set())
-            tokens = tokens[1:]
-            while tokens and tokens[0].startswith("-"):
-                flag = tokens[0]
-                tokens = tokens[1:]
-                if head == "env" and (flag.startswith("--split-string") or re.match(r"^-[A-Za-z]*S", flag)):
+            i += 1
+            while i < n and tokens[i].startswith("-"):
+                flag = tokens[i]
+                i += 1
+                if head == "env" and (flag == "--split-string" or flag.startswith("--split-string=") or re.match(r"^-[A-Za-z]*S", flag)):
                     # env -S 'rm -rf /': the value is a command line, so keep it as the next command.
-                    rest = flag.split("=", 1)[1] if "=" in flag else flag[flag.index("S") + 1:]
-                    tokens = rest.split() + tokens
-                    break
-                if flag in value_flags and tokens:
-                    tokens = tokens[1:]
-            if head == "timeout" and tokens and re.match(r"^\d", tokens[0]):
-                tokens = tokens[1:]
-        elif re.match(r"^\w+=", tokens[0]) or tokens[0].startswith("-"):
-            tokens = tokens[1:]
+                    # Forms: -S CMD, -SCMD, --split-string CMD, --split-string=CMD.
+                    if flag.startswith("--split-string="):
+                        rest = flag.split("=", 1)[1]
+                    elif flag.startswith("--"):
+                        rest = ""
+                    else:
+                        rest = flag[flag.index("S") + 1:]
+                    return strip_wrappers(rest.split() + tokens[i:])
+                if flag in value_flags and i < n:
+                    i += 1
+            if head == "timeout" and i < n and re.match(r"^\d", tokens[i]):
+                i += 1
+        elif re.match(r"^\w+=", tokens[i]) or tokens[i].startswith("-"):
+            i += 1
         else:
             break
-    return tokens
+    return tokens[i:]
 
 
 def recursive_force_rm(cmd, depth=0):
@@ -355,10 +362,12 @@ def recursive_force_rm(cmd, depth=0):
 
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
-    for pipeline in re.split(r"\|\||&&|[;&\n()`]", cmd):
+    cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
+    for pipeline in re.split(r"\|\||&&|[;&\n`]", cmd):
         seen_download = False
         for stage in pipeline.split("|"):
-            tokens = strip_wrappers(stage.split())
+            # | (bash) and | { bash; } still run the download: drop grouping marks around words.
+            tokens = strip_wrappers([t for t in (w.strip("(){}") for w in stage.split()) if t])
             if not tokens:
                 continue
             head = tokens[0].split("/")[-1]
@@ -378,7 +387,8 @@ def check_command(cmd):
     piped = pipe_to_interpreter(cmd)
     if piped:
         findings.append({"severity": "block", "reason": "download piped to an interpreter", "detail": piped})
-    findings += match_rules(cmd, COMMAND, re.IGNORECASE)
+    seen = {f["reason"] for f in findings}
+    findings += [f for f in match_rules(cmd, COMMAND, re.IGNORECASE) if f["reason"] not in seen]
     return findings
 
 

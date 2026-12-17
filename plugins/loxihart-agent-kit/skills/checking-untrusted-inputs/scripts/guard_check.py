@@ -134,6 +134,18 @@ DOWNLOADERS = {"curl", "wget", "fetch"}
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
 # Shell words that can come before a command in a stage: then curl ..., do (curl ...).
 SHELL_KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "!"}
+# The ) that ends a case arm's pattern: "case w in x)", ";; y)", ";& z)", "in (x)", "a | b)".
+# Only that ) starts a new command. Any other ), such as one inside quoted text that only prints,
+# is left alone. Quote-blind like the rest of the guard, so bash -c 'case ... x)curl ...' still splits.
+# normalize_command has already dropped quotes, so a pattern such as "a b" arrives as a b: spaces allowed.
+CASE_PATTERN = r"[^;&|()\n]{1,200}"
+CASE_ARM = re.compile(r"(\bcase(?:\s+\S+){1,5}?\s+in\b|;;&?|;&)(\s*\(?" + CASE_PATTERN
+                      + r"(?:\|" + CASE_PATTERN + r")*)\)")
+
+
+def split_case_arms(cmd):
+    """Turn each case arm's closing ) into a newline, which both splitters treat as a new command."""
+    return CASE_ARM.sub(lambda m: m.group(1) + m.group(2) + "\n", cmd)
 
 
 def strip_format_chars(text):
@@ -366,11 +378,11 @@ def recursive_force_rm(cmd, depth=0):
 
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
-    cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
+    cmd = split_case_arms(cmd.replace("|&", "|"))  # |& pipes stderr too; it is still a pipe
     # Two passes. The first keeps | (bash) and | { bash; } in one pipeline; <( and >( start a new one.
-    # The second also starts a pipeline at every ( $( { and ), so a nested
-    # echo $(curl ... | /bin/bash), then (curl ... | /bin/bash) or a case arm x)curl ... is scanned on its own.
-    for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{)]"):
+    # The second also starts a pipeline at every ( $( and {, so a nested echo $(curl ... | /bin/bash)
+    # or (curl ... | /bin/bash) is scanned on its own. A case arm x)curl ... was split above.
+    for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{]"):
         for pipeline in re.split(splitter, cmd):
             seen_download = False
             for stage in pipeline.split("|"):
@@ -394,7 +406,7 @@ def eval_after_prefix(cmd):
     """eval as the command word of any segment, behind any number of VAR=value words, wrappers
     (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
     token walk has no limit and is linear, so a long prefix cannot hide eval."""
-    for segment in re.split(r"\|\||&&|[;&|\n`(){]|\$\(", cmd):
+    for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", split_case_arms(cmd)):
         words = [t for t in (w.strip("(){}") for w in segment.split()) if t]
         i = 0
         while i < len(words) and words[i] in SHELL_KEYWORDS:

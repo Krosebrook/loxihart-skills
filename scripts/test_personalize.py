@@ -32,13 +32,15 @@ class Personalization(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / ".claude-plugin").mkdir()
-            for name in ("listed", "draft", "lookalike"):
+            for name in ("listed", "draft", "lookalike", "bare"):
                 skill = root / "portable/plugins" / name / "skills/demo"
                 skill.mkdir(parents=True)
                 (skill / "SKILL.md").write_text("x", encoding="utf-8")
             (root / ".claude-plugin/marketplace.json").write_text(json.dumps({"plugins": [
                 {"name": "listed", "source": "./portable/plugins/listed"},
                 {"name": "lookalike", "source": "./notportable/plugins/lookalike"},
+                # cubic review on PR 23: Path drops "./", so a bare path used to count as released.
+                {"name": "bare", "source": "portable/plugins/bare"},
                 {"name": "remote", "source": {"source": "github", "repo": "example/remote"}},
                 {"name": "nosource"},
             ]}), encoding="utf-8")

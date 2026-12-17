@@ -368,9 +368,9 @@ def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
     cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
     # Two passes. The first keeps | (bash) and | { bash; } in one pipeline; <( and >( start a new one.
-    # The second also starts a pipeline at every ( $( and {, so a nested
-    # echo $(curl ... | /bin/bash) or then (curl ... | /bin/bash) is scanned on its own.
-    for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{]"):
+    # The second also starts a pipeline at every ( $( { and ), so a nested
+    # echo $(curl ... | /bin/bash), then (curl ... | /bin/bash) or a case arm x)curl ... is scanned on its own.
+    for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{)]"):
         for pipeline in re.split(splitter, cmd):
             seen_download = False
             for stage in pipeline.split("|"):
@@ -394,7 +394,7 @@ def eval_after_prefix(cmd):
     """eval as the command word of any segment, behind any number of VAR=value words, wrappers
     (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
     token walk has no limit and is linear, so a long prefix cannot hide eval."""
-    for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", cmd):
+    for segment in re.split(r"\|\||&&|[;&|\n`(){]|\$\(", cmd):
         words = [t for t in (w.strip("(){}") for w in segment.split()) if t]
         i = 0
         while i < len(words) and words[i] in SHELL_KEYWORDS:

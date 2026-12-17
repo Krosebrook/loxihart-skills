@@ -92,12 +92,14 @@ SEG = r"[^;&|\n]{0,400}"
 
 COMMAND = [
     (r"(^|\s)find\b" + SEG + r"\s-delete\b", "block", "find with delete"),
-    (r"-(exec|execdir|ok|okdir)\s+([^\s;&|()`$]{0,200}/)?(rm|shred)\b", "block", "find with remove"),
+    # The path may hold $VAR or ${VAR} (find -exec $HOME/bin/rm); ( and ` stay out so the scan stays bounded.
+    (r"-(exec|execdir|ok|okdir)\s+([^\s;&|()`]{0,200}/)?(rm|shred)\b", "block", "find with remove"),
+    (r"-(exec|execdir|ok|okdir)\s+\$", "review", "find runs a command named by a variable"),
     (r"\b(mkfs(\.\w+)?|shred|wipefs)\b|\bdd\b(?=" + SEG + r"\b(if|of)=)", "block", "disk wipe"),
     (r":\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:", "block", "fork bomb"),
     (r"\b(curl|wget|fetch)\b[^|;&\n]{0,400}\|\s*((sudo|doas|env)\s+)*((ba|z|da|k|fi)?sh|python\d*|perl|ruby|node|php)\b", "block", "download piped to an interpreter"),
     (r"(^|[\s;&|(])((ba|z|da)?sh|source|\.)\s+<\(\s*(curl|wget)", "block", "download run through process substitution"),
-    (r"(\$\(|`)\s*([^\s;&|()`$]{0,200}/)?(curl|wget)\b", "block", "download inside command substitution"),
+    (r"(\$\(|`)\s*([^\s;&|()`]{0,200}/)?(curl|wget)\b", "block", "download inside command substitution"),
     (r"\bgit\s+push\b" + SEG + r"?(--force\b|\s-f\b|--force-with-lease|--mirror\b|\s\+\S)", "block", "force or mirror push"),
     (r"\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|checkout\s+--\s+\.|branch\s+-D)\b", "review", "discards local work"),
     (r"\b(drop\s+(table|database|schema)|truncate(\s+table)?\s+\w)", "block", "destructive SQL"),
@@ -388,6 +390,23 @@ def pipe_to_interpreter(cmd):
     return None
 
 
+def eval_after_prefix(cmd):
+    """eval as the command word of any segment, behind any number of VAR=value words, wrappers
+    (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
+    token walk has no limit and is linear, so a long prefix cannot hide eval."""
+    for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", cmd):
+        words = [t for t in (w.strip("(){}") for w in segment.split()) if t]
+        i = 0
+        while i < len(words) and words[i] in SHELL_KEYWORDS:
+            i += 1
+        rest = words[i:]
+        # eval is itself a wrapper, so strip_wrappers removes it: look among what it removed.
+        stripped = rest[:len(rest) - len(strip_wrappers(rest))]
+        if any(t.split("/")[-1] == "eval" for t in stripped):
+            return segment.strip()[:80]
+    return None
+
+
 def check_command(cmd):
     cmd = normalize_command(cmd)
     findings = []
@@ -397,6 +416,9 @@ def check_command(cmd):
     piped = pipe_to_interpreter(cmd)
     if piped:
         findings.append({"severity": "block", "reason": "download piped to an interpreter", "detail": piped})
+    evaled = eval_after_prefix(cmd)
+    if evaled:
+        findings.append({"severity": "review", "reason": "dynamic shell evaluation", "detail": evaled})
     seen = {f["reason"] for f in findings}
     findings += [f for f in match_rules(cmd, COMMAND, re.IGNORECASE) if f["reason"] not in seen]
     return findings

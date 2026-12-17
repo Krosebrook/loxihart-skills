@@ -2,8 +2,9 @@
 name: governing-swarm-dispatch
 description: >
   Puts a human approval gate and a cost ceiling in front of a multi-agent swarm connector (for
-  example the open-source Agent Swarm service). Read-only calls (list swarms, task details, health)
-  run freely once the owner approves the tool mapping; sending, steering or cancelling a task waits for the owner's yes on a short
+  example the open-source Agent Swarm service). Read-only calls (list swarms, task status, health, and details
+  or results of tasks sent under a card approved in this session) run freely once the owner approves
+  the tool mapping; reading any other task's details needs a card; sending, steering or cancelling a task waits for the owner's yes on a short
   dispatch card. Use when someone says: send this to the swarm, dispatch to workers, steer the task,
   cancel the swarm job, check swarm status, run this in parallel agents. Not for designing approval
   steps inside an agent workflow you are building (use designing-hitl-workflows).

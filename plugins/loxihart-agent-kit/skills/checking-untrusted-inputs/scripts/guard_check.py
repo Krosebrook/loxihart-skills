@@ -26,6 +26,7 @@ and marked review, so a huge page cannot stall the check or fill memory. Secret 
 "allow" means no known pattern matched. It does not mean safe: the agent must still judge,
 and the human release gate still applies to every send, post, payment, delete and install.
 """
+import itertools
 import json
 import re
 import sys
@@ -378,12 +379,15 @@ def recursive_force_rm(cmd, depth=0):
 
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
-    cmd = split_case_arms(cmd.replace("|&", "|"))  # |& pipes stderr too; it is still a pipe
+    cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
     # Two passes. The first keeps | (bash) and | { bash; } in one pipeline; <( and >( start a new one.
     # The second also starts a pipeline at every ( $( and {, so a nested echo $(curl ... | /bin/bash)
-    # or (curl ... | /bin/bash) is scanned on its own. A case arm x)curl ... was split above.
-    for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{]"):
-        for pipeline in re.split(splitter, cmd):
+    # or (curl ... | /bin/bash) is scanned on its own. Each pass runs on the command as written and with
+    # case arms split: the split finds x)curl ..., and the plain scan keeps a quoted "case x in x)"
+    # argument (curl -H '...') from cutting a download stage in two.
+    splitters = (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{]")
+    for variant, splitter in itertools.product(dict.fromkeys((cmd, split_case_arms(cmd))), splitters):
+        for pipeline in re.split(splitter, variant):
             seen_download = False
             for stage in pipeline.split("|"):
                 # Drop grouping marks around words and leading keywords such as do or then.
@@ -406,7 +410,11 @@ def eval_after_prefix(cmd):
     """eval as the command word of any segment, behind any number of VAR=value words, wrappers
     (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
     token walk has no limit and is linear, so a long prefix cannot hide eval."""
-    for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", split_case_arms(cmd)):
+    segments = re.split(r"\|\||&&|[;&|\n`({]|\$\(", cmd)
+    split = split_case_arms(cmd)
+    if split != cmd:  # also scan with case arms split, as pipe_to_interpreter does
+        segments += re.split(r"\|\||&&|[;&|\n`({]|\$\(", split)
+    for segment in segments:
         words = [t for t in (w.strip("(){}") for w in segment.split()) if t]
         i = 0
         while i < len(words) and words[i] in SHELL_KEYWORDS:

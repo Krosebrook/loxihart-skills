@@ -17,14 +17,14 @@ Run `python3 scripts/personalize.py` with Python 3.10+ to list IDs. For example,
 
 ## First use
 
-The five first-party marketplace installs now use portable/plugins. These 99 compact text workflows keep skill IDs, with no bundled scripts, brand assets or client profiles. The original detailed playbooks under plugins are historical, environment-specific sources. Do not install them as universal defaults. Vendored packages are separate and unchanged.
+The six first-party marketplace installs now use portable/plugins. These 105 compact text workflows keep skill IDs, with no bundled scripts, brand assets or client profiles. The original detailed playbooks under plugins are historical, environment-specific sources. Do not install them as universal defaults. Vendored packages are separate and unchanged.
 
 Try "Set this up for my workflow" with a specific task. Answer only what matters, say "skip" for a generic draft, or "reset setup" to start over. Answers stay in the task instructions. Host chat retention still applies. No automatic account sync or profile storage.
 
 > **Loxihart Suite:** `Loxihart Toolchest` (`loxihart-toolchest`) · **Architectural Role:** Skill Foundry · **Lexicon:** *Toolchest*
 > **Purpose:** Claude Code plugin marketplace housing 99 Loxihart ops, engineering, design, and business skills.
 
-Claude Code marketplace of Loxihart skills, grouped by domain: 5 plugins plus vendored tonone.
+Claude Code marketplace of Loxihart skills, grouped by domain: 6 plugins plus vendored tonone.
 
 ```
 /plugin marketplace add Krosebrook/loxihart-skills
@@ -33,6 +33,7 @@ Claude Code marketplace of Loxihart skills, grouped by domain: 5 plugins plus ve
 
 | Plugin | Skills | Description |
 |---|---|---|
+| loxihart-agent-kit (0.1.0-draft) | 6 | Governed agent workflows for small businesses: touch log, owner-story pages, untrusted-input checks, skill reviews, swarm approvals, incident playbooks. |
 | loxihart-ai | 37 | Loxihart AI enablement, solution architecture, agent building, and leadership communication. |
 | loxihart-business | 14 | Business operations, marketing, content, and digital product launches. |
 | loxihart-design | 19 | UI/UX, design systems, frontend execution, and interface review. |
@@ -41,6 +42,14 @@ Claude Code marketplace of Loxihart skills, grouped by domain: 5 plugins plus ve
 | tonone (vendor, MIT, third-party) | 189 skills + 100 agents | Vendored snapshot; catalog trimmed to locally present plugins. See [NOTICE.md](NOTICE.md) and [vendor/tonone/LOXIHART-PATCHES.md](vendor/tonone/LOXIHART-PATCHES.md) |
 
 ## Skills
+
+### loxihart-agent-kit
+- checking-untrusted-inputs
+- governing-swarm-dispatch
+- logging-field-touches
+- reviewing-skill-performance
+- running-incident-playbooks
+- writing-owner-story-pages
 
 ### loxihart-ai
 - ai-agents-workflow

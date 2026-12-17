@@ -5,17 +5,16 @@ All notable changes to this marketplace are documented here. Versions follow [Se
 ## [Unreleased]
 
 ### Added
-- Draft `loxihart-agent-kit` (0.1.0-draft) in `plugins/` with portable counterparts in `portable/plugins/`: six governed skills (field-touch log, owner-story site copy, untrusted-input checks with a local stdlib guard script and 93 tests, skill performance review, swarm dispatch approvals, small-business incident playbooks). Not yet listed in the marketplace. CI runs the guard tests.
+- Draft `loxihart-agent-kit` (0.1.0-draft) in `plugins/` with portable counterparts in `portable/plugins/`: six governed skills (field-touch log, owner-story site copy, untrusted-input checks with a local stdlib guard script and 115 tests, skill performance review, swarm dispatch approvals, small-business incident playbooks). The portable kit is now listed in the marketplace, so its six skills appear in exports. CI runs the guard tests.
 
 ### Changed
-- `scripts/personalize.py` now lists only portable plugins that the marketplace lists, so draft plugins in `portable/plugins/` stay out of exports.
+- `scripts/personalize.py` now lists only portable plugins that the marketplace lists, so draft plugins in `portable/plugins/` stay out of exports. A source counts only when it is exactly `./portable/plugins/<name>`; git, URL or missing sources are skipped instead of crashing.
 - Idempotent vendored-tonone patch and sync scripts (`.github/scripts/patch_tonone.py`): `apply` / `--check` rewrite GitHub tree sources, drop catalog entries whose paths are not in the snapshot, sync versions to `plugin.json`, and strip the unknown top-level `type` field, and move a plugin-root `CLAUDE.md` to `docs/` so `--strict` still passes on newer upstream snapshots. `sync --ref` fetches upstream into `vendor/tonone`, preserves `LOXIHART-PATCHES.md` and the upstream LICENSE, then applies those patches. CI runs `--check`. A weekly (and manual) workflow opens a PR when upstream has a new release; it does not auto-merge. See `vendor/tonone/LOXIHART-PATCHES.md`.
-
-### Changed
 - Pruned ten merged branches on 2026-12-13, leaving `main` as the only permanent branch. See the [branch workflow](README.md#branch-workflow) for post-merge cleanup.
 - `LICENSE` is now a standard MIT text so GitHub can detect it as MIT. The note that it applies to everything outside `vendor/` (which carries its own license) moved to the README License section. README now describes the marketplace as 5 plugins plus vendored tonone.
 
 ### Fixed
+- `loxihart-agent-kit` guard script, from the PR 19 bot reviews: downloads or deletes hidden in double-quoted commit messages or search patterns, backticks, `eval`, `env -S`, `find -execdir`, `timeout -s`/`-k`, interpreters given by path or behind `env` options, attached `curl` upload options, commands built at run time, and instructions hidden in invisible Unicode tag characters are now caught; stdin is never read past 1,024,000 bytes. Skill text: tighter approval, logging and evidence rules in all six skills.
 - Vendored `tonone` now passes `claude plugin validate --strict`. Four present bundles (`design-team`, `data-science-team`, `secops-team`, `devx-team`) had GitHub tree URL `source` values rewritten to `./bundle/<name>`. 307 catalog entries pointing at paths not in this snapshot (upstream `team/` trees and `./skills/contribute`) were removed. All 150 remaining entry versions were synced to their `plugin.json` (`1.9.1`). The unknown `type` field was removed from 139 marketplace entries and 140 nested plugin manifests because `--strict` treats those warnings as errors; hook `type` values were left alone. See `vendor/tonone/LOXIHART-PATCHES.md`.
 
 ## [1.0.0] - 2026-10-14

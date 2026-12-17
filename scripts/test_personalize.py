@@ -1,3 +1,4 @@
+import json
 import unittest
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -24,6 +25,26 @@ class Personalization(unittest.TestCase):
         self.assertTrue(all(p.parents[2].name in app.released() for p in catalog.values()))
         unreleased = {p.name for p in app.ROOT.iterdir() if p.is_dir()} - app.released()
         self.assertFalse(any(p.parents[2].name in unreleased for p in catalog.values()))
+
+
+    def test_released_follows_the_marketplace_not_the_folder(self):
+        # Expected names are written here, not taken from released(), so a wrong release rule fails.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".claude-plugin").mkdir()
+            for name in ("listed", "draft", "lookalike"):
+                skill = root / "portable/plugins" / name / "skills/demo"
+                skill.mkdir(parents=True)
+                (skill / "SKILL.md").write_text("x", encoding="utf-8")
+            (root / ".claude-plugin/marketplace.json").write_text(json.dumps({"plugins": [
+                {"name": "listed", "source": "./portable/plugins/listed"},
+                {"name": "lookalike", "source": "./notportable/plugins/lookalike"},
+                {"name": "remote", "source": {"source": "github", "repo": "example/remote"}},
+                {"name": "nosource"},
+            ]}), encoding="utf-8")
+            with patch.object(app, "ROOT", root / "portable/plugins"):
+                self.assertEqual(app.released(), {"listed"})
+                self.assertEqual({p.parents[2].name for p in app.skill_catalog().values()}, {"listed"})
 
     def test_packages(self):
         skills = list(app.ROOT.glob("*/skills/*/SKILL.md"))

@@ -39,6 +39,12 @@
       "version": "2.0.0-rc.1"
     },
     {
+      "name": "loxihart-agent-kit",
+      "source": "./portable/plugins/loxihart-agent-kit",
+      "description": "Portable agent-kit workflows. Ask for relevant preferences on first use. Text only.",
+      "version": "0.1.0-draft"
+    },
+    {
       "name": "tonone",
       "source": "./vendor/tonone",
       "description": "Third-party: tonone by tonone-ai (MIT). Vendored unmodified; see vendor/tonone/LICENSE.",

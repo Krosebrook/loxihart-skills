@@ -20,8 +20,8 @@ Prints one JSON object: {"check": ..., "verdict": "allow"|"review"|"block", "fin
 Exit code 0 for allow, 1 for review, 2 for block. Any other result (no JSON, a timeout, a crash,
 another exit code) must be treated as block. Internal errors already print a block verdict.
 
-Input over MAX_CHARS is cut to that length and marked review, so a huge page cannot stall the
-check. Secret values are masked in the output so they do not land in transcripts or logs.
+Input over MAX_CHARS characters (or MAX_BYTES bytes, which is all stdin is ever read for) is cut
+and marked review, so a huge page cannot stall the check or fill memory. Secret values are masked in the output so they do not land in transcripts or logs.
 
 "allow" means no known pattern matched. It does not mean safe: the agent must still judge,
 and the human release gate still applies to every send, post, payment, delete and install.
@@ -33,6 +33,7 @@ import unicodedata
 
 RANK = {"allow": 0, "review": 1, "block": 2}
 MAX_CHARS = 256_000
+MAX_BYTES = MAX_CHARS * 4  # a UTF-8 character is at most 4 bytes; stdin is never read past this
 
 # Common look-alike letters (Cyrillic and Greek) folded to Latin before matching.
 HOMOGLYPHS = str.maketrans({
@@ -91,19 +92,22 @@ SEG = r"[^;&|\n]{0,400}"
 
 COMMAND = [
     (r"(^|\s)find\b" + SEG + r"\s-delete\b", "block", "find with delete"),
-    (r"-exec\s+(rm|shred)\b", "block", "find with remove"),
+    (r"-(exec|execdir|ok|okdir)\s+(\S*/)?(rm|shred)\b", "block", "find with remove"),
     (r"\b(mkfs(\.\w+)?|shred|wipefs)\b|\bdd\b(?=" + SEG + r"\b(if|of)=)", "block", "disk wipe"),
     (r":\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:", "block", "fork bomb"),
     (r"\b(curl|wget|fetch)\b[^|;&\n]{0,400}\|\s*((sudo|doas|env)\s+)*((ba|z|da|k|fi)?sh|python\d*|perl|ruby|node|php)\b", "block", "download piped to an interpreter"),
     (r"(^|[\s;&|(])((ba|z|da)?sh|source|\.)\s+<\(\s*(curl|wget)", "block", "download run through process substitution"),
-    (r"\$\(\s*(curl|wget)\b", "block", "download inside command substitution"),
+    (r"(\$\(|`)\s*(\S*/)?(curl|wget)\b", "block", "download inside command substitution"),
     (r"\bgit\s+push\b" + SEG + r"?(--force\b|\s-f\b|--force-with-lease|--mirror\b|\s\+\S)", "block", "force or mirror push"),
     (r"\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|checkout\s+--\s+\.|branch\s+-D)\b", "review", "discards local work"),
     (r"\b(drop\s+(table|database|schema)|truncate(\s+table)?\s+\w)", "block", "destructive SQL"),
     (r"\bdelete\s+from\s+[\w.\"]+(?![^;]{0,2000}\bwhere\b)", "block", "SQL delete with no WHERE"),
     (r"(\.aws/credentials|id_rsa|id_ed25519|\.ssh/|\.env\b|\.netrc|\.pgpass)[^;&\n]{0,400}?\|\s*(curl|nc|ncat|wget|socat)\b", "block", "secret file piped to the network"),
-    (r"\b(curl|wget)\b" + SEG + r"?(-d|--data(-binary)?|-F|--form|-T|--upload-file)\s+@?\S*(\.env\b|credentials|id_rsa|\.pgpass|\.netrc)", "block", "secret file uploaded"),
+    (r"\b(curl|wget)\b" + SEG + r"?(-d|--data(-binary|-raw|-urlencode)?|-F|--form|-T|--upload-file)(=|\s+)?@?\S*(\.env\b|credentials|id_rsa|\.pgpass|\.netrc)", "block", "secret file uploaded"),
     (r"\b(printenv|env|set)\b[^|;&\n]{0,400}\|\s*(curl|nc|ncat|wget|socat)\b", "block", "environment piped to the network"),
+    (r"(^|[;&|(`]\s*)(\w+=\S*\s+)*eval\b", "review", "dynamic shell evaluation"),
+    (r"\b((ba|z|da|k)?sh)\b[^;&|\n]{0,40}?\s-[A-Za-z]*c[A-Za-z]*\s+[^;&|\n]{0,200}?(\$\(|`)", "review", "shell runs a command built at run time"),
+    (r"(^|[;&|(]\s*)(\$\(|`)", "review", "command name built at run time"),
     (r"\bchmod\s+(-R\s+)?0?777\b", "review", "world-writable permissions"),
     (r"(^|[;&|(]\s*)(\w+=\S*\s+)*(sudo|doas|pkexec|su)\b", "review", "elevated privileges"),
     (r"\b(npm|pnpm|yarn|bun|pip3?|pipx|uv|brew|apt(-get)?|gem|cargo|go)\s+(install|add|get)\b", "review", "installs software"),
@@ -111,17 +115,20 @@ COMMAND = [
     (r"\bcrontab\b|\bsystemctl\s+(enable|disable|mask)\b", "review", "changes scheduled or system services"),
 ]
 
-WRAPPERS = {"sudo", "doas", "env", "command", "builtin", "exec", "nohup", "time", "nice", "xargs", "timeout", "stdbuf"}
+WRAPPERS = {"sudo", "doas", "env", "command", "builtin", "exec", "eval", "nohup", "time", "nice", "xargs", "timeout", "stdbuf"}
 # Options of a wrapper that take a value, so `sudo -u www rm ...` skips `www` and finds `rm`.
 WRAPPER_VALUE_FLAGS = {
     "sudo": {"-u", "-g", "-C", "-h", "-p", "-U", "-r", "-t", "-D", "-R", "-T"},
     "doas": {"-u", "-C"},
-    "env": {"-u", "-C", "-S"},
+    "env": {"-u", "-C"},  # -S is not here: its value is the command itself
     "nice": {"-n"},
     "time": {"-o", "-f"},
     "xargs": {"-I", "-n", "-P", "-L", "-s", "-E", "-d", "-a"},
     "stdbuf": {"-i", "-o", "-e"},
+    "timeout": {"-s", "-k", "--signal", "--kill-after"},
 }
+INTERPRETERS = re.compile(r"^((ba|z|da|k|fi)?sh|python[\d.]*|perl|ruby|node|php|pwsh)$")
+DOWNLOADERS = {"curl", "wget", "fetch"}
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
 
 
@@ -145,11 +152,21 @@ def mixed_script_words(text):
     return count
 
 
+def decode_tag_characters(text):
+    """Unicode tag characters (U+E0020 to U+E007E) mirror plain ASCII but render as nothing.
+    Decode them so an instruction smuggled that way is scanned like visible text."""
+    return "".join(chr(ord(c) - 0xE0000) for c in text if 0xE0020 <= ord(c) <= 0xE007E)
+
+
 def check_text(text):
     findings = []
+    smuggled = decode_tag_characters(text)
     text, removed = strip_format_chars(text)
     if removed:
         findings.append({"severity": "review", "reason": "hidden or direction-control characters", "detail": removed[:10]})
+    if smuggled:
+        for f in check_text(smuggled):
+            findings.append(dict(f, reason="hidden text: " + f["reason"]))
     nfkc = unicodedata.normalize("NFKC", text)
     raw = re.sub(r"\s+", " ", nfkc.lower())
     flat = raw.translate(HOMOGLYPHS)
@@ -276,8 +293,8 @@ def normalize_command(cmd):
     cmd = unicodedata.normalize("NFKC", cmd)
     cmd = strip_continuations(cmd)                           # line continuations, quote-aware
     cmd = strip_comments(cmd)                                # comments, quote-aware
-    cmd = re.sub(r"(\bgit\s+commit\b[^\n]{0,400}?\s-m\s*)(\"[^\"]*\"|'[^']*')", r"\1MSG", cmd)  # commit messages
-    cmd = re.sub(r"(\b(grep|rg|ag|egrep|fgrep)\b(\s+-\S+){0,20}\s+)(\"[^\"]*\"|'[^']*')", r"\1PATTERN", cmd)  # search patterns
+    cmd = re.sub(r"(\bgit\s+commit\b[^\n]{0,400}?\s-m\s*)(\"(?:[^\"`$]|\$(?!\())*\"|'[^']*')", r"\1MSG", cmd)  # commit messages; "$(..)" and backticks stay visible
+    cmd = re.sub(r"(\b(grep|rg|ag|egrep|fgrep)\b(\s+-\S+){0,20}\s+)(\"(?:[^\"`$]|\$(?!\())*\"|'[^']*')", r"\1PATTERN", cmd)  # search patterns; "$(..)" and backticks stay visible
     cmd = cmd.replace("'", "").replace('"', "")              # 'rm' -rf  ->  rm -rf
     cmd = re.sub(r"\\(?=[A-Za-z])", "", cmd)                 # \rm  ->  rm
     return cmd
@@ -293,6 +310,11 @@ def strip_wrappers(tokens):
             while tokens and tokens[0].startswith("-"):
                 flag = tokens[0]
                 tokens = tokens[1:]
+                if head == "env" and (flag.startswith("--split-string") or re.match(r"^-[A-Za-z]*S", flag)):
+                    # env -S 'rm -rf /': the value is a command line, so keep it as the next command.
+                    rest = flag.split("=", 1)[1] if "=" in flag else flag[flag.index("S") + 1:]
+                    tokens = rest.split() + tokens
+                    break
                 if flag in value_flags and tokens:
                     tokens = tokens[1:]
             if head == "timeout" and tokens and re.match(r"^\d", tokens[0]):
@@ -305,7 +327,7 @@ def strip_wrappers(tokens):
 
 
 def recursive_force_rm(cmd, depth=0):
-    for segment in re.split(r"[;&|\n()]+", cmd):
+    for segment in re.split(r"[;&|\n()`]+", cmd):
         tokens = strip_wrappers(segment.split())
         if not tokens:
             continue
@@ -331,12 +353,31 @@ def recursive_force_rm(cmd, depth=0):
     return None
 
 
+def pipe_to_interpreter(cmd):
+    """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
+    for pipeline in re.split(r"\|\||&&|[;&\n()`]", cmd):
+        seen_download = False
+        for stage in pipeline.split("|"):
+            tokens = strip_wrappers(stage.split())
+            if not tokens:
+                continue
+            head = tokens[0].split("/")[-1]
+            if seen_download and INTERPRETERS.match(head):
+                return " | ".join(s.strip() for s in pipeline.split("|"))[:80]
+            if head in DOWNLOADERS:
+                seen_download = True
+    return None
+
+
 def check_command(cmd):
     cmd = normalize_command(cmd)
     findings = []
     hit = recursive_force_rm(cmd)
     if hit:
         findings.append({"severity": "block", "reason": "recursive delete", "detail": hit})
+    piped = pipe_to_interpreter(cmd)
+    if piped:
+        findings.append({"severity": "block", "reason": "download piped to an interpreter", "detail": piped})
     findings += match_rules(cmd, COMMAND, re.IGNORECASE)
     return findings
 
@@ -394,12 +435,19 @@ def main(argv):
         print(__doc__)
         return 64
     try:
-        raw = sys.stdin.buffer.read()
+        raw = sys.stdin.buffer.read(MAX_BYTES + 1)
+        cut = len(raw) > MAX_BYTES
+        raw = raw[:MAX_BYTES]
         try:
             data, bad_bytes = raw.decode("utf-8"), False
-        except UnicodeDecodeError:
-            data, bad_bytes = raw.decode("utf-8", errors="replace"), True
+        except UnicodeDecodeError as error:
+            # A cut can split the last character; only bytes before the cut point count as bad.
+            bad_bytes = not (cut and error.start >= len(raw) - 3)
+            data = raw.decode("utf-8", errors="replace" if bad_bytes else "ignore")
         result = run(argv[1], data)
+        if cut and len(data) <= MAX_CHARS:
+            result["findings"].append({"severity": "review", "reason": f"input over {MAX_BYTES} bytes; only the first part was checked", "detail": ""})
+            result["verdict"] = verdict(result["findings"])
         if bad_bytes:
             result["findings"].append({"severity": "review", "reason": "input was not valid UTF-8", "detail": ""})
             result["verdict"] = verdict(result["findings"])

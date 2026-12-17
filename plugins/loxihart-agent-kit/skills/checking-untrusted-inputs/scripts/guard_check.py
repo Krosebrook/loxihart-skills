@@ -130,6 +130,8 @@ WRAPPER_VALUE_FLAGS = {
 INTERPRETERS = re.compile(r"^((ba|z|da|k|fi)?sh|python[\d.]*|perl|ruby|node|php|pwsh)$")
 DOWNLOADERS = {"curl", "wget", "fetch"}
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
+# Shell words that can come before a command in a stage: then curl ..., do (curl ...).
+SHELL_KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "!"}
 
 
 def strip_format_chars(text):
@@ -363,19 +365,26 @@ def recursive_force_rm(cmd, depth=0):
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
     cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
-    # <( ... ) and >( ... ) start a new pipeline: cat <(curl ... | /bin/bash) still runs the download.
-    for pipeline in re.split(r"\|\||&&|[<>]\(|[;&\n`]", cmd):
-        seen_download = False
-        for stage in pipeline.split("|"):
-            # | (bash) and | { bash; } still run the download: drop grouping marks around words.
-            tokens = strip_wrappers([t for t in (w.strip("(){}") for w in stage.split()) if t])
-            if not tokens:
-                continue
-            head = tokens[0].split("/")[-1]
-            if seen_download and INTERPRETERS.match(head):
-                return " | ".join(s.strip() for s in pipeline.split("|"))[:80]
-            if head in DOWNLOADERS:
-                seen_download = True
+    # Two passes. The first keeps | (bash) and | { bash; } in one pipeline; <( and >( start a new one.
+    # The second also starts a pipeline at every ( $( and {, so a nested
+    # echo $(curl ... | /bin/bash) or then (curl ... | /bin/bash) is scanned on its own.
+    for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{]"):
+        for pipeline in re.split(splitter, cmd):
+            seen_download = False
+            for stage in pipeline.split("|"):
+                # Drop grouping marks around words and leading keywords such as do or then.
+                words = [t for t in (w.strip("(){}") for w in stage.split()) if t]
+                i = 0
+                while i < len(words) and words[i] in SHELL_KEYWORDS:
+                    i += 1
+                tokens = strip_wrappers(words[i:])
+                if not tokens:
+                    continue
+                head = tokens[0].split("/")[-1]
+                if seen_download and INTERPRETERS.match(head):
+                    return " | ".join(s.strip() for s in pipeline.split("|"))[:80]
+                if head in DOWNLOADERS:
+                    seen_download = True
     return None
 
 

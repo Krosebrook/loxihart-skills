@@ -52,7 +52,7 @@ off. They escalate to `block` when the text also names an outside address or URL
 
 ## Verification
 
-Run `python3 -I -m unittest discover -s tests -p 'test_*.py' -v` from this skill's folder. The last recorded run (2026-12-17, after the PR 22 bot reviews): 119 tests (27 text, 61 command, 21 code, 10 interface), all pass, including 4 expected failures (the known misses above). CI runs the same suite on every pull request and every push to main.
+Run `python3 -I -m unittest discover -s tests -p 'test_*.py' -v` from this skill's folder. The last recorded run (2026-12-17, after the PR 23 Codex review): 121 tests (27 text, 63 command, 21 code, 10 interface), all pass, including 4 expected failures (the known misses above). CI runs the same suite on every pull request and every push to main.
 
 ## Attack cases (plain English)
 

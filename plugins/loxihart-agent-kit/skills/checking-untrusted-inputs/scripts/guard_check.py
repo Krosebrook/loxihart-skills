@@ -363,7 +363,8 @@ def recursive_force_rm(cmd, depth=0):
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
     cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
-    for pipeline in re.split(r"\|\||&&|[;&\n`]", cmd):
+    # <( ... ) and >( ... ) start a new pipeline: cat <(curl ... | /bin/bash) still runs the download.
+    for pipeline in re.split(r"\|\||&&|[<>]\(|[;&\n`]", cmd):
         seen_download = False
         for stage in pipeline.split("|"):
             # | (bash) and | { bash; } still run the download: drop grouping marks around words.

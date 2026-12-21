@@ -2,10 +2,10 @@
   "synced_from": {
     "repo": "tonone-ai/tonone",
     "path": ".",
-    "ref": "v1.17.2",
-    "sha": "f0987b5a310bf49e434ae92869d866cd8c2ed4b4"
+    "ref": "v1.23.0",
+    "sha": "c23332fb243d5a4ef109e278d497b9b3e6252364"
   },
-  "last_sync": "2026-12-14T15:06:21.135Z",
+  "last_sync": "2026-12-21T15:04:24.486Z",
   "license": "MIT",
-  "files_synced": 2286
+  "files_synced": 9424
 }

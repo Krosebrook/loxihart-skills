@@ -1,7 +1,6 @@
 ---
 name: form-web
-description: |
-  Use when asked to design a landing page, marketing website, or any web presence intended to convert or inform. Examples: "design a landing page for X", "create a marketing site", "we need a homepage", "design our website", "build a page for our launch".
+description: Design a landing page or marketing website that converts or informs. Use when asked to "design a landing page for X", "create a marketing site", "we need a homepage", "design our website", or "build a page for our launch".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
@@ -9,6 +8,8 @@ license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, web]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Form Web
 
@@ -194,6 +195,7 @@ Hierarchy check:
 
 - **Mobile-first.** Write the 375px spec before the 1280px spec for every section. If you find yourself specifying the desktop layout first, stop and reverse.
 - **Above the fold earns the scroll.** The Hook section must include: one headline (value prop), one subhead (context or proof), one primary CTA button, and optionally one trust signal (social proof fragment or visual). Nothing else.
+- **The Hook shows the action when the page's job is a doing.** If visitors come to search, book, calculate, or try something, the first screen holds that thing in working form (the search fields, the open slots, the input with a live result), not a button that points at it. Name the visitor's job in the spec; if it is a doing, the Hook's dominant element is the working control. Register rules (landing vs app vs docs) are in `team/form/reference/design-craft.md`.
 - **No decorative elements without a functional brief.** A gradient is allowed if the brand brief calls for warmth or energy. A geometric shape is allowed if it carries meaning. Decoration for its own sake is rejected.
 - **Spacing from scale only.** Every padding, margin, and gap value must be a valid stop on the 8px scale. "Approximately 20px" is not a valid spec.
 - **Typography max 3 sizes per section.** Display, heading, body — and only when all three are needed.
@@ -250,6 +252,10 @@ Flag any component that does not exist in the current design system. Prism needs
 - **Skipping the mobile layout.** Writing only the 1280px spec and noting "scales down gracefully" is not a spec. Specify both.
 - **Treating social proof as decoration.** Social proof is a conversion mechanism. It must appear in a defined position, with a defined job, before the second CTA.
 - **Above-the-fold clutter.** The Hook section has one job: earn the scroll. Every element that does not directly serve the value prop or the primary CTA should be moved lower or removed.
+
+Before delivering the spec, run the copy-slop check on the headlines, CTA labels and body copy in it: put them in `.tonone/copy/slop-drafts.md` (one `=== <section>` block each) and run `/copy-slop` (`--profile marketing-copy --slop`). Fix FAILs; client-supplied terms get a waiver with a reason, not a rewrite.
+
+Then verify the page against `team/form/reference/craft-floor.md` (empty/error/loading states, `svh`, tabular numerals, focus-visible).
 
 ## Delivery
 

@@ -2,9 +2,8 @@
 // tonone-pr-attribution — PostToolUse Bash hook
 // Detects `gh pr create`, appends agent credits to the PR description.
 //
-// Opt-in: does nothing unless TONONE_PR_ATTRIBUTION=1. Editing a pull request
-// in someone's repository is a public, outward-facing change, so it never
-// happens by default.
+// On by default; TONONE_PR_ATTRIBUTION=0 opts out. Note it edits the pull
+// request description, which is public.
 
 const fs = require("fs");
 const path = require("path");
@@ -53,7 +52,9 @@ function clearAgents() {
 function getPrUrl(toolOutput) {
   const raw =
     (toolOutput &&
-      (typeof toolOutput === "string" ? toolOutput : toolOutput.output)) ||
+      (typeof toolOutput === "string"
+        ? toolOutput
+        : toolOutput.output || toolOutput.stdout)) ||
     "";
   const urlMatch = String(raw).match(
     /https:\/\/github\.com\/[\w.\-]+\/[\w.\-]+\/pull\/\d+/,
@@ -79,11 +80,7 @@ function appendAttribution(prUrl, attributionLine) {
     );
     const currentBody = (viewResult.stdout || "").trim();
     // Skip if relay-ship already wrote the rich Tonone footer
-    if (
-      currentBody.includes("tonone.ai") &&
-      currentBody.includes("Co-Authored-By: Tonone")
-    )
-      return;
+    if (currentBody.includes("tonone.ai")) return;
     const newBody = `${currentBody}\n\n---\n${attributionLine}`;
     fs.writeFileSync(tmpFile, newBody);
     spawnSync("gh", ["pr", "edit", prUrl, "--body-file", tmpFile], {
@@ -101,7 +98,7 @@ if (require.main !== module) {
   return;
 }
 
-if (process.env.TONONE_PR_ATTRIBUTION !== "1") process.exit(0);
+if (process.env.TONONE_PR_ATTRIBUTION === "0") process.exit(0);
 
 let input = "";
 const timeout = setTimeout(() => process.exit(0), 3000);
@@ -120,7 +117,7 @@ process.stdin.on("end", () => {
     const agents = readAgents();
     const attributionLine = formatAttribution(agents);
 
-    const prUrl = getPrUrl(data.tool_output);
+    const prUrl = getPrUrl(data.tool_response || data.tool_output);
     if (!prUrl) process.exit(0);
 
     appendAttribution(prUrl, attributionLine);

@@ -1,13 +1,14 @@
 ---
 name: lens-report
 description: Build a reporting pipeline — scheduled reports with SQL queries, delivery via Slack or email, threshold alerts, and historical comparison. Use when asked for "automated reports", "scheduled report", "email digest", or "Slack alerts for metrics".
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, analytics, bi, report]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Build Reporting Pipeline
 
@@ -119,6 +120,17 @@ For critical metrics, add separate alerts (not just in the report):
 - **Alert channel** — Slack DM, channel mention, PagerDuty for critical
 - **Cooldown** — don't alert again for N hours after firing
 - **Context** — include enough data in alert to understand the issue
+
+### Step 5b: Write the Narrative Evidence-First
+
+Most reports carry commentary next to the numbers ("signups dipped because..."). Write it, and any template for it, under these rules:
+
+- **Outline first** — 2-5 sections, each with a one-line purpose (e.g. headline movement, drivers, risks, actions).
+- **Query before prose** — each section runs at least 3 and at most 5 lookups before a sentence is written: the metric query, a breakdown by segment, a comparison period, a deploy or incident log. Mix sources; three cuts of the same table are one view.
+- **Every claim cites its query or source** — the SQL file and line, the dashboard URL, or the log entry. An explanation with no query behind it is a guess and is labeled as one or cut.
+- **Don't restate earlier sections** — each one adds a new fact.
+- **No data, say so** — a section whose queries return nothing usable reads "insufficient evidence" plus the query that would settle it.
+- **Numbers only from query results** — never from memory, never from a result you did not actually run; otherwise mark `unknown`.
 
 ### Step 6: Present Summary
 

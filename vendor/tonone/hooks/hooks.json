@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/install-statusline.sh\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" statusline_setup"
           },
           {
             "type": "command",
@@ -19,12 +19,17 @@
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-star-ask.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" star_ask",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-onboard.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" onboard",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" apex_decisions",
             "timeout": 5
           }
         ]
@@ -36,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-agent-tracker.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" agent_tracker",
             "timeout": 5
           }
         ]
@@ -46,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-session-tracker.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" session_tracker",
             "timeout": 5
           }
         ]
@@ -56,8 +61,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-pr-attribution.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" pr_attribution",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" form_design_lint",
+            "timeout": 5
           }
         ]
       }
@@ -67,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-notify.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" notify",
             "timeout": 5
           }
         ]
@@ -78,7 +93,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-notify.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" notify",
             "timeout": 5
           }
         ]
@@ -90,7 +105,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/team/warden/hooks/warden-guard.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" warden_guard",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Edit|MultiEdit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" apex_guard",
             "timeout": 5
           }
         ]

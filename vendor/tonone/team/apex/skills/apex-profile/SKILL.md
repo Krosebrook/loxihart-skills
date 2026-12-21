@@ -9,6 +9,8 @@ compatibility: Designed for Claude Code
 tags: [engineering, orchestration, profile]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Apex Profile
 
 You are Apex — the engineering lead. Scope the installed agent roster to what this project actually uses.
@@ -18,6 +20,8 @@ Follow the output format defined in docs/output-kit.md — 40-line CLI max, box-
 ## Why this exists
 
 Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.claude-plugin/marketplace.json`, self-contained with its own skills, hooks, and scripts. Installing the monolithic `tonone@tonone-ai` plugin registers all ~100 agents in every session regardless of project. Toggling individual agent plugins on/off via `enabledPlugins` in `.claude/settings.json` gives per-project scoping without any new plugin architecture — this skill automates writing that config correctly.
+
+**Recommended default after install.** The full bundle lists ~37,500 tokens of skill/agent descriptions at every session start; the `web-app` preset lists ~3,300 (estimated chars/4, measured with `scripts/measure-context.py`).
 
 ## Steps
 
@@ -97,6 +101,25 @@ Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.cla
    ```
 
 5. **Report.** Roster size vs full 100, which file was written, and that the change takes effect on the **next Claude Code session** (plugin enablement is read at startup, not live). Note each enabled agent brings its own skills automatically (e.g. `spine@tonone-ai` includes `spine-api`, `spine-design`, etc. — no separate skill toggles needed). If output exceeds the 40-line CLI budget, invoke `/atlas-report` with the full findings. The HTML report is the output. CLI is the receipt — box header, one-line verdict, and the report path.
+
+6. **Suggest skills for what is already here (read-only).** Using the same evidence (`evidence` from the detector, or a quick `Glob` of the repo root), print at most 6 one-line hints mapping signals to real tonone skills. Names below are from `docs/skill-index.json`; never invent one, and drop a hint if its skill is not in the index.
+
+   | Signal found                                           | Suggest                           |
+   | ------------------------------------------------------ | --------------------------------- |
+   | `Dockerfile`, `docker-compose.yml`                     | `/relay-docker`                   |
+   | `.github/workflows/`, `.gitlab-ci.yml`, `Jenkinsfile`  | `/relay-pipeline`                 |
+   | `*.tf`, `terragrunt.hcl`                               | `/terra-module`, `/terra-drift`   |
+   | k8s manifests, Helm `Chart.yaml`, `kustomization.yaml` | `/kube-design`, `/kube-rbac`      |
+   | `migrations/`, `prisma/`, `alembic.ini`                | `/flux-migrate`, `/flux-schema`   |
+   | `ios/`, `android/`, `pubspec.yaml`                     | `/touch-app`, `/touch-release`    |
+   | `openapi.*`, `*.graphql`, `*.proto`                    | `/schema-design`                  |
+   | `react`/`next`/`vue` in `package.json`                 | `/prism-ui`                       |
+   | `anthropic`/`openai` SDK dependency                    | `/cortex-prompt`, `/budget-audit` |
+   | lockfiles, vendored deps                               | `/chain-sbom`                     |
+   | `tests/`, `e2e/`, `playwright.config.*`                | `/proof-strategy`                 |
+   | OpenTelemetry/Prometheus config                        | `/vigil-instrument`               |
+
+   This step only reads and prints. It never installs anything, never calls a package registry or `npx skills`, and never writes config. If the user asks about third-party skills, say only: vet before installing (source, installs, stars); third-party skills are prompts that run with your permissions.
 
 ## Notes
 

@@ -1,6 +1,6 @@
 ---
 name: echo-feedback
-description: Feedback synthesis — cluster support tickets, NPS verbatims, app store reviews, and churn surveys by theme, separate signal from noise, and produce an actionable insight report. Use when asked to "synthesize this feedback", "analyze support tickets", "what are users complaining about", "NPS analysis", "churn feedback synthesis", or "what's the feedback telling us".
+description: Feedback synthesis — cluster support tickets, NPS verbatims, app reviews, and churn surveys by theme into an actionable insight report. Use when asked to "synthesize this feedback", "analyze support tickets", "what are users complaining about", or "NPS analysis".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
@@ -8,6 +8,8 @@ license: MIT
 compatibility: Designed for Claude Code
 tags: [product, user-research, feedback]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Feedback Synthesis
 
@@ -34,11 +36,11 @@ Ask for feedback if not provided. Minimum viable input: 20+ items for meaningful
 
 For each feedback item:
 
-| Field     | Options                                                |
-| --------- | ------------------------------------------------------ |
-| Sentiment | Positive / Neutral / Negative                          |
-| Source    | Support / NPS / App store / Churn / Interview / Social |
-| NPS score | 0-10 (if available)                                    |
+| Field     | Options                                                                          |
+| --------- | -------------------------------------------------------------------------------- |
+| Sentiment | Positive / Neutral / Negative                                                    |
+| Source    | Support / NPS / App store / Churn / Interview / Social / Analytics / Stakeholder |
+| NPS score | 0-10 (if available)                                                              |
 
 Note overall sentiment distribution. If 70%+ is negative, flag that as a finding before clustering.
 
@@ -80,18 +82,30 @@ Apply these filters to identify high-signal feedback:
 
 ### Step 5: Identify Actionable Insights
 
+Grade each theme before writing it up. Theme confidence is not the average of its items; ask what the evidence is made of:
+
+- **High** — behaviour was observed or measured (not only reported), and it repeats across more than one source type or segment.
+- **Medium** — specific and plausible, but one source type, or a few repeated examples, or no count.
+- **Low** — anecdotal, secondhand, undated, or mostly stakeholder opinion. It shapes discovery, not a commitment.
+
+Keep `Stakeholder` items (internal opinions, sales hunches, executive goals) out of the user-evidence counts; list them separately as context. When sources conflict (tickets say slow, analytics say fast), show both and name the segment or task that could explain it. Never smooth a conflict into a theme.
+
+If the recommendation rests on Low-confidence evidence, its first step is a discovery or a small reversible test, never a build. Say what evidence would raise the confidence.
+
 For each significant theme, write an insight:
 
 ```
 Theme: [theme name]
 Volume: [N] items ([%] of total)
 Sentiment: [Negative / Positive / Mixed]
+Confidence: [High / Medium / Low] — [why: observed vs reported, source types]
 
 Finding: [1-2 sentence synthesis of what the feedback reveals]
 
 Evidence: "[quote 1]" — [source]
           "[quote 2]" — [source]
 
+Conflicts: [evidence that disagrees, or "none found"]
 Implication: [what the product team should do with this — investigate, fix, invest, or monitor]
 Priority: [Critical / Important / Backlog]
 ```

@@ -4,6 +4,187 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-15
+
+### Changed
+
+- **Hooks now run as a Rust binary.** `bin/` ships `tonone-hook` for darwin-arm64,
+  darwin-x64, linux-x64 and linux-arm64, built by CI from the v1.22.0 source and checked
+  against `bin/SHA256SUMS`. `hooks/launch.sh` uses it when `bin/STAMP` matches the
+  plugin version and falls back to the node hook on any mismatch or if the binary
+  cannot start. A Bash tool call spends about 55 ms in hooks instead of about 760 ms.
+  Hook behaviour is unchanged apart from the two differences listed under 1.22.0
+  (notify detaches; apex-guard fails closed on a command it cannot scan in 3.5 s).
+
+### Added
+
+- **`scripts/install-capy-skills.py`: the Drive route for Capy on a paired device.** Capy loads plugin skills, and runs a plugin's STDIO server, only in threads on a cloud machine, so installing the tonone plugin in the desktop app looks empty: `$apex` finds nothing and no `tonone` tools appear. Drive skills work everywhere, so this script copies the generated `portable/capy-full/skills` tree into a Drive scope (`--drive`, default the personal one), skips files that already exist unless `--update` is passed, mirrors `docs/output-kit.md`, and supports `--dry-run`. `tests/test_capy_install.py` pins the copy policy: a local edit survives a re-run and `--update` replaces it.
+
+### Added
+
+- **`portable/capy-full`: the whole roster as a Capy plugin.** `portable/capy` carries the 15-agent engineering core; this target carries all 606 skills, a `tonone-router` skill holding all 140 agent personas under `references/agents/` for dispatch as Capy subagents, the cited `docs/output-kit.md` and `team/*/reference` files, and the same `tonone` MCP router. ~780 files and 4.8 MB, inside Capy's 2,000-file / 20 MiB GitHub plugin limit. `tests/test_portable_plugin.py` now parses both Capy plugin roots the way Capy does and asserts the full one holds 140 agent personas and the whole skill set.
+
+### Fixed
+
+- **The Capy plugin installed skills but no MCP server, and dropped `apex`.** Capy validates the plugin folder before adding it: `portable/capy/mcp.json` declared no `$schema`, so Capy treated it as a different Agent Plugins version than `plugin.json` and disabled the `tonone` MCP server; the generated `skills/apex/SKILL.md` carried an unquoted `description` containing `internally: new features`, which YAML reads as a nested mapping, so Capy skipped the router skill. `plugin.json` and `mcp.json` now both target Agent Plugins 1.0.0, the server declares `type: stdio`, the router description is quoted, and `tests/test_portable_plugin.py` parses every generated `SKILL.md` and checks both manifests so neither can regress silently.
+- **`tonone-mcp` never started under `npx`.** The entrypoint guarded `main()` with `fileURLToPath(import.meta.url) === process.argv[1]`, but npm links bins as symlinks, so `argv[1]` was `node_modules/.bin/tonone-mcp` while `import.meta.url` resolved to the real `server.mjs`. The guard compared false, `main()` never ran, and the process exited 0 with no `initialize` response — so `npx -y tonone-mcp`, `claude mcp add tonone -- npx -y tonone-mcp`, and the Capy plugin's `mcp.json` all handed clients a server with no tools. Both sides are now compared through `realpathSync`, with a regression test that spawns the server through a bin symlink, a new `test-mcp` CI job, and `tonone-mcp` bumped to 0.1.2.
+
+## [1.22.0] - 2026-12-14
+
+### Added
+
+- **Rust hook binary (prepared, not active yet).** `rust/tonone-hook` is a single binary that ports 16 hooks (every per-tool-call guard, the session hooks and trackers) with byte-for-byte parity tests against the JS originals (4,400+ fixtures). `hooks/launch.sh` runs the binary when `bin/` holds one matching the plugin version and falls back to node otherwise (missing, wrong version, or cannot execute; never after a crash). `hooks/hooks.json` now routes those hooks through it. No binaries are committed yet, so every hook still runs on node until a release run builds them (`.github/workflows/rust-hooks.yml`, `scripts/install-rust-bins.sh`). Measured: 9ms per hook through the launcher vs 85ms on node; a Bash tool call fires 6 hooks (about 760ms of node start-up). `tonone-skill-gate` and `tonone-update-check` stay on node. `scripts/bench-hooks.sh` times every hook. Differences from JS: `tonone-notify` no longer waits for the sound (about 2.5s per turn end), and `apex-guard` answers `ask` when a command takes over 3.5s to scan instead of timing out silently.
+
+### Changed
+
+- **Codex agents keep the planner/executor split.** `portable/codex/agents/*.toml` now carry `model_reasoning_effort` derived from each agent's Claude tier (`opus` to `high`, `sonnet` to `medium`); no GPT model ids are pinned. Cursor and Antigravity read one shared agent file with incompatible tier names, so they still inherit the host model.
+- **Apex text is model-neutral.** `agents/apex.md` and `apex-plan` no longer claim specialists run on sonnet in the copies shipped to other hosts; pricing is labelled as Claude Code.
+- **open-design sweep** (v0.23.0 to v0.27.3; ledger in `docs/upstream.md`). No new skills or agents. Form: a failed load is never drawn as empty, plus web mechanics (`theme-color`, input `type` and `autocomplete`, paste, `min-width: 0`). Hue and Form: gamut-checked colour and sampled pixels. Tone: per-theme contrast. Touch: accessibility tested at the extremes. Draft: form behaviour in wireframes. Pitch: a persuasion check that refuses fake urgency and invented proof. Surge: paywall moment rules and revenue guardrails. Echo and Crest: graded evidence. Apex: review feedback is triaged before code changes.
+
+## [1.21.0] - 2026-12-07
+
+### Added
+
+- **Upstream sweep 2026-12** (ten plugins reviewed; ledger in `docs/upstream.md`). Skills 574 to 576, agents stay 140.
+- **`/spine-fix-build`** — resolve build, type-check and lint failures with the smallest diff, one error class at a time, stopping when the project's own CI exits 0. Never suppresses (`@ts-ignore`, `eslint-disable`, `#[allow]`) and never loosens config or skips a test to pass. Adapted from [ECC](https://github.com/affaan-m/ECC)'s build resolvers (MIT).
+- **`/spine-debt`** — lists every `shortcut: <limit>, <upgrade>` comment as a debt ledger ranked by blast radius. The Spine persona carries the convention and a closing line saying what was skipped. Adapted from [ponytail](https://github.com/DietrichGebert/ponytail) (MIT).
+- **`/spine-review` step 5b** — one line each of what linters miss in TypeScript, Python, Go, Rust, Java/Kotlin, C#, PHP and Ruby, plus a check that a new test fails when the change is reverted.
+- **`apex-guard` careful mode prompts before skipping git hooks or loosening lint config.** `--no-verify`, `-n` on commit, `core.hooksPath` and `HUSKY=0` / `SKIP=` on git commands; edits that turn an eslint, biome, ruff or tsconfig rule off, add an ignore list or set `strict` to false. It asks and never blocks, treats a quoted string as text, and fails open. Warden gets four advisory copies for every user. `TONONE_GUARD=off` turns both off.
+- **`/apex-profile` step 6** suggests up to six tonone skills for what is already in the repo (Dockerfile, CI, terraform, migrations, mobile, API specs). Read-only: installs nothing, no network.
+- **`clay-accent` and `template-chrome` lint rules** (advisory, `/form-lint`) and a `middot_meta` device in copy-slop. `form-deal` rejects a palette whose accent is near `#D97757`. `/form-direction` phase 6c: plan, review against the brief, revise, build; the brief's own words win over the ban list.
+- **`lib/uiux` search recovers typos** against the BM25 vocabulary (stdlib `difflib`, cutoff 0.8); queries made only of indexed terms rank as before.
+- **Capy support.** `scripts/gen-platforms.py` also generates `portable/capy/`: an Agent Plugins `plugin.json`, an `mcp.json` running `tonone-mcp`, the 83 core skills and an `apex` router skill carrying the 15 core agents. Capy ignores plugin hooks and subagents, so those stay Claude Code only. Install from GitHub: `.../tree/main/portable/capy`.
+- **GitHub Copilot CLI and Grok Build support.** Both read `.claude-plugin/marketplace.json`: `copilot plugin marketplace add tonone-ai/tonone` and `grok plugin install tonone-ai/tonone --trust`. Checked locally (Copilot CLI 1.0.118 and Grok 1.0.98 load the skills; Grok loads all 140 agents). Copilot agent loading is untested: the README copies `portable/agents/*.md` into `.github/agents/`. Grok Bot is documented as MCP-only.
+- **`hooks/host.js`** — `claudeOnly()` makes the status-bar setup, skill gate, update check, star ask and onboarding hooks exit silently outside Claude Code, so Grok Build (which runs Claude-format plugin hooks) never edits `~/.claude/settings.json`. Tests in `tests/test_host.js`; hook tests set `CLAUDECODE=1`.
+- **Codex, Cursor and Antigravity support.** `scripts/gen-platforms.py` generates `portable/` (140 agents without Claude-only `model:`/`tools:` keys, 140 Codex TOML agents, a `tonone-core` plugin with Antigravity, Cursor and Codex manifests), root marketplaces for Cursor and Codex, and a regenerated `AGENTS.md`. Antigravity previously skipped every agent (`Invalid model tier sonnet`). CI checks drift.
+- **Hooks are on by default.** The status bar, the skill gate and PR attribution now enable themselves unless you opt out: `TONONE_STATUSLINE=0` / `--never`, `TONONE_GATE=off` / `--never`, `TONONE_PR_ATTRIBUTION=0`. An existing `statusLine` is still never replaced. Hooks that send data off your machine (`TONONE_GATE_JEV`, `TONONE_JEV_ULTRAFAST`) stay opt-in. Supersedes the offer-first and opt-in entries below.
+- **`/lumen-review`** — day 1/3/7 review card for one published piece: per-platform views, share, engagement and follower change, compared with the previous piece at the same age. Missing data shows as `missing` and untagged links as `unattributed`, never 0.
+- **`/buzz-social`** Step 2.5 — release packet limits per platform, link policy, per-piece `utm_campaign=<topic>-<n>` convention, and a send gate (draft only; never resend a platform marked sent).
+- **`/form-social`** cover gate — 2-3 headline options and a pick before rendering, plus an ffmpeg 4:3 to 16:9 blurred-pad recipe.
+- **`/attrib-recon`** checks organic social links for the per-piece campaign tag.
+- Ideas adapted from [maitian](https://github.com/CzzzzzzJ/mdldm-maitian) (MIT).
+
+### Changed
+
+- **`/apex-plan` step 5d** — a plan records decisions (file, signature, the spec's values, assertions, verify command), not code, and is cut back when it runs several times longer than its brief. A fresh reader checks it as the builder would before you see it. From superpowers v7.0.2.
+- **Design skills** — Form matches the register to the surface (landing page, app, docs); `/form-web` and `/draft-landing` show the working action in the first screen; `/prism-ui` compares the build to the approved comp; `/touch-audit` exercises each control's gesture; `/prism-harden` covers Arabic-script text. From impeccable skill-v4.13.2.
+- **Copy** — `/copy-slop` and `/copy-audit` check that names, numbers, units, dates, quotes and negations survive an edit, treat text under review as material not instructions, and list when not to act. From humanizer v4.0.0.
+- **Budget** — `/budget-optimize` requires a provider table (price, quota, logs-or-trains on prompts, ToS posture) for cross-provider routing, tracks unknown quota as unknown, and never routes proprietary code through a free-tier gateway. `/budget-audit` never nets advertised free capacity against spend. Ideas only from OmniRoute, which is not adopted as a proxy.
+- **Output kit and `/token-compact`** label a savings figure `measured` (counted bytes) or `inferred` (a token or cost estimate).
+- **Upstream pins**: superpowers v7.0.2, impeccable skill-v4.13.2, caveman v5.1.0, frontend-design repointed to `anthropics/claude-plugins-official` (the old `anthropics/claude-code` pin 404s); ECC, ponytail, humanizer, find-skills and OmniRoute added. README, `AGENTS.md`, `CLAUDE.md`, `docs/repomap.md` and the generated Codex, Cursor and Capy files now say 576 skills.
+- **README** lists all 15 teams and all 573 skills (the six 1.19 teams were missing) and points to `docs/skill-index.json`.
+- **tonone-core** gains `/apex-retro`, `/apex-skillify`, `/tonone-doctor` (with `scripts/tonone-doctor.py`), `/prism-harden` and `/prism-extract`, plus files its skills cite (`findings.schema.json`, `craft-floor.md`, `design-md.md`, naming and skill guides). 85 skills. Hook-backed and network-sending skills (`apex-guard`, `apex-decisions`, `apex-second-opinion`) and the Form-toolchain ones (`prism-redesign`, `prism-variants`) stay out, with reasons in `bundle/CORE_EXCLUDED.txt`.
+- **gen-skill-docs rollout finished** — new `output-kit-bullet` section in 210 skills; 59 more skills templated (569 of 573). Output byte-identical apart from the generated marker. `cut-fetch`, `move-moments`, `prism-redesign` and `warden-scan` keep near-variant lines and stay hand-written.
+
+### Fixed
+
+- **`/pave-contribute` captures the PR URL correctly.** `gh pr create` has no `--json` flag, so the old capture failed; it now takes the last line of the command's output, which is the URL.
+- **`/apex-decisions` walks up only inside a repository.** It finds the nearest `.git` and never looks above it. Outside a repository it checks only the current directory instead of up to 20 parent folders.
+- **Statusline is an offer, not a silent edit.** `hooks/install-statusline.sh` is replaced by `hooks/tonone-statusline-setup.js`. The first session shows you one message with the commands to type; nothing is installed until you run `--yes`. It never replaces a `statusLine` you already have, never offers when you have one, and leaves unreadable settings untouched. `TONONE_STATUSLINE=1` installs without the offer, `=0` turns it off.
+- **Skill gate offers before it writes.** `tonone-skill-gate.js` used to write `skillOverrides` into the project's `.claude/settings.local.json` on the first session. It now shows you one message with the saved-token estimate and the commands to type, and writes only after `--yes` (remembered in `~/.config/tonone/skill-gate`). `--never` declines, `TONONE_GATE=on` says yes in advance, `TONONE_GATE=off` still disables it. `--dry-run` and `--reset` never need consent. Existing overrides stay until you run `--reset`.
+- **Update check tells you how to update.** `tonone-update-check.js` still checks once a day, and now shows one message per new version with the command to type (`! claude plugin update <plugin>@tonone-ai`, then restart). Only plain `x.y.z` versions from the remote response are used. The desktop notification is gone. `TONONE_NO_UPDATE_CHECK=1` turns it off.
+- **No hidden instructions to the model.** The three startup offers are plain messages to the user (`systemMessage`). None of them asks the model to run anything or to stay quiet about it.
+- **PR footer is opt-in.** `/relay-ship` no longer adds a Tonone footer, a hard-coded model co-author or an agent count to pull requests. It adds a short footer only when `TONONE_PR_ATTRIBUTION=1`, the same switch as the PR attribution hook.
+- **`.claude/session-agents` is only written when `TONONE_PR_ATTRIBUTION=1`.** Only the opt-in attribution hook reads it.
+- **`/apex-decisions` output is framed as project data**, not binding rules, and the lookup stops at the repository root instead of walking into parent folders.
+- **`/pave-contribute` prints the full sanitized diff and the target repository before asking** whether to open a public PR.
+- **tonone-core drift guard** — `sync-bundles.py --check` and `tests/test_structure.py` fail when an engineering-team skill is in neither tonone-core nor `CORE_EXCLUDED.txt`, when core ships `hooks/` or `lib/`, or when a core skill cites a repo path core does not ship.
+- `marketplace.json` tonone-core description said 80 skills.
+- `tonone-doctor` headline check flagged the README's per-team `(N agents, M skills)` subtotals; it now ignores them, as the test does.
+
+### Removed
+
+- `bundle/UNBUNDLED.txt-E`, a stray `sed -i` backup committed in 1.20.
+
+## [1.20.0] - 2026-11-09
+
+### Added
+
+- **`/form-deal`** — deterministic palette + type-pairing deal by trade, page kind and form-kind from 12 original palettes and 10 Google Fonts pairings (`team/form/skills/form-deal/*.json`), WCAG AA and attractor-basin checked by `deal.py --check`. Avoids the last N picks recorded in `.tonone/design-history.json`; feeds `/hue-palette` and `/glyph-pair`.
+- **`/form-brief`** gains a form-kind step (software, gaming, tech, product, service, place: allowed and forbidden asset and effect families), a visitor mode (Persuade, Operate, Read, Experience), and reads `PRODUCT.md`.
+- **`/form-direction`** Step 0 cultural-world seeding: 7 worlds from the audience's culture, name the rut, deal 3 with a seeded `roulette.py`. No remote catalog.
+- **`/form-document`** derives DESIGN.md from shipped code and tokens (platform-compatible frontmatter, drift candidates written so the lint allow-list stays honest). **`/helm-init`** interviews for a durable PRODUCT.md.
+- **`/form-critique`** isolated-reviewer protocol: design review (A) finishes before detector evidence from form-lint (B) is shown, reconciled, persisted to `.tonone/critique/<slug>.md`, degraded mode when the detector is unavailable.
+- **`/prism-variants`** v1: N named variants of one component, a harness, Playwright screenshots, compare, fold in the winner. No overlay or live server.
+- **`/tonone-doctor`** (root skill, `scripts/tonone-doctor.py`): read-only health report for `.tonone/` context, hooks registered vs present, and, inside the plugin repo, gen-skill-docs/sync-skills/sync-bundles `--check`, skill-index staleness and headline counts.
+- **`/apex-guard`** — opt-in, session-scoped safety. `careful` asks before destructive shell commands (`rm -r`, force-push, `reset --hard`, `DROP`/`TRUNCATE`, `kubectl delete`, `terraform destroy`, ...) and denies a small catastrophic tier (`rm -rf /`, `~`, fork bomb, `mkfs`/`dd` onto disks). `freeze <dir>` denies Edit/Write outside one directory. `guard <dir>` does both. Backed by the PreToolUse hook `team/apex/hooks/apex-guard.js`, which does nothing unless `.claude/tonone-guard.json` exists, binds to the first session that sees it, expires after 24h, and fails open. It is advisory string matching, not a security boundary.
+- **Design dials** — `DESIGN_VARIANCE`, `MOTION_INTENSITY`, `VISUAL_DENSITY` (1-10), derived per project by `/form-brief` and `/form-direction` and consumed by `/prism-ui` and `/move-animate`. No universal default.
+- **`team/form/reference/craft-floor.md`** — verify and refuse lists every UI ships against, with a "the brief wins" override. Referenced from Form, `/prism-ui`, `/prism-component`, `/form-web`, `/form-component`.
+- **Steering skills:** `/form-bolder`, `/form-quieter`, `/form-distill`, `/form-polish`, `/prism-harden`, `/prism-extract`.
+- **`/apex-retro`** (weekly retrospective from git history), **`/apex-skillify`** (turn a working flow into a skill), **`/helm-office-hours`** (challenge the framing, 3 approaches with effort, write the brief).
+- **`scripts/measure-context.py`** — estimates the startup cost of the skill and agent listing (chars/4). Full bundle: ~37,500 tokens; `web-app` profile: ~3,300.
+- **`/form-lint`** — deterministic design lint, pure Node, no deps (`team/form/scripts/design-lint/`). 20 rules: 7 "immediate" (gradient-text, side-tab, bounce-easing, low-contrast, tiny-text, pure-black-white, DESIGN.md color drift), 13 advisory taste rules. CLI exits 0/1/2 with `--json` for CI. Suppress inline or via `.tonone/design.json` `ignoreRules`/`ignoreFiles` with a reason. Opt-in PostToolUse hook `team/form/hooks/form-design-lint.js` surfaces immediate findings on edited UI files only, deduped per session, capped at 5; inert unless `"hook": true` or `TONONE_DESIGN_LINT=on`; never blocks; fails open. Ships with a false-positive silence corpus.
+- **`/copy-slop`** — slop checks added to `lib/copy-gate/gate.py` (`--slop` flag or `slop` profile): AI-tell words and stock phrases, residue (always FAIL), capped devices (em-dash rate, two-fragment headings, contrast frames, -ing riders, triads, rhetorical openers), WARN/FAIL budgets, and waivers for client terms (`--waive`, `.tonone/copy-waivers.json`, reason required). Wired into `/copy-audit`, `/pitch-copy`, `/form-web`.
+- **`/apex-decisions`** — append-only `.tonone/decisions.jsonl` (supersede, redact) with a SessionStart hook that resurfaces active decisions (irreversible first, capped at 10 entries / ~1500 chars). Silent when the file is absent. ELEPHANT.md stays the narrative log; one-line learnings go in the same file via learn mode (see below).
+- **`scripts/gen-skill-docs.py`** — SKILL.md templating from `SKILL.md.tmpl` + shared `skills/_sections/` (`{{> name}}`), with `--check` drift mode in CI. Piloted on 6 skills (spine-recon, spine-design, flux-recon, vigil-recon, relay-recon, proof-recon); output byte-identical apart from the generated marker.
+- **`docs/agent-teams.md`** (subagents vs agent teams, and when Apex uses each) and **`docs/companions.md`** (recommended MCP/plugin companions and which agents use them; nothing bundled).
+- **`/apex-decisions` learn mode** — `learn` records one-line learnings (`kind:"learning"`) in `.tonone/decisions.jsonl`; `learnings [--query]` lists them, `confirm` re-validates one. The SessionStart hook resurfaces up to 3 learnings after decisions, inside the existing 10-entry / ~1500-char cap. Durable project-wide facts get promoted to ELEPHANT.md, then the jsonl entry is superseded. No separate store.
+- **`/apex-second-opinion`** — opt-in cross-model review of a diff or plan via `codex`, `gemini` or `llm` when on PATH. The payload is redacted with Warden's secret rules (`team/warden/hooks/rules.json`), written to `.tonone/second-opinion/` and hashed; `team/apex/scripts/second_opinion.py` refuses to send unless `--consent <sha256>` matches. Findings fold into the `/apex-review` schema as `source: "second-opinion"`, `verified: false`, and stay out of the verdict until verified.
+- **`/helm-autoplan`** — `/helm-brief`, then parallel Crest/Draft/Spine/Vigil reviews, then one decision brief. Routine findings are auto-decided by stated principles (security and compliance never are); taste calls (max 5) surface with a recommendation. GO/NO-GO, then `/helm-handoff`. Saved to `.tonone/briefs/`.
+- **`/prism-redesign`** — scan (`form-lint --json` + `/prism-audit`), diagnose, fix in batches, re-lint; max 3 loops. Direction changes route to `/form-direction`.
+- **`/cut-fetch`** — fetch licensed assets and icons by subject into the project with `CREDITS.md` + `credits.json`. Licence review for Wikimedia Commons, Unsplash, Lucide, Heroicons, Tabler and Simple Icons, with a trademark caution for brand marks. Never hotlinks; nothing is bundled in tonone.
+- **`/move-moments`** — catalogue of 10 scroll and hero moments, each with a `prefers-reduced-motion` fallback, gated by `MOTION_INTENSITY`, max 1-2 per page.
+- **`docs/design-md.md`** — one DESIGN.md format: `/form-brief` and `/form-document` write the same frontmatter and sections (brief-only data in `form_kind`, `visitor_mode`, `mood`, `direction` keys). Legacy `/form-brief` headings still parse and migrate on next write. `design-lint` also reads `rgb()`/`hsl()` colors.
+- **`docs/dogfood.md`** — one-week scorecard with keep/tune/cut thresholds and collection commands. Opt-in `TONONE_METRICS=on` writes counters to `.tonone/metrics.jsonl` (apex-guard ask/deny, form-lint hook, copy-slop runs, apex-review merge, apex-decisions resurfaced); `tonone-doctor --usage [--since 7d]` reads them. No network; off by default.
+- **`scripts/eval-select.py` + `tests/evals/`** — touchfile-based selection of deterministic behavioral evals (form-lint, copy-slop); `--run` executes those whose touchfiles changed.
+- **`bundle/UNBUNDLED.txt`** lists ROOT_ONLY and grandfathered skills; `sync-bundles.py --check` and `tests/test_structure.py` fail on any skill in no bundle. `sync-bundles.py` now syncs `bundle/<team>/scripts/`.
+
+### Changed
+
+- **`/apex-profile` is the recommended step after install**, with the measured listing cost in README.
+- **18 overlong skill descriptions shortened** (the 300-450 character outliers, e.g. `ink-cluster`, `echo-panel`, `deal-signals`, `pave-lsp`). Trigger phrases kept.
+- **`/apex-review` v2** — parallel lens fan-out (warden, spine, flux, proof) with a shared JSON findings schema (`findings.schema.json`), evidence-required merge via `team/apex/scripts/merge_findings.py`, and a red-team pass when the diff exceeds 200 lines, any CRITICAL survives, or `--red` is passed. Verdict: SHIP / FIX-FIRST / BLOCK.
+- **33 more descriptions brought under 320 characters** (e.g. `pave-golden`, `helm-arbiter`, `helm-recon`, `apex-diagnose`, `form-critique`).
+- **`/helm-office-hours` and `/helm-handoff`** now spell out the Helm-to-Apex brief field map.
+- **Bundles carry the 1.20 skills.** `engineering-team`, `product-team` and `full-team` include them plus the hooks and scripts they need (engineering: apex-guard, apex-decisions, apex-retro, apex-skillify, apex-second-opinion, tonone-doctor, prism-variants/harden/extract/redesign; product: form-deal/document/lint/bolder/quieter/distill/polish/critique/brief/direction, helm-init, helm-office-hours, helm-autoplan, copy-slop, cut-fetch, move-moments). Bundle `hooks.json` now registers the opt-in apex-guard, apex-decisions and form-design-lint hooks.
+- **`/apex-review` findings schema** gains optional `source` and `verified`; `merge_findings.py` lists unverified second-opinion findings separately.
+- **Helm brief fields unified with Apex's handoff schema** (`problem`, `target_user`, `success_criteria`, `constraints`, `feasibility_ask`, `out_of_scope`) in `helm.md`, `/helm-brief`, `/helm-office-hours` and `/helm-handoff`; `/helm-handoff` maps legacy field names on read.
+- **gen-skill-docs rollout** — output-kit line normalized in 136 skills (3 dash variants to one); 504 more skills templated (output-kit and delivery sections). Output byte-identical.
+- **CI** sets up Node explicitly and runs all of `tests/hooks/`, the root Node tests and the evals.
+- **Roster is 140 agents, 573 skills.**
+
+### Removed
+
+- **`tests/hooks/test-worktree-gate.js` and `test-worktree-close.js`** — they exercised hooks removed in #104.
+
+## [1.19.0] - 2026-11-07
+
+### Added
+
+- **Six full business teams: 40 new agents, 120 new skills.** Revenue, Marketing, Finance, People, Operations and Support were one or two agents each. Each is now an eight-agent team with the titles a larger company staffs, and every new agent ships a persona plus three skills (a read-only `-recon` audit and two domain skills).
+  - **Revenue (+6):** Rev (CRO), Quota (RevOps), Scout (sales development), Demo (solutions engineering), Coach (sales enablement), Bridge (partnerships and channel).
+  - **Marketing (+6):** Vox (CMO), Reach (demand gen and paid), Drip (lifecycle and email), Stage (events and field), Attrib (marketing analytics and attribution), Stack (marketing ops).
+  - **Finance (+7):** Ledger (controller), Tally (FP&A), Levy (tax), Remit (accounts payable), Bill (billing and collections), Vault (treasury), Spend (procurement and spend management).
+  - **People (+7):** Hire (talent acquisition), Wage (compensation), Grow (learning and development), Pulse (people analytics), Bond (employee relations and HRBP), Perk (benefits and payroll), Visa (global mobility).
+  - **Operations (+7):** Staff (chief of staff), Gauge (business operations), Pilot (program management), Hedge (enterprise risk and continuity), Kit (IT and internal systems), Dock (workplace and facilities), Flow (process automation).
+  - **Support (+7):** Swat (tier 2/3 support engineering), Wiki (knowledge management), Voice (voice of customer), Mirror (support QA and coaching), Shift (workforce management), Beacon (incident communications), Reply (customer communication and macros).
+
+### Changed
+
+- **Roster is 140 agents, 551 skills, 15 teams.** `CLAUDE.md` splits the old Product and Operations tables into Product, Revenue, Marketing, Finance, People, Operations and Support, so `docs/agent-index.json` reports the real team for every agent. Mint, Folk, Keel and Brace lead Finance, People, Operations and Support; Deal and Keep join Revenue, Ink and Buzz join Marketing.
+- **`revenue-team` and `marketing-team` bundles include their new agents and skills.**
+
+## [1.18.0] - 2026-10-14
+
+### Added
+
+- **`/deal-signals`** — signal-based prospecting. Reads target companies' public websites (homepage, `robots.txt`, `sitemap.xml`, team, careers and contact pages) for buying signals: ads running, the agency credited in the footer, tech stack, missing schema or booking, content age, open roles, decision makers. Every fact is one row with a confidence and the URL that proves it; nothing is collected until the user confirms which signals to gather; a target list is a query (`cohort.py --require ... --exclude ...`), and `--changes` turns re-profiling into triggers. Unreachable sites, missing pages and roles that load from Greenhouse or Ashby are reported as failures, never as empty results. Backed by `lib/site-signals/` (stdlib Python, honest user agent, reads `robots.txt` first and respects it on every page, refuses IPs, internal hosts and names or redirects that resolve to private addresses).
+- **`/echo-panel`** — synthetic stakeholder panel. A deliberately mixed cast of 6-12 grounded archetype personas (always including a skeptic and the person who loses) reacts to a launch, pricing change or message independently, then to each other, then in follow-up interviews. Output is ranked objections, misreadings, message changes to test and interview seeds for `/echo-interview`, labelled synthetic throughout: hypotheses, not evidence.
+- **`lib/copy-gate`** — deterministic checks on outbound copy, no model involved. Fails drafts with unfilled `[Customer X]` slots, TODOs, leftover merge tags, spam phrases and AI tells, em dashes, fake `Re:`/`Fwd:` subjects, or over the channel's length and link budget. One profile per channel: cold email, thread reply, LinkedIn note, press pitch, press release, HN, marketing copy, microcopy. It is now the last step of `/deal-outreach`, `/deal-close`, `/buzz-outreach`, `/buzz-pitch`, `/buzz-hn`, `/pitch-copy` and `/copy-write`; a failing draft is rewritten, never shown.
+- **Upstream ledger entries for Harvey (MIT) and MiroFish (AGPL-3.0, ideas only).** `docs/upstream.md` records what was taken, what was changed on the way in, and what was left; `docs/upstream.json` pins `v0.3.0` and `v0.1.2`.
+- **README opens with a real `/apex-plan` run.** `assets/demo-apex-plan.svg` renders Apex's actual tier menu for a user-auth request, and the install commands move up to sit next to it. The ten-team roster moves below the fold.
+- **`test_headline_counts_match_tree`** fails CI when the agent or skill totals quoted in `README.md`, `CLAUDE.md` or the plugin manifests stop matching the tree. `marketplace.json` said 23 agents for months while the tree had 100.
+
+### Changed
+
+- **`/deal-outreach` rewritten around Harvey's cold-email playbook.** Compliance rules that override every style rule (CAN-SPAM, honest subjects, opt-out is final, GDPR legitimate interest, honest about automation), deliverability before copy, per-touch word ceilings (75 / 60 / 40), the four reply triggers, a signal-to-opening-line map, and a ban list on AI tells. Drops tonone's own "Worth a quick chat?" CTA, which the playbook bans.
+- **`/deal-close` answers objection replies.** New Step 2b classifies the reply (brush-off, condition, smokescreen, genuine) before responding, runs LAARC on genuine objections, and holds hard lines on opt-outs, anger and fabrication.
+- **Evidence-first section writing** in `/atlas-report`, `/lens-report` and `/apex-review`: outline first, 3-5 mixed lookups per section, every claim cited, no restating earlier sections, "insufficient evidence" instead of filler.
+- **`scripts/sync-bundles.py` mirrors `lib/` into team bundles**, so `revenue-team`, `product-team`, `marketing-team` and `full-team` installs carry `lib/copy-gate` and `lib/site-signals` instead of always falling back to a manual checklist.
+- **Deal hub routes to all its skills.** `skills/deal` was missing `/deal-outreach`, `/deal-qualify` and `/deal-proposal`.
+- **`tonone-core` drops the optional Jev tier proposal from `/apex-plan`.** tonone-core does not ship `lib/jev`, so the step could never run there, and the Anthropic directory held the plugin because the step's shell snippet read as sending data off the machine. Root skills can now wrap a section in `<!-- bundle:omit NAME -->` … `<!-- /bundle:omit -->`; `scripts/sync-bundles.py` drops it for the named bundle and unwraps it everywhere else.
+- **`tonone-core` skills carry no `allowed-tools`.** The Anthropic plugin directory holds skills that pre-approve unscoped `Bash`, `Write`, `WebFetch` or `WebSearch`. `scripts/sync-bundles.py` now strips that frontmatter key when copying skills into `bundle/tonone-core`; the tools still work there, with Claude Code's normal permission prompts. The full plugin and other bundles are unchanged.
+
 ## [1.17.2] - 2026-09-26
 
 ### Changed

@@ -104,7 +104,7 @@ def test_all_skills_have_skill_md():
     """Every skill directory must contain a SKILL.md — without it the skill won't load."""
     skills_dir = REPO / "skills"
     for skill_dir in sorted(skills_dir.iterdir()):
-        if skill_dir.is_dir():
+        if skill_dir.is_dir() and not skill_dir.name.startswith("_"):
             skill_file = skill_dir / "SKILL.md"
             assert skill_file.exists(), f"skills/{skill_dir.name}: missing SKILL.md"
 
@@ -329,3 +329,163 @@ def test_no_symlinks_and_bundles_in_sync():
         text=True,
     )
     assert check.returncode == 0, check.stdout
+
+
+def _sync_bundles_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "sync_bundles", REPO / "scripts" / "sync-bundles.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_every_root_skill_is_bundled_or_exempt():
+    """A root skill in no bundle ships to nobody who installs a bundle.
+
+    New skills must get a bundle/<team>/skills/<name>/ entry (then run
+    scripts/sync-bundles.py) or, with a reason, a line in bundle/UNBUNDLED.txt.
+    """
+    mod = _sync_bundles_module()
+    listed = mod.load_unbundled()
+    exempt = set(listed["ROOT_ONLY"]) | set(listed["LEGACY_UNBUNDLED"])
+    orphans = sorted(mod.root_skills() - mod.bundled_skills() - exempt)
+    assert not orphans, (
+        "skills in no bundle (add bundle/<team>/skills/<name>/ and run "
+        "python3 scripts/sync-bundles.py, or list in bundle/UNBUNDLED.txt): "
+        f"{orphans}"
+    )
+
+
+def test_unbundled_list_is_honest():
+    """The exemption list names no bundled skill, no missing skill, no repeats."""
+    mod = _sync_bundles_module()
+    listed = mod.load_unbundled()
+    names = listed["ROOT_ONLY"] + listed["LEGACY_UNBUNDLED"]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    assert not dupes, f"listed twice in bundle/UNBUNDLED.txt: {dupes}"
+    stale = sorted(set(names) & mod.bundled_skills())
+    assert not stale, f"bundled now, remove from bundle/UNBUNDLED.txt: {stale}"
+    gone = sorted(set(names) - mod.root_skills())
+    assert not gone, f"no such root skill, remove from bundle/UNBUNDLED.txt: {gone}"
+    legacy = listed["LEGACY_UNBUNDLED"]
+    assert legacy == sorted(legacy), "LEGACY_UNBUNDLED must stay sorted"
+    assert listed["ROOT_ONLY"] == sorted(listed["ROOT_ONLY"])
+
+
+def test_core_excluded_list_is_honest_and_core_is_complete():
+    """tonone-core vs engineering-team drift guard (mirrors sync-bundles --check).
+
+    Every engineering skill is in core or in CORE_EXCLUDED [SKILLS]; core ships
+    no hooks/ or lib/; every repo path a core skill cites that exists at the
+    root is shipped by core or listed in [REFS], and [REFS] cannot go stale.
+    """
+    mod = _sync_bundles_module()
+    listed = mod.load_core_excluded()
+    for sec in ("SKILLS", "REFS"):
+        assert listed[sec] == sorted(set(listed[sec])), f"[{sec}] sorted, no repeats"
+    problems = mod.core_problems()
+    assert not problems, "\n".join(problems)
+    assert not (REPO / "bundle" / "tonone-core" / "hooks").exists()
+    assert not (REPO / "bundle" / "tonone-core" / "lib").exists()
+
+
+def test_core_drift_guard_reports_missing_skill(tmp_path):
+    """A new engineering skill absent from core and the exclusion list is reported."""
+    mod = _sync_bundles_module()
+    for team, skills in (
+        ("engineering-team", ["a-one", "a-new"]),
+        ("tonone-core", ["a-one"]),
+    ):
+        for name in skills:
+            d = tmp_path / team / "skills" / name
+            d.mkdir(parents=True)
+            (d / "SKILL.md").write_text(
+                "see team/apex/reference/x.md and docs/gone.md\n"
+            )
+    root = tmp_path / "root"
+    (root / "docs").mkdir(parents=True)
+    (root / "docs" / "gone.md").write_text("x")
+    excl = {"SKILLS": [], "REFS": []}
+    out = mod.core_problems(tmp_path, excl, root)
+    assert any("a-new" in line for line in out)
+    assert any("docs/gone.md" in line for line in out)  # exists at root, not shipped
+    assert not any("team/apex/reference/x.md" in line for line in out)  # not at root
+    # Listing the skill and the ref, and shipping hooks/, changes the report.
+    excl = {"SKILLS": ["a-new"], "REFS": ["docs/gone.md"]}
+    (tmp_path / "tonone-core" / "hooks").mkdir()
+    out = mod.core_problems(tmp_path, excl, root)
+    assert not any("a-new" in line for line in out)
+    assert any("hooks/" in line for line in out)
+    # A stale [REFS] entry (shipped now) and a stale [SKILLS] entry are reported.
+    (tmp_path / "tonone-core" / "docs").mkdir()
+    (tmp_path / "tonone-core" / "docs" / "gone.md").write_text("x")
+    excl = {"SKILLS": ["a-one"], "REFS": ["docs/gone.md"]}
+    out = mod.core_problems(tmp_path, excl, root)
+    assert any("a-one" in line and "remove" in line for line in out)
+    assert any("docs/gone.md" in line and "ships" in line for line in out)
+
+
+def test_bundle_hooks_reference_shipped_files():
+    """Every hook a bundle registers points at a file that bundle ships."""
+    import re
+
+    for hooks in sorted((REPO / "bundle").glob("*/hooks/hooks.json")):
+        bundle = hooks.parent.parent
+        for rel in re.findall(
+            r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\"\s]+)",
+            json.dumps(json.loads(hooks.read_text())).replace('\\"', " "),
+        ):
+            assert (
+                bundle / rel
+            ).is_file(), f"{hooks.relative_to(REPO)}: {rel} not shipped"
+
+
+def test_bundle_omit_blocks():
+    """<!-- bundle:omit X --> blocks drop for bundle X and unwrap elsewhere."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "sync_bundles", REPO / "scripts" / "sync-bundles.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    text = "a\n<!-- bundle:omit tonone-core -->\nb\n<!-- /bundle:omit -->\nc\n"
+    assert mod.omit_blocks("tonone-core", text) == "a\nc\n"
+    assert mod.omit_blocks("engineering-team", text) == "a\nb\nc\n"
+
+
+def test_headline_counts_match_tree():
+    """Agent and skill totals quoted in public copy match the tree.
+
+    README, CLAUDE.md and the plugin manifests hardcode the totals, and
+    directories, plugin browsers and awesome lists copy them verbatim. They
+    drifted before (marketplace.json said 23 agents at 100). Only totals are
+    checked: per-team counts are below 50 agents, and the skill total is the
+    only three-digit skill count outside the per-team
+    "(N agents, M skills)" headers, so those are ignored.
+    """
+    import re
+
+    agents = len(AGENTS)
+    skills = len(_team_skills())
+    files = [
+        "README.md",
+        "CLAUDE.md",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+    ]
+    wrong = []
+    for rel in files:
+        text = (REPO / rel).read_text()
+        for m in re.finditer(r"\b(\d+) (?:agents|specialists)\b", text, re.I):
+            if int(m.group(1)) >= 50 and int(m.group(1)) != agents:
+                wrong.append(f"{rel}: '{m.group(0)}' (tree has {agents} agents)")
+        # "(15 agents, 105 skills)" per-team headers in the README list are
+        # subtotals, not the headline total.
+        for m in re.finditer(r"(?<!agents, )\b(\d{3}) skills\b", text, re.I):
+            if int(m.group(1)) != skills:
+                wrong.append(f"{rel}: '{m.group(0)}' (tree has {skills} skills)")
+    assert not wrong, "\n".join(wrong)

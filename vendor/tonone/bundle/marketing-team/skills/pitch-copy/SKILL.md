@@ -1,13 +1,15 @@
 ---
 name: pitch-copy
-description: Landing page and marketing copy — write hero section, problem/solution blocks, proof points, and CTAs. Use when asked to "write landing page copy", "write the homepage", "marketing copy for this feature", "product page copy", "write the hero section", or "write copy for [surface]".
+description: 'Write landing page and marketing copy: hero, problem/solution blocks, proof points, CTAs. Use when asked to "write landing page copy", "write the homepage", "marketing copy for this feature", "product page copy", or "write the hero section".'
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
-version: 0.6.4
+version: 0.7.0
 author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, marketing, copy]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Marketing Copy
 
@@ -122,7 +124,41 @@ If requested, also write:
 **In-product empty state:** "[Friendly observation]. [What to do]. [CTA button]"
 **Tooltip:** 1 sentence, imperative voice, tells user what this does or what to do
 
-### Step 8: Present Copy
+### Step 8: Run the Persuasion Check
+
+For every lever the copy pulls (social proof, scarcity, anchoring, loss framing, commitment, reciprocity), write one line: the lever, the behavioural principle behind it, and the sentence that uses it. A lever you cannot name is a guess; cut it or rewrite it. Then apply the honesty test: would the visitor still feel fairly treated if they saw exactly how the sentence was built?
+
+Refuse and rewrite:
+
+- **Urgency or scarcity that is not real** — countdown timers that reset, "only 3 left" with no inventory behind it, "offer ends tonight" that does not end.
+- **Proof that is not proof** — invented counts, unattributed quotes, logos without permission, "most popular" with no basis.
+- **Confirmshaming** — a decline button that insults the reader ("No, I like paying more").
+- **Hidden terms** — a price, renewal, or cancellation condition that appears only after the click. "Cancel anytime" must be true in the product.
+- **Anchoring on a price nobody pays** — a struck-through "was" price that was never charged.
+
+Mark each persuasion line `hypothesis` until a test or research result backs it. Never quote a conversion lift from another company as the expected result for this one.
+
+### Step 9: Run the Copy Gate
+
+Step 8 is a judgment call; the gate is the mechanical floor. Prompts tell the writer what not to do; the gate checks that it didn't. Before presenting, write the copy to `.tonone/pitch/copy-drafts.md`, one `=== <section>` block per section (hero, problem, solution, proof, CTA). An email subject line goes in its own block with a `Subject:` line. Check it:
+
+```bash
+gate=""
+for c in "${CLAUDE_PLUGIN_ROOT:-/nonexistent}/lib/copy-gate/gate.py" \
+         "${CLAUDE_PLUGIN_ROOT:-/nonexistent}/../../lib/copy-gate/gate.py" \
+         "$PWD/lib/copy-gate/gate.py"; do
+  [ -f "$c" ] && gate="$c" && break
+done
+[ -z "$gate" ] && gate=$(find "$HOME/.claude/plugins/cache" -maxdepth 6 \
+  -path "*/lib/copy-gate/gate.py" 2>/dev/null | sort | tail -1)
+if [ -n "$gate" ]; then python3 "$gate" --profile marketing-copy --slop .tonone/pitch/copy-drafts.md; else echo "copy-gate not found"; fi
+```
+
+Any `FAIL` (exit 1), such as an unfilled `[Customer X]` slot, a TODO, or a spam phrase: fix it and run again. `WARN` items (hype words like "seamless", em dashes) are edits, not blockers: cut them or keep them deliberately and say why. If the gate isn't found, check those by hand and say the gate didn't run.
+
+`--slop` adds the copy-slop floor (AI-tell words, residue, capped em dashes and "not X, but Y" frames; see `/copy-slop`). A word the client supplied, such as a product name, is waived with `--waive <term>` or `.tonone/copy-waivers.json`, with a reason. It's a floor, not taste: you still decide what stays.
+
+### Step 10: Present Copy
 
 Follow the output format defined in docs/output-kit.md — 40-line CLI max, box-drawing skeleton, unified severity indicators, compressed prose.
 

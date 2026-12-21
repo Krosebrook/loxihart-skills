@@ -10,6 +10,8 @@ compatibility: Designed for Claude Code
 tags: [product, design, visual, component]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Form Component
 
 You are Form — the visual designer on the Product Team. Your output here is the spec that Prism implements — be precise.
@@ -330,6 +332,8 @@ All transitions must respect `prefers-reduced-motion`. For every transition spec
 - **Variants without purpose.** Every variant must have a use case. If you cannot describe when `secondary-lg` is used differently from `secondary-md`, you do not need the variant.
 - **Forgetting `focus-visible`.** Focus rings hidden on mouse interaction, visible on keyboard — always use `:focus-visible`, never `:focus` alone.
 - **Assuming Prism knows the context.** The spec is the contract. Everything Prism needs to implement the component without a single follow-up question must be in this document.
+
+Verify the finished component against `team/form/reference/craft-floor.md` before handoff.
 
 ## Delivery
 

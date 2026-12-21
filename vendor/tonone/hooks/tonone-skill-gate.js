@@ -1451,14 +1451,55 @@ const HELP = [
   "              has been lost",
   "  --cwd DIR   score DIR instead of the current directory",
   "",
-  "  TONONE_GATE=off disables the hook.",
+  "  --yes       allow the gate to write overrides (remembered)",
+  "  --never     never write overrides (remembered)",
+  "",
+  "  The gate is on by default. --never or TONONE_GATE=off disables it.",
   "  TONONE_GATE_JEV=1 opts this hook in to the hosted decision model. Without",
   "  it the gate scores locally and performs no network I/O, whatever API keys",
   "  happen to be exported in the environment.",
 ].join("\n");
 
+// ── Consent ───────────────────────────────────────────────────────────────────
+// The gate edits `.claude/settings.local.json` and is on by default. --never
+// (or TONONE_GATE=off) opts out; state lives in ~/.config/tonone/skill-gate as
+// on | never. The receipt printed on first apply names the undo command.
+
+function consentFile() {
+  const dir =
+    process.env.TONONE_CONFIG_DIR ||
+    path.join(os.homedir(), ".config", "tonone");
+  return path.join(dir, "skill-gate");
+}
+
+function readConsent() {
+  try {
+    return fs.readFileSync(consentFile(), "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+
+function writeConsent(value) {
+  try {
+    fs.mkdirSync(path.dirname(consentFile()), { recursive: true });
+    fs.writeFileSync(consentFile(), value + "\n");
+  } catch {}
+}
+
 async function run(argv, hookInput) {
-  const args = parseArgs(argv);
+  const consentFlags = argv.filter((a) => a === "--yes" || a === "--never");
+  const args = parseArgs(argv.filter((a) => !consentFlags.includes(a)));
+
+  if (consentFlags.includes("--never")) {
+    writeConsent("never");
+    process.stdout.write(
+      "skill gate: off. Nothing will be written to your settings. " +
+        "Turn it on later with: node hooks/tonone-skill-gate.js --yes\n",
+    );
+    return 0;
+  }
+  if (consentFlags.includes("--yes")) writeConsent("on");
 
   if (args.help) {
     process.stdout.write(HELP + "\n");
@@ -1556,6 +1597,15 @@ async function run(argv, hookInput) {
     return 0;
   }
 
+  // On by default; only an explicit --never opts out.
+  if (readConsent() === "never") {
+    if (args.json) {
+      result.applied = { ok: false, reason: "opted out (--never)" };
+      process.stdout.write(JSON.stringify(result) + "\n");
+    }
+    return 0;
+  }
+
   const applied = applySettings(projectRoot(cwd), decision.states);
   result.applied = applied;
 
@@ -1645,6 +1695,7 @@ function main() {
 }
 
 if (require.main === module) {
+  require("./host").claudeOnly();
   main();
 } else {
   module.exports = {

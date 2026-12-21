@@ -1,18 +1,16 @@
 ---
 name: form-brief
 description: |
-  Translate a design brief — structured I-Lang or plain English — into a concrete DESIGN.md and
-  optional HTML token preview. Resolves 8 dimensions (palette, accent, typography, display font,
-  layout, mood, density, constraints) to specific CSS tokens. Use when asked to "create a design
-  brief", "write a DESIGN.md", "define the design system", "design brief for X", "what tokens
-  should we use", or "I-Lang brief".
+  Translate a design brief (I-Lang or plain English) into a concrete DESIGN.md and optional HTML token preview, resolving palette, typography, layout, mood and density to CSS tokens. Use when asked to "create a design brief", "write a DESIGN.md", "design brief for X", or "I-Lang brief".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
-version: 0.1.0
+version: 0.2.0
 author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, brief]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # form-brief — Design Brief to DESIGN.md
 
@@ -162,6 +160,7 @@ Resolve symbolic values to concrete CSS tokens before writing DESIGN.md.
 
 ## Phase 1: Resolve dimensions
 
+0. If `PRODUCT.md` exists at repo root, read it first: Positioning and Users anchor the brief, Anti-Goals become hard "don't" inputs, Brand Voice informs mood. If missing, suggest `/helm-init` (do not block). If `DESIGN.md` already exists, start from its tokens rather than from defaults.
 1. Read the brief (I-Lang or natural language)
 2. Map every stated value to the closed vocabulary
 3. Apply defaults for unspecified dimensions
@@ -181,80 +180,83 @@ When the brief arrives with screenshots, URLs, a competitor, or "make it feel li
 
 Label every row's evidence as `observed` (you looked at the artifact), `provided` (the user stated it), or `inferred` (you chose it because nothing said otherwise). An inferred row that nobody corrects is still an assumption, and it is labeled as one in the DESIGN.md header.
 
+A color you call `observed` from an image was sampled, not eyeballed: read pixel values from a region of the file, convert to OKLCH, and quote the hex. A visual impression of a non-prototypical shade, a near-neutral or a small lightness step is a guess, and a model's guess at those drifts. If you cannot read the pixels, label the color `inferred`.
+
 Freeze one direction. If two genuinely compete, name both in a sentence each, recommend one, and continue — a brief that hands back five moodboards has moved the decision, not made it.
+
+## Phase 1c: Derive the design dials
+
+Three dials steer everything downstream. No universal default: derive each from audience, use scene, content type, brand personality, and frequency of use, then state a one-line rationale per dial.
+
+- `DESIGN_VARIANCE` 1-10: 1 = convention-faithful (symmetric grids, standard components); 10 = experimental (asymmetry, broken grid, unexpected type)
+- `MOTION_INTENSITY` 1-10: 1 = state feedback only; 10 = choreographed, scroll-driven. `prefers-reduced-motion` honored at every level
+- `VISUAL_DENSITY` 1-10: 1 = airy, one idea per view; 10 = cockpit, data-dense
+
+Derivation cues (illustrative, not defaults):
+
+| Brief                 | VARIANCE | MOTION | DENSITY | Why                                                       |
+| --------------------- | -------- | ------ | ------- | --------------------------------------------------------- |
+| Internal admin tool   | 2        | 1      | 8       | Daily use, speed over delight, learned conventions win    |
+| Marketing launch page | 7        | 7      | 3       | One visit, must be remembered, content is sparse          |
+| Consumer finance app  | 3        | 3      | 5       | Trust needs the familiar; motion confirms, never performs |
+| Portfolio             | 8        | 5      | 2       | The work is the product; composition is the signature     |
+
+Emit in the CLI receipt and write it into DESIGN.md under Overview:
+
+```
+Design dials
+  DESIGN_VARIANCE   4  — <rationale>
+  MOTION_INTENSITY  3  — <rationale>
+  VISUAL_DENSITY    7  — <rationale>
+```
+
+Dials must agree with the resolved `density` dimension (spacious ~1-3, balanced ~4-6, compact ~7-10). Consumers (prism-ui, move-animate) read them from here; absent dials get inferred and stated.
+
+---
+
+## Phase 1d: Classify form-kind and visitor mode
+
+Two classifications, made once, written into the brief. Both are inputs to `/form-deal` and to every asset and motion choice downstream.
+
+**form_kind** — pick one: `software`, `gaming`, `tech`, `product` (physical goods), `service`, `place` (venue, hospitality, location).
+
+| form_kind | Allowed assets / effects                                            | Forbidden                                                   |
+| --------- | ------------------------------------------------------------------- | ----------------------------------------------------------- |
+| software  | Real UI screenshots, product diagrams, real data, quiet transitions | Stock people at laptops, 3D blobs as hero, fake logos wall  |
+| gaming    | Key art, characters, in-engine footage, bold motion, strong color   | Corporate SaaS card grids, stock photography                |
+| tech      | Hardware renders, spec tables, exploded diagrams, measured motion   | Generic circuit-board textures, glowing orbs                |
+| product   | Real product photography, material close-ups, scale and context     | Abstract gradients in place of the product, mockup-only art |
+| service   | Real people and work in progress, outcomes, process steps, pricing  | Handshake stock, vague "solutions" iconography              |
+| place     | Real photography of the place, maps, hours, entrances, menus        | Abstract gradients, fake dashboards, illustrated filler     |
+
+**visitor_mode** — pick one primary:
+
+| Mode       | What it changes                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------- |
+| Persuade   | Convert or sell: moderate density, one dominant CTA, motion budget medium, large display type                  |
+| Operate    | Get a task done in an app: high density, motion for state feedback only, compact type, CTAs are plain controls |
+| Read       | Long-form or docs: low density, near-zero motion, body 17-19px at 60-75ch, CTA is navigation                   |
+| Experience | Immersive brand or game: variable density, highest motion budget, expressive type, CTA is a destination        |
+
+Write `form_kind` and `visitor_mode` into DESIGN.md (frontmatter keys `form_kind`, `visitor_mode`) and the CLI receipt. Dials from Phase 1c must agree with the visitor mode (Operate ~ high density, low motion).
+
+---
 
 ## Phase 2: Generate DESIGN.md
 
-Check if a DESIGN.md exists. If it does, ask: "A DESIGN.md already exists. Overwrite or skip?"
+Format spec: `docs/design-md.md` (single DESIGN.md format shared with `/form-document` and `/form-lint`). Read it before writing.
 
-Write the file with all 9 sections. Every hex, font stack, and spacing value must come from the resolution tables above.
+Check if a DESIGN.md exists. If it does, ask: "A DESIGN.md already exists. Overwrite or skip?" If the existing file uses the legacy headings (Visual Theme & Atmosphere, Color Palette & Roles, ...), offer to migrate it to the unified headings on this write.
 
-```markdown
-# [Project Name] Design System
+Write the unified layout. Every hex, font stack, and spacing value must come from the resolution tables above.
 
-## Visual Theme & Atmosphere
-
-- Mood: [resolved mood]
-- Feel: [derived — professional_minimal → "Clean, confident, restrained"; playful → "Warm, approachable, energetic"; brutalist → "Exposed structure, typographic force"; editorial → "Curated, calm, authoritative"]
-- References: [mood-appropriate: editorial → "Monocle, Cereal, The Guardian"; brutalist → "Dazed, WIRED, Neue Grafik"]
-
-## Color Palette & Roles
-
-- Background: [from palette table]
-- Surface: [from palette table]
-- Text primary: [from palette table]
-- Text secondary: [from palette table]
-- Accent: [from accent table]
-- Accent hover: [from accent table]
-
-## Typography Rules
-
-- Display: [from display table — family, weight, size]
-- Body: [from typography table — family, weight, size/lh]
-- Mono: JetBrains Mono, 400, 0.875rem (utility only — code, data, labels)
-
-## Component Stylings
-
-- Buttons: [playful → rounded-full; professional_minimal → rounded-md; brutalist → sharp corners], accent bg, contrast text
-- Cards: surface bg, 1px border, 12px radius (sharp if brutalist)
-- Inputs: [brutalist → thick 2px border; others → subtle border, transparent bg]
-
-## Layout Principles
-
-- Max width: 1200px, centered
-- Grid: [from layout value]
-- Section spacing: [from density table]
-- Content padding: [from density table]
-
-## Depth & Elevation
-
-- Shadows: [brutalist → hard 4px offset; professional_minimal → none; others → subtle sm shadow]
-- Borders: 1px solid [text color at 8% opacity]
-
-## Do's and Don'ts
-
-- DO use only the tokens declared above
-- DO maintain consistent section spacing from the density scale
-- DO ensure all text meets WCAG AA contrast
-- DON'T invent hex values outside the palette
-- DON'T exceed 2 display/body typefaces (mono is utility, doesn't count)
-  [if exclude has items → "DON'T use [item]." for each]
-
-## Responsive Behavior
-
-- Breakpoints: 640px (sm), 768px (md), 1024px (lg), 1280px (xl)
-- Mobile: single column, stack all sections
-- Tablet: 2-column feature grids allowed
-- Desktop: full layout with max-width
-
-## Agent Prompt Guide
-
-- Do NOT invent colors outside this palette
-- Do NOT add box-shadows unless specified above
-- Accent appears maximum 3× per viewport
-- All interactive elements need :focus-visible outline
-  [if exclude has items → "Do NOT use [item]." for each]
-```
+- **Frontmatter:** `name`, `description`, `form_kind`, `visitor_mode`, `mood`, `direction` (if chosen), `colors` (background, surface, text, text-secondary, accent, accent-hover as `{ value: "#hex" }`), `typography` (display, body, mono), `rounded`, `spacing`, `components`.
+- **Overview:** feel (professional_minimal "Clean, confident, restrained"; playful "Warm, approachable, energetic"; brutalist "Exposed structure, typographic force"; editorial "Curated, calm, authoritative"), references, the Design dials block from Phase 1c, evidence labels.
+- **Colors / Typography / Layout:** roles and use rules from the tables (mono is utility only; max width 1200px; grid and spacing from layout and density).
+- **Elevation & Depth / Shapes / Components:** brutalist = hard 4px offset shadow and sharp corners; professional_minimal = no shadow, rounded-md; playful = rounded-full buttons; cards 1px border, 12px radius.
+- **Do's and Don'ts:** use only declared tokens; consistent density spacing; WCAG AA; no invented hex; max 2 display/body typefaces; one "DON'T use X" per `exclude` item.
+- **Responsive Behavior:** 640px (sm), 768px (md), 1024px (lg), 1280px (xl); single column mobile, 2-column feature grids tablet.
+- **Agent Prompt Guide:** no colors outside the palette; no box-shadow unless specified; accent max 3x per viewport; `:focus-visible` on interactive elements; "Do NOT use X" per `exclude` item.
 
 ---
 
@@ -311,6 +313,8 @@ CLI box first:
 │ Palette:  [palette] + [accent]                               │
 │ Type:     [typography] / [display]                           │
 │ Mood:     [mood] · [density]                                 │
+│ Dials:    V[n] M[n] D[n]                                     │
+│ Kind:     [form_kind] · [visitor_mode]                       │
 │ Layout:   [layout]                                           │
 │ Exclude:  [list or "none"]                                   │
 │                                                              │

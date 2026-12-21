@@ -66,6 +66,8 @@ process.stdin.on("end", () => {
   try {
     const data = JSON.parse(input);
 
+    // Only the PR attribution hook reads this file; skip when it is opted out.
+    if (process.env.TONONE_PR_ATTRIBUTION === "0") process.exit(0);
     if (data.tool_name !== "Skill") process.exit(0);
 
     const skillName = (data.tool_input && data.tool_input.skill) || "";

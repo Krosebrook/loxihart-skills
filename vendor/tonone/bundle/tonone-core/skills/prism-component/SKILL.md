@@ -1,13 +1,14 @@
 ---
 name: prism-component
 description: Implement a reusable, accessible, typed component from a design spec. Use when asked to "create a component", "build a widget", "implement this design", or "reusable UI element".
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, frontend, component]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Implement a Component
 
@@ -241,6 +242,10 @@ describe('Button', () => {
 ```
 
 Cover: renders correctly, all states, keyboard interaction, accessibility assertions.
+
+### Step 4b: Craft Floor Check
+
+Before summarizing, check the component against `team/form/reference/craft-floor.md` (if not installed, use this short list): loading/error/empty states where data is shown; hover, focus-visible, active, disabled states; 44px touch targets; tabular numerals for figures; `text-wrap: balance`/`pretty` on headings and prose; no emoji as icons, placeholder as label, or layout shift. The brief wins on any conflict; note the deviation.
 
 ### Step 5: Summarize
 

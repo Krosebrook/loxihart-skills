@@ -134,6 +134,8 @@ DOWNLOADERS = {"curl", "wget", "fetch"}
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
 # Shell words that can come before a command in a stage: then curl ..., do (curl ...).
 SHELL_KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "!"}
+SHELL_DASH_C = re.compile(r"^-[A-Za-z]*c[A-Za-z]*$")  # bash -c, sh -ec, zsh -lc
+MAX_REWALKS = 16  # walks after wrappers or -c per stage; an eval passed is reported either way
 
 
 def strip_format_chars(text):
@@ -304,13 +306,16 @@ def normalize_command(cmd):
     return cmd
 
 
-def strip_wrappers(tokens):
+def strip_wrappers(tokens, heads=None):
     """Remove leading wrappers (sudo, env, xargs...), their options and option values, and VAR=value.
-    Walks an index instead of re-slicing the list, so a long run of options stays linear."""
+    Walks an index instead of re-slicing the list, so a long run of options stays linear.
+    If heads is a list, the wrapper command words removed are added to it, without option values."""
     i, n = 0, len(tokens)
     while i < n:
         head = tokens[i].split("/")[-1]
         if head in WRAPPERS:
+            if heads is not None:
+                heads.append(tokens[i])
             value_flags = WRAPPER_VALUE_FLAGS.get(head, set())
             i += 1
             while i < n and tokens[i].startswith("-"):
@@ -325,7 +330,7 @@ def strip_wrappers(tokens):
                         rest = ""
                     else:
                         rest = flag[flag.index("S") + 1:]
-                    return strip_wrappers(rest.split() + tokens[i:])
+                    return strip_wrappers(rest.split() + tokens[i:], heads)
                 if flag in value_flags and i < n:
                     i += 1
             if head == "timeout" and i < n and re.match(r"^\d", tokens[i]):
@@ -364,28 +369,98 @@ def recursive_force_rm(cmd, depth=0):
     return None
 
 
+CASE_WORD = re.compile(r"(?<![\w/.-])case(?![\w/.-])")
+
+
+def lead_command(stage, arm=True):
+    """Walk a stage's words to its command word the way the shell reads them, and return
+    (wrapper commands passed, command tokens, shells walked past for their -c). Option values such as
+    the bash in env -u bash are in neither list. Passed on the way: keywords (then, do, !), case WORD in,
+    a case arm's pattern up to the ) that ends it, wrappers (sudo, env, eval...) and a shell's -c.
+    Only the ) in the word where the command should start can end a pattern, so 'x;y')curl reads as
+    curl, while echo 'case x in x)eval' stays an echo. Such a ) can also close a group, as in
+    | (bash) or <(curl ... | /bin/bash), so callers read each stage both ways: arm=True takes the )
+    as a case arm's end, arm=False as a closing bracket. The walk is linear in the number of words,
+    times at most MAX_REWALKS walks after a wrapper or a shell's -c."""
+    words = stage.split()
+    passed, shells = [], []
+    i, n, walks = 0, len(words), 0
+    while i < n:
+        if arm and ")" in words[i].lstrip("("):
+            # a case arm's pattern ends here: x)curl, x), (x). This comes before the keyword check,
+            # so a pattern spelled like a keyword, case) or (case), is not read as one.
+            rest = words[i].rsplit(")", 1)[1].strip("(){}")
+            if not rest:
+                i += 1
+                continue
+            words[i] = rest  # in place: copying the rest of the words here made the walk quadratic
+            continue
+        word = words[i].strip("(){}")
+        if not word or word in SHELL_KEYWORDS:
+            i += 1
+            continue
+        if word == "case":
+            # case WORD in, then the first arm's pattern up to the word that holds its ).
+            # Quotes are gone by now, so the subject and the pattern can be any number of words.
+            # Each word is looked at once: the walk goes on from where this scan stops.
+            i += 1
+            while i < n and words[i] != "in":
+                i += 1
+            i += 1
+            while i < n and ")" not in words[i]:
+                i += 1
+            # The pattern's ) is consumed here, before the pattern can be read as a keyword:
+            # in case case in (case) curl ..., the second case is a pattern, not a nested case.
+            if i < n:
+                rest = words[i].rsplit(")", 1)[1].strip("(){}")
+                if rest:
+                    words[i] = rest
+                else:
+                    i += 1
+            continue
+        rest = [w.strip("(){}") for w in words[i:]]
+        heads = []
+        tokens = strip_wrappers(rest, heads)
+        suffix = rest[len(rest) - len(tokens):] == tokens  # False when env -S put its value in front
+        removed = rest[:len(rest) - len(tokens)] if suffix else rest
+        passed += heads
+        # Raw words keep a case arm's ) that strip removed, so walk on them where they line up.
+        after = words[n - len(tokens):] if suffix else tokens
+        if len(tokens) >= 2 and tokens[0].split("/")[-1] in SHELLS and SHELL_DASH_C.match(tokens[1]):
+            passed += tokens[:2]
+            shells.append(tokens[0])
+            tokens, after, removed = tokens[2:], after[2:], True  # bash -c 'BODY': the body is the command
+        if removed and tokens and walks < MAX_REWALKS:
+            # What follows a wrapper (eval 'case x in x)curl ...', env -S '...') or a shell's -c
+            # can be a new command line: walk it again. Each eval passed is already in passed.
+            walks += 1
+            words, i, n = after, 0, len(after)
+            continue
+        return passed, [t for t in tokens if t], shells
+    return passed, [], shells
+
+
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
     cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
+    # A ) can end a case arm only in a line that has a case. Without one, echo 'x;y)curl ... | /bin/bash'
+    # would read as an arm once its quotes are gone and the ; splits it.
+    arm = bool(CASE_WORD.search(cmd))
     # Two passes. The first keeps | (bash) and | { bash; } in one pipeline; <( and >( start a new one.
-    # The second also starts a pipeline at every ( $( and {, so a nested
-    # echo $(curl ... | /bin/bash) or then (curl ... | /bin/bash) is scanned on its own.
+    # The second also starts a pipeline at every ( $( and {, so a nested echo $(curl ... | /bin/bash)
+    # or (curl ... | /bin/bash) is scanned on its own. lead_command finds a case arm's command.
     for splitter in (r"\|\||&&|[<>]\(|[;&\n`]", r"\|\||&&|[<>$]?\(|[;&\n`{]"):
         for pipeline in re.split(splitter, cmd):
             seen_download = False
             for stage in pipeline.split("|"):
-                # Drop grouping marks around words and leading keywords such as do or then.
-                words = [t for t in (w.strip("(){}") for w in stage.split()) if t]
-                i = 0
-                while i < len(words) and words[i] in SHELL_KEYWORDS:
-                    i += 1
-                tokens = strip_wrappers(words[i:])
-                if not tokens:
-                    continue
-                head = tokens[0].split("/")[-1]
-                if seen_download and INTERPRETERS.match(head):
+                readings = (lead_command(stage, arm), lead_command(stage, False))
+                heads = [tokens[0].split("/")[-1] for _, tokens, _ in readings if tokens]
+                # A shell walked past for its -c body still reads the download: | bash -c 'source /dev/stdin'.
+                # Only those shells count, not every word passed: in env -u bash cat, bash is an option value.
+                shells = [w.split("/")[-1] for _, _, walked in readings for w in walked]
+                if seen_download and any(INTERPRETERS.match(h) for h in heads + shells):
                     return " | ".join(s.strip() for s in pipeline.split("|"))[:80]
-                if head in DOWNLOADERS:
+                if any(h in DOWNLOADERS for h in heads):
                     seen_download = True
     return None
 
@@ -394,15 +469,11 @@ def eval_after_prefix(cmd):
     """eval as the command word of any segment, behind any number of VAR=value words, wrappers
     (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
     token walk has no limit and is linear, so a long prefix cannot hide eval."""
+    arm = bool(CASE_WORD.search(cmd))  # as in pipe_to_interpreter: a ) ends an arm only beside a case
     for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", cmd):
-        words = [t for t in (w.strip("(){}") for w in segment.split()) if t]
-        i = 0
-        while i < len(words) and words[i] in SHELL_KEYWORDS:
-            i += 1
-        rest = words[i:]
-        # eval is itself a wrapper, so strip_wrappers removes it: look among what it removed.
-        stripped = rest[:len(rest) - len(strip_wrappers(rest))]
-        if any(t.split("/")[-1] == "eval" for t in stripped):
+        # eval is itself a wrapper, so lead_command passes it: look among what it passed.
+        passed = lead_command(segment, arm)[0] + lead_command(segment, False)[0]
+        if any(t.strip("(){}").split("/")[-1] == "eval" for t in passed):
             return segment.strip()[:80]
     return None
 

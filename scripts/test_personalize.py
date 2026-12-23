@@ -32,19 +32,26 @@ class Personalization(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / ".claude-plugin").mkdir()
-            for name in ("listed", "draft", "lookalike"):
-                skill = root / "portable/plugins" / name / "skills/demo"
+            for name in ("listed", "slashed", "draft", "lookalike", "bare", "dotted", "doubled"):
+                skill = root / "portable/plugins" / name / "skills" / ("demo-" + name)
                 skill.mkdir(parents=True)
                 (skill / "SKILL.md").write_text("x", encoding="utf-8")
             (root / ".claude-plugin/marketplace.json").write_text(json.dumps({"plugins": [
                 {"name": "listed", "source": "./portable/plugins/listed"},
+                # Graphify review on PR 25: a trailing slash names the same folder, so it still counts.
+                {"name": "slashed", "source": "./portable/plugins/slashed/"},
                 {"name": "lookalike", "source": "./notportable/plugins/lookalike"},
+                # cubic review on PR 23: Path drops "./", so a bare path used to count as released.
+                {"name": "bare", "source": "portable/plugins/bare"},
+                # cubic review on PR 25: Path also folds "/./" and "//", so these aliases must stay out too.
+                {"name": "dotted", "source": "./portable/plugins/./dotted"},
+                {"name": "doubled", "source": "./portable//plugins/doubled"},
                 {"name": "remote", "source": {"source": "github", "repo": "example/remote"}},
                 {"name": "nosource"},
             ]}), encoding="utf-8")
             with patch.object(app, "ROOT", root / "portable/plugins"):
-                self.assertEqual(app.released(), {"listed"})
-                self.assertEqual({p.parents[2].name for p in app.skill_catalog().values()}, {"listed"})
+                self.assertEqual(app.released(), {"listed", "slashed"})
+                self.assertEqual({p.parents[2].name for p in app.skill_catalog().values()}, {"listed", "slashed"})
 
     def test_packages(self):
         skills = list(app.ROOT.glob("*/skills/*/SKILL.md"))

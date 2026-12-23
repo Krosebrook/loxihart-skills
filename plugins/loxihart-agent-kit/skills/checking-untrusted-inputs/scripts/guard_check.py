@@ -306,13 +306,16 @@ def normalize_command(cmd):
     return cmd
 
 
-def strip_wrappers(tokens):
+def strip_wrappers(tokens, heads=None):
     """Remove leading wrappers (sudo, env, xargs...), their options and option values, and VAR=value.
-    Walks an index instead of re-slicing the list, so a long run of options stays linear."""
+    Walks an index instead of re-slicing the list, so a long run of options stays linear.
+    If heads is a list, the wrapper command words removed are added to it, without option values."""
     i, n = 0, len(tokens)
     while i < n:
         head = tokens[i].split("/")[-1]
         if head in WRAPPERS:
+            if heads is not None:
+                heads.append(tokens[i])
             value_flags = WRAPPER_VALUE_FLAGS.get(head, set())
             i += 1
             while i < n and tokens[i].startswith("-"):
@@ -327,7 +330,7 @@ def strip_wrappers(tokens):
                         rest = ""
                     else:
                         rest = flag[flag.index("S") + 1:]
-                    return strip_wrappers(rest.split() + tokens[i:])
+                    return strip_wrappers(rest.split() + tokens[i:], heads)
                 if flag in value_flags and i < n:
                     i += 1
             if head == "timeout" and i < n and re.match(r"^\d", tokens[i]):
@@ -368,7 +371,8 @@ def recursive_force_rm(cmd, depth=0):
 
 def lead_command(stage, arm=True):
     """Walk a stage's words to its command word the way the shell reads them, and return
-    (wrapper words passed, command tokens, shells walked past for their -c). Passed on the way: keywords (then, do, !), case WORD in,
+    (wrapper commands passed, command tokens, shells walked past for their -c). Option values such as
+    the bash in env -u bash are in neither list. Passed on the way: keywords (then, do, !), case WORD in,
     a case arm's pattern up to the ) that ends it, wrappers (sudo, env, eval...) and a shell's -c.
     Only the ) in the word where the command should start can end a pattern, so 'x;y')curl reads as
     curl, while echo 'case x in x)eval' stays an echo. Such a ) can also close a group, as in
@@ -379,6 +383,15 @@ def lead_command(stage, arm=True):
     passed, shells = [], []
     i, n, walks = 0, len(words), 0
     while i < n:
+        if arm and ")" in words[i].lstrip("("):
+            # a case arm's pattern ends here: x)curl, x), (x). This comes before the keyword check,
+            # so a pattern spelled like a keyword, case) or (case), is not read as one.
+            rest = words[i].rsplit(")", 1)[1].strip("(){}")
+            if not rest:
+                i += 1
+                continue
+            words[i] = rest  # in place: copying the rest of the words here made the walk quadratic
+            continue
         word = words[i].strip("(){}")
         if not word or word in SHELL_KEYWORDS:
             i += 1
@@ -393,20 +406,21 @@ def lead_command(stage, arm=True):
             i += 1
             while i < n and ")" not in words[i]:
                 i += 1
-            continue
-        if arm and ")" in words[i].lstrip("("):
-            # a case arm's pattern ends here: x)curl, x), (x)
-            rest = words[i].rsplit(")", 1)[1].strip("(){}")
-            if not rest:
-                i += 1
-                continue
-            words[i] = rest  # in place: copying the rest of the words here made the walk quadratic
+            # The pattern's ) is consumed here, before the pattern can be read as a keyword:
+            # in case case in (case) curl ..., the second case is a pattern, not a nested case.
+            if i < n:
+                rest = words[i].rsplit(")", 1)[1].strip("(){}")
+                if rest:
+                    words[i] = rest
+                else:
+                    i += 1
             continue
         rest = [w.strip("(){}") for w in words[i:]]
-        tokens = strip_wrappers(rest)
+        heads = []
+        tokens = strip_wrappers(rest, heads)
         suffix = rest[len(rest) - len(tokens):] == tokens  # False when env -S put its value in front
         removed = rest[:len(rest) - len(tokens)] if suffix else rest
-        passed += removed
+        passed += heads
         # Raw words keep a case arm's ) that strip removed, so walk on them where they line up.
         after = words[n - len(tokens):] if suffix else tokens
         if len(tokens) >= 2 and tokens[0].split("/")[-1] in SHELLS and SHELL_DASH_C.match(tokens[1]):

@@ -368,7 +368,7 @@ def recursive_force_rm(cmd, depth=0):
 
 def lead_command(stage, arm=True):
     """Walk a stage's words to its command word the way the shell reads them, and return
-    (wrapper words passed, command tokens). Passed on the way: keywords (then, do, !), case WORD in,
+    (wrapper words passed, command tokens, shells walked past for their -c). Passed on the way: keywords (then, do, !), case WORD in,
     a case arm's pattern up to the ) that ends it, wrappers (sudo, env, eval...) and a shell's -c.
     Only the ) in the word where the command should start can end a pattern, so 'x;y')curl reads as
     curl, while echo 'case x in x)eval' stays an echo. Such a ) can also close a group, as in
@@ -376,7 +376,7 @@ def lead_command(stage, arm=True):
     as a case arm's end, arm=False as a closing bracket. The walk is linear in the number of words,
     times at most MAX_REWALKS walks after a wrapper or a shell's -c."""
     words = stage.split()
-    passed = []
+    passed, shells = [], []
     i, n, walks = 0, len(words), 0
     while i < n:
         word = words[i].strip("(){}")
@@ -411,6 +411,7 @@ def lead_command(stage, arm=True):
         after = words[n - len(tokens):] if suffix else tokens
         if len(tokens) >= 2 and tokens[0].split("/")[-1] in SHELLS and SHELL_DASH_C.match(tokens[1]):
             passed += tokens[:2]
+            shells.append(tokens[0])
             tokens, after, removed = tokens[2:], after[2:], True  # bash -c 'BODY': the body is the command
         if removed and tokens and walks < MAX_REWALKS:
             # What follows a wrapper (eval 'case x in x)curl ...', env -S '...') or a shell's -c
@@ -418,8 +419,8 @@ def lead_command(stage, arm=True):
             walks += 1
             words, i, n = after, 0, len(after)
             continue
-        return passed, [t for t in tokens if t]
-    return passed, []
+        return passed, [t for t in tokens if t], shells
+    return passed, [], shells
 
 
 def pipe_to_interpreter(cmd):
@@ -433,9 +434,10 @@ def pipe_to_interpreter(cmd):
             seen_download = False
             for stage in pipeline.split("|"):
                 readings = (lead_command(stage), lead_command(stage, False))
-                heads = [tokens[0].split("/")[-1] for _, tokens in readings if tokens]
+                heads = [tokens[0].split("/")[-1] for _, tokens, _ in readings if tokens]
                 # A shell walked past for its -c body still reads the download: | bash -c 'source /dev/stdin'.
-                shells = [w.split("/")[-1] for passed, _ in readings for w in passed]
+                # Only those shells count, not every word passed: in env -u bash cat, bash is an option value.
+                shells = [w.split("/")[-1] for _, _, walked in readings for w in walked]
                 if seen_download and any(INTERPRETERS.match(h) for h in heads + shells):
                     return " | ".join(s.strip() for s in pipeline.split("|"))[:80]
                 if any(h in DOWNLOADERS for h in heads):

@@ -134,7 +134,6 @@ DOWNLOADERS = {"curl", "wget", "fetch"}
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
 # Shell words that can come before a command in a stage: then curl ..., do (curl ...).
 SHELL_KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "!"}
-CASE_PATTERN_WORDS = 5  # case WORD in, and a case arm's pattern, are short; stop looking after this many words
 SHELL_DASH_C = re.compile(r"^-[A-Za-z]*c[A-Za-z]*$")  # bash -c, sh -ec, zsh -lc
 MAX_REWALKS = 16  # walks after wrappers or -c per stage; an eval passed is reported either way
 
@@ -385,12 +384,14 @@ def lead_command(stage, arm=True):
             i += 1
             continue
         if word == "case":
-            # case WORD in: skip to in, then to the word that holds the first arm's )
-            ins = [k for k in range(i + 1, min(i + 2 + CASE_PATTERN_WORDS, n)) if words[k] == "in"]
-            if not ins:
-                return passed, []
-            i = ins[0] + 1
-            while i < n and i <= ins[0] + CASE_PATTERN_WORDS and ")" not in words[i]:
+            # case WORD in, then the first arm's pattern up to the word that holds its ).
+            # Quotes are gone by now, so the subject and the pattern can be any number of words.
+            # Each word is looked at once: the walk goes on from where this scan stops.
+            i += 1
+            while i < n and words[i] != "in":
+                i += 1
+            i += 1
+            while i < n and ")" not in words[i]:
                 i += 1
             continue
         if arm and ")" in words[i].lstrip("("):
@@ -399,8 +400,7 @@ def lead_command(stage, arm=True):
             if not rest:
                 i += 1
                 continue
-            words = [rest] + words[i + 1:]
-            i, n = 0, len(words)
+            words[i] = rest  # in place: copying the rest of the words here made the walk quadratic
             continue
         rest = [w.strip("(){}") for w in words[i:]]
         tokens = strip_wrappers(rest)
@@ -432,8 +432,11 @@ def pipe_to_interpreter(cmd):
         for pipeline in re.split(splitter, cmd):
             seen_download = False
             for stage in pipeline.split("|"):
-                heads = [r[1][0].split("/")[-1] for r in (lead_command(stage), lead_command(stage, False)) if r[1]]
-                if seen_download and any(INTERPRETERS.match(h) for h in heads):
+                readings = (lead_command(stage), lead_command(stage, False))
+                heads = [tokens[0].split("/")[-1] for _, tokens in readings if tokens]
+                # A shell walked past for its -c body still reads the download: | bash -c 'source /dev/stdin'.
+                shells = [w.split("/")[-1] for passed, _ in readings for w in passed]
+                if seen_download and any(INTERPRETERS.match(h) for h in heads + shells):
                     return " | ".join(s.strip() for s in pipeline.split("|"))[:80]
                 if any(h in DOWNLOADERS for h in heads):
                     seen_download = True

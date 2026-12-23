@@ -5,7 +5,7 @@ All notable changes to this marketplace are documented here. Versions follow [Se
 ## [Unreleased]
 
 ### Added
-- Draft `loxihart-agent-kit` (0.1.0-draft) in `plugins/` with portable counterparts in `portable/plugins/`: six governed skills (field-touch log, owner-story site copy, untrusted-input checks with a local stdlib guard script and 135 tests, skill performance review, swarm dispatch approvals, small-business incident playbooks). The portable kit is now listed in the marketplace, so its six skills appear in exports. CI runs the guard tests.
+- Draft `loxihart-agent-kit` (0.1.0-draft) in `plugins/` with portable counterparts in `portable/plugins/`: six governed skills (field-touch log, owner-story site copy, untrusted-input checks with a local stdlib guard script and 138 tests, skill performance review, swarm dispatch approvals, small-business incident playbooks). The portable kit is now listed in the marketplace, so its six skills appear in exports. CI runs the guard tests.
 
 ### Changed
 - `scripts/personalize.py` now lists only portable plugins that the marketplace lists, so draft plugins in `portable/plugins/` stay out of exports. A source counts only when it is exactly `./portable/plugins/<name>`; git, URL or missing sources are skipped instead of crashing.

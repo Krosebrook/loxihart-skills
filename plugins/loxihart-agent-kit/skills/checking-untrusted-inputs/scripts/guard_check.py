@@ -369,6 +369,9 @@ def recursive_force_rm(cmd, depth=0):
     return None
 
 
+CASE_WORD = re.compile(r"(?<![\w/.-])case(?![\w/.-])")
+
+
 def lead_command(stage, arm=True):
     """Walk a stage's words to its command word the way the shell reads them, and return
     (wrapper commands passed, command tokens, shells walked past for their -c). Option values such as
@@ -440,6 +443,9 @@ def lead_command(stage, arm=True):
 def pipe_to_interpreter(cmd):
     """curl ... | /bin/bash, | env -i bash, | sudo -u x sh: strip wrappers and paths from each stage."""
     cmd = cmd.replace("|&", "|")  # |& pipes stderr too; it is still a pipe
+    # A ) can end a case arm only in a line that has a case. Without one, echo 'x;y)curl ... | /bin/bash'
+    # would read as an arm once its quotes are gone and the ; splits it.
+    arm = bool(CASE_WORD.search(cmd))
     # Two passes. The first keeps | (bash) and | { bash; } in one pipeline; <( and >( start a new one.
     # The second also starts a pipeline at every ( $( and {, so a nested echo $(curl ... | /bin/bash)
     # or (curl ... | /bin/bash) is scanned on its own. lead_command finds a case arm's command.
@@ -447,7 +453,7 @@ def pipe_to_interpreter(cmd):
         for pipeline in re.split(splitter, cmd):
             seen_download = False
             for stage in pipeline.split("|"):
-                readings = (lead_command(stage), lead_command(stage, False))
+                readings = (lead_command(stage, arm), lead_command(stage, False))
                 heads = [tokens[0].split("/")[-1] for _, tokens, _ in readings if tokens]
                 # A shell walked past for its -c body still reads the download: | bash -c 'source /dev/stdin'.
                 # Only those shells count, not every word passed: in env -u bash cat, bash is an option value.
@@ -463,9 +469,10 @@ def eval_after_prefix(cmd):
     """eval as the command word of any segment, behind any number of VAR=value words, wrappers
     (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
     token walk has no limit and is linear, so a long prefix cannot hide eval."""
+    arm = bool(CASE_WORD.search(cmd))  # as in pipe_to_interpreter: a ) ends an arm only beside a case
     for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", cmd):
         # eval is itself a wrapper, so lead_command passes it: look among what it passed.
-        passed = lead_command(segment)[0] + lead_command(segment, False)[0]
+        passed = lead_command(segment, arm)[0] + lead_command(segment, False)[0]
         if any(t.strip("(){}").split("/")[-1] == "eval" for t in passed):
             return segment.strip()[:80]
     return None

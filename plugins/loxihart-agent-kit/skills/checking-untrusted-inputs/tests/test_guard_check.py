@@ -449,6 +449,9 @@ class Commands(unittest.TestCase):
     def test_eval_named_only_as_a_wrapper_value_allows(self):
         # CodeRabbit review on PR 25: eval here is the variable env -u removes, and echo only prints.
         self.assertEqual(v("command", "sh -c 'env -u eval echo ok'"), "allow")
+        # Codex review on PR 25: env --split-string's value is an argument list; printf only prints eval.
+        self.assertEqual(v("command", "env --split-string='printf %s eval'"), "allow")
+        self.assertEqual(v("command", "env --split-string='eval $CMD'"), "review")
 
     def test_long_case_subject_and_pattern_still_block(self):
         # cubic review on PR 25: once quotes are dropped, a pattern can be many words long.

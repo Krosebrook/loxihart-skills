@@ -310,6 +310,33 @@ def mark_case_arms(cmd, depth=0):
         # Quoted pattern text is data: its ( and ) must not end the arm, as in 'case) in x').
         return "".join("_" if ch in ";&|()\n" else ch for ch in s)
 
+    def scrub_pat_keep_subst(s):
+        # Like scrub_pat, but $(...) and `...` inside a double-quoted pattern stay as they are,
+        # so the code they run is still scanned: "case) $(id)" must not end the arm early.
+        out, j, depth, in_bt = [], 0, 0, False
+        while j < len(s):
+            ch = s[j]
+            if ch == "\\" and j + 1 < len(s):
+                out.append(s[j:j + 2])
+                j += 2
+                continue
+            if in_bt:
+                in_bt = ch != "`"
+            elif ch == "`" and depth == 0:
+                in_bt = True
+            elif s.startswith("$(", j):
+                depth += 1
+                out.append("$(")
+                j += 2
+                continue
+            elif depth:
+                depth += (ch == "(") - (ch == ")")
+            elif ch in ";&|()\n":
+                ch = "_"
+            out.append(ch)
+            j += 1
+        return "".join(out)
+
     while i < n:
         c = cmd[i]
         in_pat = bool(case_stack and case_stack[-1][0] == "pattern" and case_stack[-1][1] == 0)
@@ -344,6 +371,8 @@ def mark_case_arms(cmd, depth=0):
             inner = cmd[i + 1:j]
             if in_pat and "$(" not in inner and "`" not in inner:
                 out.append('"' + scrub_pat(inner) + '"')
+            elif in_pat:
+                out.append('"' + scrub_pat_keep_subst(inner) + '"')
             elif quoted_code == 3 and depth < 4:
                 out.append('"' + mark_case_arms(inner, depth + 1) + '"')
             else:
@@ -739,10 +768,13 @@ def eval_after_prefix(cmd):
     """eval as the command word of any segment, behind any number of VAR=value words, wrappers
     (command, sudo, env...) or keywords. The regex rule has bounded prefixes to stay fast; this
     token walk has no limit and is linear, so a long prefix cannot hide eval."""
-    for segment in re.split(r"\|\||&&|[;&|\n`({]|\$\(", cmd):
-        wrappers, _ = stage_scan(segment)
-        if "eval" in wrappers:
-            return segment.strip()[:80]
+    # Two passes, as in pipe_to_interpreter: the second keeps $( and ( inside a segment, so a case
+    # whose quoted pattern holds $(...) still reaches its arm: case $v in "x $(id)") eval "$CMD".
+    for splitter in (r"\|\||&&|[;&|\n`({]|\$\(", r"\|\||&&|[;&|\n`]"):
+        for segment in re.split(splitter, cmd):
+            wrappers, _ = stage_scan(segment)
+            if "eval" in wrappers:
+                return segment.strip()[:80]
     return None
 
 

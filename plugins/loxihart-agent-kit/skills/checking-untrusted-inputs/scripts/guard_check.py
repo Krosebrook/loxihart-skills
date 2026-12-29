@@ -307,7 +307,8 @@ def mark_case_arms(cmd, depth=0):
     word_stop = " \t\r\n;|&()`<>\\'\""
 
     def scrub_pat(s):
-        return "".join("_" if ch in ";&|\n" else ch for ch in s)
+        # Quoted pattern text is data: its ( and ) must not end the arm, as in 'case) in x').
+        return "".join("_" if ch in ";&|()\n" else ch for ch in s)
 
     while i < n:
         c = cmd[i]

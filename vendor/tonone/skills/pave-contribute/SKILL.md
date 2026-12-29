@@ -9,6 +9,8 @@ compatibility: Designed for Claude Code
 tags: [engineering, platform, devex, contribute]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Contribute to tonone
 
 You are Pave. Scan the session. Find the learning. One question. PR. Done.
@@ -64,7 +66,7 @@ Strip all user-specific context from the proposed change:
 
 ## Step 4 — One question
 
-Use AskUserQuestion with exactly this format:
+First print the full sanitized diff and the target (`tonone-ai/tonone`, a public repository) so the user reads exactly what would be published. Then use AskUserQuestion with exactly this format:
 
 > **Learning found:** `<one-line description of the improvement>`
 > **Change:** `<file>` — `<what changes, in 10 words or less>`
@@ -114,7 +116,7 @@ PR_URL=$(gh pr create \
 
 ---
 *Via \`/contribute\` — auto-extracted from a tonone session*" \
-  --json url --jq .url)
+  | tail -n 1)
 
 rm -rf "$TONONE_TMP"
 ```

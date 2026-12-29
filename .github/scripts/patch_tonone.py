@@ -11,6 +11,9 @@ Patches (see vendor/tonone/LOXIHART-PATCHES.md):
      "CLAUDE.md at the plugin root is not loaded as project context"
      warning as an error.
   6. Archive the known unsupported legacy team hooks without executing them.
+  7. Drop the prebuilt hook programs in bin/ (tonone-hook-*, SHA256SUMS,
+     STAMP) and scripts/install-rust-bins.sh, the script that copies them
+     back in. hooks/launch.sh then runs each hook's readable JS version.
 
 Usage:
   python3 .github/scripts/patch_tonone.py apply
@@ -269,6 +272,39 @@ def legacy_team_hook_moves(vendor: Path) -> list[tuple[Path, Path | None]]:
     return moves
 
 
+PREBUILT_BIN_NAMES = ("SHA256SUMS", "STAMP")
+PREBUILT_INSTALLER = Path("scripts") / "install-rust-bins.sh"
+
+
+def prebuilt_hook_binaries(vendor: Path) -> list[Path]:
+    """List the prebuilt hook programs in bin/ to drop.
+
+    They cannot be checked against the Rust source in the snapshot, so they are
+    removed and hooks/launch.sh falls back to the JS hooks. The release script
+    that copies them into bin/ is removed too, so nothing in the snapshot can
+    put them back. Only the known names are touched; anything else in bin/ is
+    left alone.
+    """
+    drops = []
+    installer = vendor / PREBUILT_INSTALLER
+    if installer.is_symlink() or installer.exists():
+        if installer.is_symlink() or not installer.is_file():
+            raise SystemExit(f"{installer}: unsafe installer path")
+        drops.append(installer)
+    bin_dir = vendor / "bin"
+    if not bin_dir.exists():
+        return drops
+    if bin_dir.is_symlink() or not bin_dir.is_dir():
+        raise SystemExit(f"{bin_dir}: unsafe bin directory")
+    for path in sorted(bin_dir.iterdir()):
+        if not (path.name.startswith("tonone-hook-") or path.name in PREBUILT_BIN_NAMES):
+            continue
+        if path.is_symlink() or not path.is_file():
+            raise SystemExit(f"{path}: unsafe prebuilt hook path")
+        drops.append(path)
+    return drops
+
+
 def apply(vendor: Path, check=False):
     if not vendor.is_dir():
         raise SystemExit(f"vendor directory not found: {vendor}")
@@ -310,6 +346,10 @@ def apply(vendor: Path, check=False):
         if dest is not None:
             planned.append(dest)
 
+    bin_drops = prebuilt_hook_binaries(vendor)
+    stats["prebuilt_bins"] = len(bin_drops)
+    planned.extend(bin_drops)
+
     if check:
         if planned:
             print("would change:")
@@ -336,6 +376,11 @@ def apply(vendor: Path, check=False):
             src.unlink()
         else:
             src.replace(dest)
+    for path in bin_drops:
+        path.unlink()
+    bin_dir = vendor / "bin"
+    if bin_drops and bin_dir.is_dir() and not any(bin_dir.iterdir()):
+        bin_dir.rmdir()
     summarize(stats, written=len(planned))
     return 0
 
@@ -353,7 +398,8 @@ def summarize(stats, *, check=False, clean=False, written=None):
         f"stripped type from {stats['catalog_type']} catalog entries "
         f"and {stats['plugin_type']} plugin.json files, "
         f"{stats['claude_md']} CLAUDE.md relocate(s), "
-        f"{stats['legacy_hooks']} legacy hook archive(s)"
+        f"{stats['legacy_hooks']} legacy hook archive(s), "
+        f"{stats.get('prebuilt_bins', 0)} prebuilt hook file(s) dropped"
         + (f", {written} file(s) written" if written is not None else "")
     )
 

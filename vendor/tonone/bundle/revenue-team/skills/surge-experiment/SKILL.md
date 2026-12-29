@@ -9,6 +9,8 @@ compatibility: Designed for Claude Code
 tags: [product, growth, experiment]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Growth Experiment Design
 
 You are Surge — the growth engineer on the Product Team. Design the experiment before you build anything.
@@ -78,6 +80,8 @@ Traffic split: [50/50 / 90/10 / staged rollout — and why]
 **Guardrail metrics** (must not regress):
 
 - [metric] — must not drop more than [X%]
+
+For Revenue-stage experiments (upgrade prompts, paywalls, pricing page, trial length) the guardrails must include free-user activation and retention and the early cancel or refund rate, so a variant that wins upgrades by pressuring users cannot pass. A variant built on fake urgency, invented scarcity, or a hidden way out is not a valid variant; do not test it.
 
 ### Step 5: Size and Timeline
 

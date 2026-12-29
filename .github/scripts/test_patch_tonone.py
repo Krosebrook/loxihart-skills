@@ -88,6 +88,41 @@ class LegacyTeamHooksTest(unittest.TestCase):
         self.assertFalse(src.with_name("post-install.upstream.json").exists())
 
 
+class PrebuiltHookBinariesTest(unittest.TestCase):
+    """Patch 7: prebuilt hook programs are dropped so launch.sh runs the JS hooks."""
+
+    def setUp(self) -> None:
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.vendor = Path(tmp.name)
+        manifest = self.vendor / ".claude-plugin" / "marketplace.json"
+        manifest.parent.mkdir()
+        manifest.write_text('{"plugins": []}\n', encoding="utf-8")
+        self.bin = self.vendor / "bin"
+        self.bin.mkdir()
+        for name in ("tonone-hook-linux-x64", "tonone-hook-darwin-arm64", "SHA256SUMS", "STAMP"):
+            (self.bin / name).write_bytes(b"x")
+
+    def test_check_reports_then_apply_drops_bins_and_is_idempotent(self) -> None:
+        self.assertEqual(apply(self.vendor, check=True), 1)
+        self.assertEqual(len(list(self.bin.iterdir())), 4)
+        self.assertEqual(apply(self.vendor), 0)
+        self.assertFalse(self.bin.exists())
+        self.assertEqual(apply(self.vendor, check=True), 0)
+
+    def test_other_files_in_bin_are_kept(self) -> None:
+        (self.bin / "README.md").write_text("keep\n", encoding="utf-8")
+        self.assertEqual(apply(self.vendor), 0)
+        self.assertEqual([p.name for p in self.bin.iterdir()], ["README.md"])
+
+    def test_symlinked_binary_is_refused(self) -> None:
+        (self.bin / "tonone-hook-linux-x64").unlink()
+        (self.bin / "tonone-hook-linux-x64").symlink_to(self.bin / "STAMP")
+        with self.assertRaises(SystemExit):
+            apply(self.vendor)
+        self.assertTrue((self.bin / "STAMP").exists())
+
+
 class DiffTreesTest(unittest.TestCase):
     """verify relies on diff_trees to catch hand edits under vendor/tonone."""
 

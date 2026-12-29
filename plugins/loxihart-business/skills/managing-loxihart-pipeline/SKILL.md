@@ -1,6 +1,7 @@
 ---
 name: managing-loxihart-pipeline
-version: "1.1.1"
+metadata:
+  version: "1.1.1"
 description: >
   Manages Loxihart's prospecting, outreach, and deal pipeline across
   HubSpot (CRM), Apollo.io (prospect research and sequencing), and Clay

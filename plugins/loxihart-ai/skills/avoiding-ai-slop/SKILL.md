@@ -14,7 +14,8 @@ description: >
   outward-facing prose — blog posts, LinkedIn, newsletters, docs, marketing
   copy. NOT for attributing third-party text to AI (no authorship claims) and
   NOT for icon slop (use purging-icon-slop).
-version: "5.0.0"
+metadata:
+  version: "5.0.0"
 ---
 
 # Avoiding AI Slop

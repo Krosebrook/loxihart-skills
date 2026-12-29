@@ -1,6 +1,7 @@
 ---
 name: researching-content-opportunities
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Researches keyword and content opportunities for Loxihart using Ahrefs and Semrush. Runs quarterly before content planning to identify what to write, what Loxihart can realistically rank for, and where competitor content gaps exist. Outputs a prioritized list of 10–15 topic targets for the next 90 days — not a sprawling keyword spreadsheet.
 

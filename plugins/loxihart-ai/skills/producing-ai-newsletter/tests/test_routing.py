@@ -3,9 +3,10 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-draft = (ROOT / "workflows/draft.md").read_text()
-research = (ROOT / "workflows/research.md").read_text()
-skill = (ROOT / "SKILL.md").read_text()
+draft = (ROOT / "workflows/draft.md").read_text(encoding="utf-8")
+research = (ROOT / "workflows/research.md").read_text(encoding="utf-8")
+skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+brand = (ROOT / "references/brand-guide.md").read_text(encoding="utf-8")
 
 
 class NewsletterRouting(unittest.TestCase):
@@ -21,10 +22,40 @@ class NewsletterRouting(unittest.TestCase):
         self.assertIn("| `research [topic]`", skill)
 
     def test_weekly_templates_and_n8n_keys(self):
-        for key, tier in zip(("tier1_exec", "tier2_tech", "tier3_builder"),
-                             ("executive", "technical", "builder")):
+        for key in ("tier1_everyday", "tier1_exec", "tier2_tech", "tier3_builder"):
             self.assertIn(key, research)
             self.assertIn(key, skill)
+        for tier in ("everyday-ops", "executive", "technical", "builder"):
             template = f"templates/{tier}-issue.md"
             self.assertIn(template, draft)
             self.assertTrue((ROOT / template).is_file())
+
+    def test_voc_100_end_user_contracts(self):
+        self.assertIn("Everyday & Ops", skill)
+        self.assertIn("Interruption Resume Card", skill)
+        self.assertIn("4-Color Index Card Triage", skill)
+        self.assertIn("If-X-Then-Y Micro-SOP", skill)
+        self.assertIn("[ZERO-PII FIREWALL]", skill)
+        self.assertIn("[SKILL-PRESERVATION CHECK]", skill)
+        self.assertNotIn("a Loxihart publication", brand)
+        self.assertNotIn("#EC4899", brand)
+        for rel in (
+            "SKILL.md",
+            "references/brand-guide.md",
+            "references/content-categories.md",
+            "references/loxihart-config.md",
+            "templates/everyday-ops-issue.md",
+            "templates/executive-issue.md",
+            "templates/technical-issue.md",
+            "templates/builder-issue.md",
+            "workflows/research.md",
+            "workflows/draft.md",
+            "workflows/continuity.md",
+        ):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn("\u2014", text, f"Em-dash found in {rel}")
+            self.assertNotIn("\u2013", text, f"En-dash found in {rel}")
+
+
+if __name__ == "__main__":
+    unittest.main()

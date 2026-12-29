@@ -1,6 +1,7 @@
 ---
 name: administering-supabase
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Manages Supabase database operations for Loxihart's production stack —
   schema design, Row Level Security policies, migrations, Edge Functions, and

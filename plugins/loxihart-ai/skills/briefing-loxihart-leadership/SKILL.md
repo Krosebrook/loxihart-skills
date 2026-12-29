@@ -1,6 +1,7 @@
 ---
 name: briefing-loxihart-leadership
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Prepares and structures leadership communications for Kyle Rosebrook's AI SME
   role at Loxihart — monthly progress updates, initiative proposals, adoption

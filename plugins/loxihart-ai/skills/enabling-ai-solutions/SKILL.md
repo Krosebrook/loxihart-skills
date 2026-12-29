@@ -10,7 +10,8 @@ description: >
   AI enablement plan, integration architecture, infrastructure sizing, technology
   selection, reference architecture, solution design, or any request to turn a use case
   into a buildable technical plan.
-version: "2.0.0"
+metadata:
+  version: "2.0.0"
 allowed-tools: Read, Write, Web_Fetch
 license: MIT
 ---

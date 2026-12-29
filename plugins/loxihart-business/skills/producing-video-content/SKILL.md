@@ -1,6 +1,7 @@
 ---
 name: producing-video-content
-version: "1.1.0"
+metadata:
+  version: "1.1.0"
 description: >
   Produces, edits, and repurposes video content for Loxihart using HeyGen
   (scripted avatar/presenter delivery), Descript (recorded content editing),

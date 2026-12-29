@@ -12,7 +12,8 @@ description: >
   gate, Loxihart frontend, Crimson Pro body type, JetBrains Mono code type,
   design handoff package, construction not recovery UI, or any request to
   build, audit, or extend Abstrekkt-branded frontend output.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 # Abstrekkt Design System

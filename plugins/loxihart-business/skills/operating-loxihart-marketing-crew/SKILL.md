@@ -13,10 +13,7 @@ metadata:
     an existing site to learn brand style the way Framer's agents do.
     HubSpot workflow depth for event-based kick-out logic is unverified
     against Kyle's actual plan tier.
-  chains:
-    - packaging-skills
-    - administering-supabase
-    - building-loxihart-live-artifacts
+  chains: "packaging-skills, administering-supabase, building-loxihart-live-artifacts"
 ---
 
 # Operating the Loxihart Marketing Crew

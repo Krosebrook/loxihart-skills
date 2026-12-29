@@ -1,115 +1,68 @@
-# Executive Edition Template: Weekly
+# Everyday & Ops Edition Template: Weekly (`tier1_everyday` / `tier1_exec`)
 
-Use this section structure for every Executive weekly edition. Do not skip sections. Every
-hidden gem feature appears in its designated position.
-
----
+Use this problem-first section structure for every Tier 1 Everyday & Ops weekly edition of In the Abstrekkt (`415 to 550` words, `~2 min` read). Lead with frontline workplace relief, zero undefined acronyms, and zero corporate procurement filler.
 
 ## Header Block
 
+```text
+> IN THE ABSTREKKT.
+Abstrekkt Studio | Free Weekly AI Briefing & Field Scaffolds
+Week [N] | [Full Date] | Tier 1: Everyday & Ops (~2 min read)
+Practical workplace resets, safe folder boundaries, and one 15-second card you can use today.
 ```
-> IN THE ABSTREKKT_
-a Loxihart publication | Your weekly AI intelligence brief
-Week [N] | [Full Date]
-What happened in AI this week, and what it means for your business.
-Reading time: ~2 minutes
+
+## [15-SECOND FIELD SCAFFOLD]
+
+Include one zero-login, zero-streak situational card formatted for mobile copy or a 3x5 index card:
+- Option A (`Interruption Resume Card`): `1. Where I Stopped` / `2. What Is Verified` / `3. Next Physical Step`
+- Option B (`4-Color Index Card Triage`): `Blue (Active Pointer <=5 steps)` / `Yellow (Verified Record)` / `White (10-Sec Interrupt Buffer)` / `Green (Human Commitments First)`
+- Option C (`If-X-Then-Y Micro-SOP`): `If X Happens -> Check First -> Say Plainly -> Document (Zero-PII) -> Escalate When`
+
+## [STAT OF THE WEEK]
+
+One plain-English workplace or adoption statistic with a concrete everyday comparison, clickable primary URL, and `effective_date`.
+
+## [CONTINUITY CHECK · LAST WEEK WE SAID]
+
+Two to three sentences connecting a dated prior-edition claim (`Week [N-1] · [Date]`) to what held up, stalled, or changed on the floor this week.
+
+## Section 1: The Real Bottleneck (~60 words)
+
+Name the human workplace friction first (23-minute interruption recovery, unrecorded verbal walkthroughs, conflicting boss priorities, or review-week blanking), then connect this week's verified AI shift as evidence.
+
+## Section 2: Three Problem-First Workplace Resets (~240 words)
+
+For each of 2 to 3 items:
+1. Plain spoken heading naming the workplace bottleneck
+2. What happened: Verified fact + primary source URL (`effective_date: YYYY-MM-DD`)
+3. `[STUDIO & BUILDER ANGLE]`: Role-tagged action (`Frontline Leads`, `New Supervisors`, `Individual Contributors`) executable in under 10 minutes without buying software
+
+## [QUOTE OF THE WEEK]
+
+One grounded, shareable sentence under 280 characters (zero cliches, zero em-dashes).
+
+## [DID YOU KNOW]
+
+One verified empirical milestone outside the three items above with source URL and `effective_date`.
+
+## [OPERATOR SHORTCUT]
+
+One 15-second plain-language habit that cuts rework immediately.
+
+## [SKILL-PRESERVATION CHECK]
+
+One explicit active-thinking step (`arXiv:2601.20245v3`): ask the reader to write a 1-sentence human guess before prompting and keep explicit permission to mark uncertain lines `"Needs human check"`.
+
+## [FREE THIS WEEK] + [ZERO-PII FIREWALL]
+
+Prepend the mandatory firewall line right inside the copyable block:
+
+```text
+ZERO-PII FIREWALL: Replace real names, customer records, HR notes, and credentials with synthetic labels ([TASK_A], [ROLE_B]) before running.
+
+[Copy-paste situational prompt producing a 1-page handoff, trade-off reply, or micro-SOP]
 ```
-
-HTML email: Base `#0B0B14` background, magenta `>`, white title, static magenta cursor,
-EXECUTIVE badge. Blog: `# > In the Abstrekkt: Week [N] (Executive)`.
-
----
-
-## Stat of the Week
-
-One statistic in a magenta-bordered callout, plain English with a real-world comparison,
-source URL required.
-
-## Last Week We Said...
-
-2-3 sentence callback to a specific claim from last week, with this week's update. Source:
-continuity log.
-
----
-
-## Section 1: The Big Picture (~50 words)
-
-The whole edition in 1-2 sentences. "This week, [major thing] happened. For a business your
-size, it means [specific implication]."
-
-## Section 2: What Changed (~250 words)
-
-2-3 developments. For each:
-- **What happened** (1-2 sentences, zero jargon)
-- **Why it matters to your business** (1 sentence)
-- **What to do** (often "Nothing yet", but say it explicitly)
-
-Rules: define acronyms at first use, translate every statistic, no benchmark names,
-analogies welcome, a source URL on every claim.
-
-## Shareable One-Liner
-
-Boxed, standalone, works without context.
-
-## Section 3: Talking Points (~100 words)
-
-2-3 Q&A pairs for conversations with your team or customers.
-
-> **If someone asks: "[likely question]"**
-> Here's what to say: "[confident, defensible answer]"
-
-Never speculate. Check the continuity log for consistency.
-
-## Did You Know?
-
-1-2 sentence surprising AI fact. Light tone.
-
-## Section 4: What We're Building (~50 words)
-
-1-2 bullets from the Loxihart build log: what Kyle shipped or tested and the outcome.
-Only use what Kyle provided in the intake.
-
-## Section 5: Coming Up (~50 words)
-
-One sentence on next week. A reason to open the next edition.
-
----
-
-## I Wish a Veteran Told Me (EXECUTIVE ONLY)
-
-"When [situation], try [specific action]. It saves [time/effort] because [reason]."
-
----
-
-## Free This Week (MANDATORY)
-
-A copy-paste AI prompt for a real business task tied to the lead story. Gradient FREE badge,
-copyable box, note which tools it works with (Claude, ChatGPT, Gemini). Log it in the
-continuity file.
-
----
 
 ## Sign-Off
 
-```
-Questions? Reply to this email. If something was unclear, that is on me; tell me and I
-will fix it next week.
-Kyle Rosebrook, Loxihart
-```
-
----
-
-## Word Count Target
-
-Weekly ~500 words; Monthly ~1200 words.
-
-## Voice Checklist
-
-- [ ] Could a busy owner follow this in two minutes?
-- [ ] Any undefined acronyms?
-- [ ] Every stat in plain English with a comparison?
-- [ ] Do the talking points sound natural spoken aloud?
-- [ ] Anything that would make a non-technical reader feel talked down to? (Remove it)
-- [ ] Is "What We're Building" sourced only from Kyle's intake?
-- [ ] Is the Free This Week prompt genuinely usable, not generic?
-- [ ] Does the header say "In the Abstrekkt", not a generic title?
+`Reviewed before release at Abstrekkt (abstrekkt.com/newsletter). Spot an error or thin source? Reply to kyle@abstrekkt.com and we will log the correction in next week's Continuity Check.`

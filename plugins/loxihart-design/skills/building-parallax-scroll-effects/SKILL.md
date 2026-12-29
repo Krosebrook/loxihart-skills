@@ -15,7 +15,8 @@ description: >
   library formerly named Framer Motion) for React — and picks between them
   by tradeoff, not by default. Check this before writing any scroll-linked
   animation, even a single fade-in-on-scroll.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 # Building Parallax Scroll Effects

@@ -102,13 +102,34 @@ class PrebuiltHookBinariesTest(unittest.TestCase):
         self.bin.mkdir()
         for name in ("tonone-hook-linux-x64", "tonone-hook-darwin-arm64", "SHA256SUMS", "STAMP"):
             (self.bin / name).write_bytes(b"x")
+        self.installer = self.vendor / "scripts" / "install-rust-bins.sh"
+        self.installer.parent.mkdir()
+        self.installer.write_text("#!/bin/sh\n", encoding="utf-8")
+        (self.vendor / "scripts" / "bench-hooks.sh").write_text("#!/bin/sh\n", encoding="utf-8")
 
     def test_check_reports_then_apply_drops_bins_and_is_idempotent(self) -> None:
         self.assertEqual(apply(self.vendor, check=True), 1)
         self.assertEqual(len(list(self.bin.iterdir())), 4)
         self.assertEqual(apply(self.vendor), 0)
         self.assertFalse(self.bin.exists())
+        self.assertFalse(self.installer.exists())
         self.assertEqual(apply(self.vendor, check=True), 0)
+
+    def test_installer_is_dropped_even_without_bins(self) -> None:
+        for path in self.bin.iterdir():
+            path.unlink()
+        self.bin.rmdir()
+        self.assertEqual(apply(self.vendor, check=True), 1)
+        self.assertEqual(apply(self.vendor), 0)
+        self.assertFalse(self.installer.exists())
+        self.assertTrue((self.vendor / "scripts" / "bench-hooks.sh").exists())
+
+    def test_symlinked_installer_is_refused(self) -> None:
+        self.installer.unlink()
+        self.installer.symlink_to(self.vendor / "scripts" / "bench-hooks.sh")
+        with self.assertRaises(SystemExit):
+            apply(self.vendor)
+        self.assertTrue((self.vendor / "scripts" / "bench-hooks.sh").exists())
 
     def test_other_files_in_bin_are_kept(self) -> None:
         (self.bin / "README.md").write_text("keep\n", encoding="utf-8")

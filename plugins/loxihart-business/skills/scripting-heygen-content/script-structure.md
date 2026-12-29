@@ -75,7 +75,7 @@ What Kyle actually does. Specific. No category fluff.
 No hard CTA. One sentence invitation.
 
 - Platform-agnostic unless user specifies destination
-- Default: "Find me at FlashFusion.co."
+- Default: "Find me at loxihart.com."
 - Do not close with urgency language ("before it's too late", "limited spots")
 - Do not close with desperation ("I'd love to connect", "don't hesitate to reach out")
 
@@ -109,4 +109,4 @@ Use these as calibration guides, not hard rules. A sentence with a Voice Directo
 → Fix: Replace category names ("I do AI consulting") with outcome evidence ("I helped a 4-person ops team cut their weekly reporting from 6 hours to 45 minutes without changing their tools").
 
 **Error:** Closing with multiple CTAs
-→ Fix: One destination. If multi-platform, default to "Find me at FlashFusion.co."
+→ Fix: One destination. If multi-platform, default to "Find me at loxihart.com."

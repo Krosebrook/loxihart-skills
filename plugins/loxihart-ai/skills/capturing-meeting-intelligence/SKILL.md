@@ -130,7 +130,7 @@ Mem gets the distilled version — what you'd tell someone if they asked "what c
 
 | Meeting type | Notion destination |
 |---|---|
-| FlashFusion client call | `FlashFusion/Clients/{{Name}}/Calls/` |
+| Loxihart client call | `Loxihart/Clients/{{Name}}/Calls/` |
 | INT internal meeting | INT notes space |
 | AI coaching conversation | Append to AI adoption coaching log |
 | Workshop (INT or Loxihart) | Session record in workshop folder |
@@ -184,7 +184,7 @@ After any post-processing session:
 
 **Notion unavailable:**
 - FAIL_IF Notion MCP returns connection error or page write failure during the routing step: do not block the Mem distillation step; the Mem note is the primary artifact and stands complete without Notion routing.
-- DEGRADATION PATH: log the intended Notion routing destination as a tag directly in the Mem note body (e.g., `[[NOTION-PENDING: FlashFusion/Clients/{{Name}}/Calls/ — route when restored]]`). Create a follow-up task in your task system to complete Notion routing when the connection is restored. The meeting intelligence is fully captured; Notion routing is deferred, not skipped permanently.
+- DEGRADATION PATH: log the intended Notion routing destination as a tag directly in the Mem note body (e.g., `[[NOTION-PENDING: Loxihart/Clients/{{Name}}/Calls/ — route when restored]]`). Create a follow-up task in your task system to complete Notion routing when the connection is restored. The meeting intelligence is fully captured; Notion routing is deferred, not skipped permanently.
 
 <!-- ─────────────────────────────────────────────────────────────────────── -->
 

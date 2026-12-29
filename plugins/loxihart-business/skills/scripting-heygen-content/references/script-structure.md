@@ -11,7 +11,7 @@
 4. **Proof (1 beat):** the receipt — what was built/run/measured. If there's
    no receipt, the script isn't ready.
 5. **CTA (1 sentence):** one action. Default per SKILL.md: "Find me at
-   FlashFusion.co" unless a CTA destination was specified.
+   loxihart.com" unless a CTA destination was specified.
 
 ## Timing math (plan before writing)
 

@@ -1,4 +1,4 @@
-# flashfusion-artifacts
+# loxihart-artifacts
 
 Cowork plugin for building, patching, and maintaining the Loxihart Agent Control Center live artifact.
 
@@ -27,12 +27,12 @@ PERSONAL lane only. Hard stop if the INT Supabase project ID (`oorstbwcydxwiojrs
 
 ## Install
 
-Drop the `flashfusion-artifacts/` folder into your Cowork plugins directory, or zip and install via Cowork plugin management.
+Drop the `loxihart-artifacts/` folder into your Cowork plugins directory, or zip and install via Cowork plugin management.
 
 ## Structure
 
 ```
-flashfusion-artifacts/
+loxihart-artifacts/
 ├── .claude-plugin/
 │   └── plugin.json
 ├── README.md                                  # You are here

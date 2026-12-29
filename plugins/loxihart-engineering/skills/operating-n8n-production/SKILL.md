@@ -1,6 +1,7 @@
 ---
 name: operating-n8n-production
-version: "2.1.0"
+metadata:
+  version: "2.1.0"
 description: >
   Manages n8n workflow automation in production — credential management,
   execution monitoring, error handling, workflow versioning, worker health,

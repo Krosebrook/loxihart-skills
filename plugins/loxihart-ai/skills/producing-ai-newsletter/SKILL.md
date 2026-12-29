@@ -10,7 +10,8 @@ description: >
   newsletter, or any reference to newsletter production. Also triggers on research week,
   draft week, draft edition, continuity update, format for email or docx, editorial plan,
   or newsletter status checks.
-version: "3.0.0"
+metadata:
+  version: "3.0.0"
 ---
 
 # Producing AI Newsletters

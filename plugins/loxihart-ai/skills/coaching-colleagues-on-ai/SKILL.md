@@ -1,6 +1,7 @@
 ---
 name: coaching-colleagues-on-ai
-version: "1.1.1"
+metadata:
+  version: "1.1.1"
 description: >
   Guides informal AI coaching conversations with Loxihart colleagues — from
   first questions to skeptic conversations to helping power users go deeper.

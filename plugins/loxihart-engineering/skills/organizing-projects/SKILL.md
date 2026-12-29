@@ -10,7 +10,8 @@ description: >-
   new X project, scaffold a framework project, what folder structure should I use, or any question
   about where files should live. Even if the user mentions their codebase feels messy or asks about
   project conventions, use this skill.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 <essential_principles>

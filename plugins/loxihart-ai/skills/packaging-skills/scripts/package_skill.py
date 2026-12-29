@@ -34,6 +34,14 @@ _TEACHING = re.compile(
     r'\blinks\s+to\b|\bfor\s+example\b|\be\.g\.\b|\bsuch\s+as\b', re.I)
 
 
+
+def _skill_version(meta: Dict) -> str:
+    """Skill version: top-level `version`, else `metadata.version` (Agent Skills spec)."""
+    v = meta.get("version")
+    if v is None and isinstance(meta.get("metadata"), dict):
+        v = meta["metadata"].get("version")
+    return "" if v is None else str(v)
+
 class SkillPackager:
     def __init__(self, skill_path, output_dir=None, skip_validation=False):
         self.skill_path = Path(skill_path).resolve()
@@ -143,7 +151,7 @@ class SkillPackager:
         import json
         try:
             pv = str(json.loads(pj.read_text()).get("version", ""))
-            sv = str(meta.get("version", ""))
+            sv = _skill_version(meta)
             self._rec("version_sync", "PASS" if sv == pv else "WARN",
                       f"Match: {sv}" if sv == pv else f"SKILL.md:{sv} vs plugin.json:{pv}")
         except Exception:
@@ -241,7 +249,7 @@ class SkillPackager:
     def print_report(self, zp: Path, meta: Dict):
         icons = {"PASS": "✓", "WARN": "⚠", "FAIL": "✗"}
         print(f"\n{'='*62}")
-        print(f"  PACKAGING REPORT: {self.skill_name}  v{meta.get('version', 'unset')}")
+        print(f"  PACKAGING REPORT: {self.skill_name}  v{_skill_version(meta) or 'unset'}")
         print(f"  {'='*58}")
         for i, (name, level, msg) in enumerate(self.checks, 1):
             print(f"  [{i:02d}] {level:<4} {icons[level]}  {name}: {msg}")

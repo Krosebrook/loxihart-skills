@@ -11,7 +11,8 @@ description: >
   format, industry standard, how should this look, lyric sheet, song structure,
   script format, screenplay format, business letter, cover letter, formal memo,
   legal brief, or any output where implicit format conventions exist.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 # Enforcing Output Formats

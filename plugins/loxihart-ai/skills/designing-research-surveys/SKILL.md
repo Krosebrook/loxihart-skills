@@ -1,6 +1,7 @@
 ---
 name: designing-research-surveys
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Designs, deploys, and analyzes surveys for four recurring Loxihart and INT use cases: AI adoption measurement (INT), post-engagement client feedback (Loxihart), workshop and training feedback (both), and audience/content research (Loxihart newsletter). Pulls pre-built question templates for each use case, guides SurveyMonkey setup and distribution, and produces a one-page analysis summary from responses.
 

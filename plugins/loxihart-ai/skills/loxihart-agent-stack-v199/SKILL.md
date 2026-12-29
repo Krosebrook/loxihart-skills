@@ -10,7 +10,8 @@ description: >
   tenant isolation, idempotency, checkpoint recovery, wsjf backlog, sprint backlog.
   Use when you need to run any phase of the v1.9.9 build pipeline, check WSJF
   priority, or get scaffolding stubs.
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # Loxihart Agent Stack v1.9.9 — Build Pipeline Skill

@@ -1,6 +1,7 @@
 ---
 name: managing-agent-context
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Manages context windows in long-running AI agent loops — deciding when
   to summarize vs. truncate, implementing rolling window patterns,

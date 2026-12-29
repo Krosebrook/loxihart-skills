@@ -1,6 +1,7 @@
 ---
 name: publishing-optimized-content
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Runs SEO optimization at two stages of Loxihart content production: before writing (brief + keyword targeting) and before publishing (on-page audit + metadata + schema). Chains searchfit-seo plugin skills at the right moments so SEO happens during content creation, not as an afterthought or separate pass.
 

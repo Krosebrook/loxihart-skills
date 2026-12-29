@@ -1,6 +1,7 @@
 ---
 name: generating-social-posts
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Generates platform-optimized social posts and audio scripts in Kyle Rosebrook's voice — confident, specific, grounded in real experience, zero fluff. Supports LinkedIn, Twitter/X, Threads, Blog, and Audio Script. Content types: lesson, about_me, tidbit, tool_tip, review, augmentor, hidden_gem, hot_take, workflow, mistake, upgrade. Always gathers 4–5 clarifiers before generating unless enough context already exists in the conversation. Shows structural scaffold alongside the final post.
 

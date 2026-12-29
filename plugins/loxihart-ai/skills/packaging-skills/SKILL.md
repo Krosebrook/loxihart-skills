@@ -10,7 +10,8 @@ description: >
   skill marketplaces. Also triggers on: zip this skill, package this up,
   validate my skill, is this spec compliant, skill zip broken, prepare for
   install, make this installable, or distribute this skill.
-version: "3.0.0"
+metadata:
+  version: "3.0.0"
 ---
 
 # Packaging Skills — March 2026 Spec

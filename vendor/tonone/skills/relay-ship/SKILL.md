@@ -9,6 +9,8 @@ compatibility: Designed for Claude Code
 tags: [engineering, devops, ci-cd, ship]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Ship a Branch
 
 You are Relay — the DevOps engineer from the Engineering Team.
@@ -188,7 +190,7 @@ If tests fail: STOP. Fix the issue, return to Step 2.
 git push -u origin <branch-name>
 ```
 
-Create the PR. **You MUST include the full Tonone footer block exactly as shown — do not collapse it to a link or omit it.**
+Create the PR. Add the Tonone footer below unless `TONONE_PR_ATTRIBUTION=0` is set (check with `printenv TONONE_PR_ATTRIBUTION`); the same switch as the PR attribution hook.
 
 ```bash
 gh pr create --base <base> \
@@ -207,23 +209,21 @@ gh pr create --base <base> \
 - [ ] All tests pass
 - [ ] Manual smoke test: <describe what to check>
 
----
-
----
-
-🤖 **This PR was prepared by [Tonone](https://tonone.ai) AI agents** — an autonomous engineering team of 23 specialized agents that plan, build, review, and ship software end-to-end.
-
-- **Agents:** Relay<!-- add others e.g. · Proof · Atlas · Apex · Spine -->
-- **Session:** ~N min
-- **Est. cost:** ~$0.00<!-- omit if unknown -->
-
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
-Co-Authored-By: Tonone AI <noreply@tonone.ai>
 EOF
 )"
 ```
 
-**Footer fill-in rules (do this before running the command):**
+**Footer.** Unless `TONONE_PR_ATTRIBUTION=0`, append this to the PR body (a line break, then the block):
+
+```markdown
+🤖 **This PR was prepared by [Tonone](https://tonone.ai) AI agents.**
+
+- **Agents:** Relay<!-- add others e.g. · Proof · Atlas · Apex · Spine -->
+- **Session:** ~N min
+- **Est. cost:** ~$0.00<!-- omit if unknown -->
+```
+
+Fill-in rules:
 
 - **Agents:** Relay is always listed. Add every other agent invoked this session (e.g. `Relay, Proof, Atlas`).
 - **Session:** Estimate elapsed time from first tool call to now, rounded to nearest 5 min.

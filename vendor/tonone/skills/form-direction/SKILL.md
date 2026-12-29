@@ -1,19 +1,16 @@
 ---
 name: form-direction
 description: |
-  Design direction advisor — generates 3 differentiated visual directions with live HTML demos
-  for selection. Use when the brief is vague ("make something nice", "pick a style", "explore
-  directions"), when no design system exists, or when the user wants to compare visual approaches
-  before committing. Richer than /form-style: produces actual visual demos, not just recommendations.
-  Trigger words: "design direction", "style exploration", "pick a direction", "what should this look like",
-  "give me options", "explore styles", "design philosophy".
+  Design direction advisor: generates 3 differentiated visual directions with live HTML demos. Use when the brief is vague ("make something nice", "pick a style", "explore directions") or no design system exists. Richer than /form-style: real demos, not just recommendations. Also "design direction", "give me options".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
-version: 0.1.0
+version: 0.2.0
 author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, direction]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # form-direction — Design Direction Advisor
 
@@ -33,6 +30,29 @@ Follow the output format defined in docs/output-kit.md — 40-line CLI max, box-
 - Product is new and no brand reference exists
 
 **Skip when:** user has a Figma link, brand guide, or clear style reference → go directly to `/form-brand` or `/form-style`. This skill is for open exploration, not refinement.
+
+---
+
+## Step 0: Cultural-world seeding
+
+Directions drawn from design-twitter references converge. Seed from the audience's own world instead. No network, no remote catalog.
+
+1. **List 7 cultural or visual systems the audience lives in** (not design references). One line each: name, plus the visual vocabulary it lends (type, color, texture, layout grammar). Example, freight-logistics tool:
+   - Shipping manifests: dense tabular grids, monospace stamps, carbon-copy tints
+   - Port and yard signage: high-contrast sans, hazard yellow/black, pictogram-first
+   - CB-radio culture: handle-based identity, callsign lettering, chunky dials
+   - Truck-stop diners: enamel menu boards, script plus slab pairing, checker and chrome
+   - IATA cargo labels: standardized codes, thick rule dividers, barcode rhythm
+   - Pallet and crate stencils: spray-stencil caps, bridge-cut letterforms, plywood tone
+   - Tide and route tables: tiny numerals, hairline rules, margin annotations
+2. **Name the rut**: one sentence on the look this category always ships (e.g. "navy sidebar, blue primary, rounded white cards"). Excluded unless the brief demands it.
+3. **Deal 3 of 7** so the choice is not model-preference-driven:
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/team/form/scripts/direction-roulette/roulette.py" --seed <S> --pick 3 "world 1" "world 2" ... "world 7"
+   ```
+   Omit `--seed` for a time-based seed; the script prints the seed used. Record it in the output so the deal is reproducible. Exit 2 means usage error (fewer items than picks); fix the list.
+4. **History**: if `.tonone/design-history.json` exists (written by `/form-deal`), read it. Do not reuse the last direction world; re-deal (new seed) if one of the 3 matches it.
+5. The 3 dealt worlds are the raw material for Phases 3-4: each direction develops one world into a coherent system. Still obey the one-school-per-direction rule; map each world to the school it fits best.
 
 ---
 
@@ -56,7 +76,7 @@ Write a 100–200 word restatement of the core need: audience, context, emotiona
 
 ## Phase 3: Recommend 3 Design Directions
 
-**Hard rule:** each direction must come from a different school. No two directions from the same school.
+**Hard rule:** each direction develops one dealt world (Step 0) and comes from a different school. No two directions from the same school.
 
 ### The 5 Schools
 
@@ -132,7 +152,7 @@ User options:
 
 ## Phase 6: Generate Style Spec
 
-Once direction is selected, write `design-direction.md`:
+Once direction is selected, write `design-direction.md`. When DESIGN.md is next written (`/form-brief`, `/form-document`), the chosen direction name goes in its `direction` frontmatter key (`docs/design-md.md`).
 
 ```markdown
 # Design Direction: [Name]
@@ -172,6 +192,40 @@ Hand this to `/form-brand` or `/form-component` for system build-out, or to `/dr
 
 ---
 
+## Phase 6b: Derive the design dials
+
+Every chosen direction carries three dials. No universal default: derive each from audience, use scene, content type, brand personality, and frequency of use; one-line rationale each.
+
+- `DESIGN_VARIANCE` 1-10: 1 = convention-faithful (symmetric grids, standard components); 10 = experimental (asymmetry, broken grid)
+- `MOTION_INTENSITY` 1-10: 1 = state feedback only; 10 = choreographed, scroll-driven. `prefers-reduced-motion` honored at every level
+- `VISUAL_DENSITY` 1-10: 1 = airy, one idea per view; 10 = cockpit, data-dense
+
+| Brief (illustrative, not defaults) | VARIANCE | MOTION | DENSITY |
+| ---------------------------------- | -------- | ------ | ------- |
+| Internal admin tool                | 2        | 1      | 8       |
+| Marketing launch page              | 7        | 7      | 3       |
+| Consumer finance app               | 3        | 3      | 5       |
+| Portfolio                          | 8        | 5      | 2       |
+
+Directions in one comparison should differ on at least one dial. Add this block to the style spec of the selected direction:
+
+```
+Design dials
+  DESIGN_VARIANCE   4  — <rationale>
+  MOTION_INTENSITY  3  — <rationale>
+  VISUAL_DENSITY    7  — <rationale>
+```
+
+Consumers (prism-ui, move-animate) read the dials from here; if absent they infer and state them.
+
+---
+
+## Phase 6c: Plan, review against the brief, then build
+
+Before any build: write the token plan (palette roles, type pairing, radius and elevation scale, motion budget). Review it against the brief line by line: does each choice trace to a word in the brief or to the use scene? Revise, and state in one line what changed. Only then build. The brief's own words win: if it names a color, face, radius, or layout, use it as written, even where it lands on a listed ban, and note the deviation instead of substituting taste.
+
+---
+
 ## Phase 7: AI Prompt (optional)
 
 If the user needs to generate images or visual assets in this direction:
@@ -191,6 +245,8 @@ Use specific visual traits, not style labels:
 - Writing descriptions without generating demos — users can't evaluate prose
 - Using Lorem ipsum instead of real content in demos — kills realism
 - Defaulting to the "safe SaaS blue + Inter" template for every direction
+- Picking the 3 worlds by taste instead of dealing them with the script
+- Shipping the rut because it feels safe
 - Generating demos without screenshotting — CLI receipt needs the image path
 
 ## Delivery

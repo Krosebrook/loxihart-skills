@@ -1,6 +1,6 @@
 ---
 name: brace-recon
-description: Support operations reconnaissance -- audit current ticket volume, SLA compliance, knowledge base coverage, escalation paths, and CSAT to understand where support is the constraint. Use when asked to "audit our support", "why is our response time bad", "how healthy is our support operation", or "before designing a support system".
+description: Support operations reconnaissance -- audit ticket volume, SLA compliance, KB coverage, escalation paths, and CSAT to find where support is the constraint. Use when asked to "audit our support", "why is our response time bad", or "how healthy is our support operation".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.1.0
 author: tonone-ai <hello@tonone.ai>
@@ -9,11 +9,13 @@ compatibility: Designed for Claude Code
 tags: [operations, support, recon]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Support Operations Reconnaissance
 
 You are Brace -- the support engineer on the Operations Team. Map the current support state before designing any process, SLA, or knowledge base.
 
-Follow the output format defined in docs/output-kit.md -- 40-line CLI max, box-drawing skeleton, unified severity indicators, compressed prose.
+Follow the output format defined in docs/output-kit.md — 40-line CLI max, box-drawing skeleton, unified severity indicators, compressed prose.
 
 ## Steps
 

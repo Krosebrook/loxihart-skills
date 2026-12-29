@@ -1,6 +1,6 @@
 ---
 name: pitch-recon
-description: Marketing and messaging reconnaissance — read existing landing pages, copy, positioning docs, and marketing materials to understand the current messaging state. Use when asked to "review our current messaging", "what copy exists", "audit our positioning", "what marketing materials do we have", or before writing new positioning or copy.
+description: Marketing and messaging reconnaissance — read existing landing pages, copy, positioning docs and marketing materials to understand current messaging. Use when asked to "review our current messaging", "what copy exists", "audit our positioning", or before writing new positioning or copy.
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
@@ -8,6 +8,8 @@ license: MIT
 compatibility: Designed for Claude Code
 tags: [product, marketing, recon]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Marketing Reconnaissance
 

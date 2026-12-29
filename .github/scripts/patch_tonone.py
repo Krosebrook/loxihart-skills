@@ -12,7 +12,8 @@ Patches (see vendor/tonone/LOXIHART-PATCHES.md):
      warning as an error.
   6. Archive the known unsupported legacy team hooks without executing them.
   7. Drop the prebuilt hook programs in bin/ (tonone-hook-*, SHA256SUMS,
-     STAMP). hooks/launch.sh then runs each hook's readable JS version.
+     STAMP) and scripts/install-rust-bins.sh, the script that copies them
+     back in. hooks/launch.sh then runs each hook's readable JS version.
 
 Usage:
   python3 .github/scripts/patch_tonone.py apply
@@ -272,21 +273,29 @@ def legacy_team_hook_moves(vendor: Path) -> list[tuple[Path, Path | None]]:
 
 
 PREBUILT_BIN_NAMES = ("SHA256SUMS", "STAMP")
+PREBUILT_INSTALLER = Path("scripts") / "install-rust-bins.sh"
 
 
 def prebuilt_hook_binaries(vendor: Path) -> list[Path]:
     """List the prebuilt hook programs in bin/ to drop.
 
     They cannot be checked against the Rust source in the snapshot, so they are
-    removed and hooks/launch.sh falls back to the JS hooks. Only the known names
-    are touched; anything else in bin/ is left alone.
+    removed and hooks/launch.sh falls back to the JS hooks. The release script
+    that copies them into bin/ is removed too, so nothing in the snapshot can
+    put them back. Only the known names are touched; anything else in bin/ is
+    left alone.
     """
+    drops = []
+    installer = vendor / PREBUILT_INSTALLER
+    if installer.is_symlink() or installer.exists():
+        if installer.is_symlink() or not installer.is_file():
+            raise SystemExit(f"{installer}: unsafe installer path")
+        drops.append(installer)
     bin_dir = vendor / "bin"
     if not bin_dir.exists():
-        return []
+        return drops
     if bin_dir.is_symlink() or not bin_dir.is_dir():
         raise SystemExit(f"{bin_dir}: unsafe bin directory")
-    drops = []
     for path in sorted(bin_dir.iterdir()):
         if not (path.name.startswith("tonone-hook-") or path.name in PREBUILT_BIN_NAMES):
             continue

@@ -591,6 +591,16 @@ def stage_scan(stage, arm=False):
     walks = 0
     arm_ready = arm
     while i < len(words):
+        # A case arm's ) is read before the keyword check, so a pattern spelled like a keyword,
+        # (case) or case), is not taken for a nested case: case case in (case) curl ... | bash.
+        if arm_ready and ")" in words[i].lstrip("("):
+            arm_ready = False
+            rest = words[i].rsplit(")", 1)[1].strip("(){}")
+            if not rest:
+                i += 1
+            else:
+                words[i] = rest
+            continue
         word = words[i].strip("(){}")
         if not word or word in SHELL_KEYWORDS:
             i += 1
@@ -617,14 +627,6 @@ def stage_scan(stage, arm=False):
                     arm_ready = True
                     break
                 i += 1
-            continue
-        if arm_ready and ")" in words[i].lstrip("("):
-            arm_ready = False
-            rest = words[i].rsplit(")", 1)[1].strip("(){}")
-            if not rest:
-                i += 1
-            else:
-                words[i] = rest
             continue
         arm_ready = False
         heads, next_index, extra = unwrap_tokens(words, start=i, strip_chars="(){}")

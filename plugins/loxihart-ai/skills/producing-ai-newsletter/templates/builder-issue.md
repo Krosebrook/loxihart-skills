@@ -1,102 +1,60 @@
-# Builder Edition Template: Weekly
+# Builder Edition Template: Weekly (`tier3_builder`)
 
-Use this section structure for every Builder weekly edition. Full analyst depth, with the
-Loxihart Angle on every major story.
-
----
+Use this structure for every Tier 3 Builder weekly edition of In the Abstrekkt (`1,100 to 1,350` words full archive / `450 to 590` words compact email, `~6 min` read). Built for systems architects, MCP builders, and evaluation engineers.
 
 ## Header Block
 
-```
-> IN THE ABSTREKKT_
-a Loxihart publication | Your weekly AI intelligence brief
-Week [N] | [Full Date]
-Architecture patterns, ecosystem reads, and the Loxihart Angle for people building with agents.
-Reading time: ~5 minutes
-```
-
-HTML email: BUILDER badge (magenta). Blog: `# > In the Abstrekkt: Week [N] (Builder)`.
-
----
-
-## Stat of the Week
-
-Ecosystem-level statistic with source URL and a one-line Loxihart Angle.
-
-## Last Week We Said...
-
-Callback with the updated read and source.
-
----
-
-## Section 1: Strategic Intel (~400 words)
-
-The lead story and 1-2 supporting stories. For each:
-- **What happened** with sources
-- **The strategic read:** why the vendor did this and who it pressures
-- **The Loxihart Angle:** what it changes for small-business AI operations and for builders
-
-## Section 2: Model Landscape (~250 words)
-
-Frontier and open-weight models with a comparison table (benchmarks, context, pricing per
-1M tokens) and an opinionated read on where each fits.
-
-## Did You Know?
-
-1-2 sentence fact with ecosystem context.
-
-## Section 3: Market Signals (~200 words)
-
-Funding, M&A, pricing moves, and adoption data with hard numbers and sources.
-
-## Section 4: Agentic AI & Architecture (~150 words)
-
-Patterns worth copying or avoiding: orchestration, context engineering, MCP design,
-evaluation, governance, cost ceilings.
-
-## Shareable One-Liner
-
-One strategic sentence suitable for a LinkedIn draft.
-
-## Section 5: The Loxihart Angle & Next Steps (~150 words)
-
-What Kyle is building or changing in response (from the build log intake only), plus 2-3
-named next steps for readers.
-
-## Section 6: Radar (~50 words)
-
-Forward-looking signals with explicit "watch for" triggers.
-
----
-
-## Free This Week (MANDATORY)
-
-A builder-grade deliverable tied to the lead story: an agent spec, workflow template,
-evaluation rubric, or strategic prompt. Fenced block, ready to copy. Log it in the
-continuity file.
-
----
-
-## Sign-Off
-
-```
-Kyle Rosebrook, Loxihart | In the Abstrekkt
-Building something with this? Reply and tell me what broke.
+```text
+> IN THE ABSTREKKT.
+Abstrekkt Studio | Systems Architecture, Eval Suites & MCP Governance
+Week [N] | [Full Date] | Tier 3: Builder (~6 min read)
+Throughput verification, unit-economics routing, zero-trust MCP posture, and 90-180 day radar.
 ```
 
----
+## [STAT OF THE WEEK]
 
-## Word Count Target
+Throughput or unit-economics metric with clickable primary URL, `effective_date`, and vendor-reported `*` flag when applicable.
 
-Weekly ~1200 words; Monthly ~3000 words.
+## [CONTINUITY CHECK · LAST WEEK WE SAID]
 
-## Voice Checklist
+Dated architectural forecast audit (`Week [N-1] · [Date]`) comparing predicted vs observed vendor and production behavior.
 
-- [ ] Does every major story carry an explicit Loxihart Angle?
-- [ ] Are strategic reads opinionated and defensible? (No "it remains to be seen")
-- [ ] Is the model table complete for frontier models?
-- [ ] Are pricing implications quantified?
-- [ ] Is there intel a generic AI roundup would not have?
-- [ ] Is the Radar section forward-looking?
-- [ ] Is the Free This Week deliverable builder-grade, not generic?
-- [ ] Does the header say "In the Abstrekkt", not a generic title?
+## Section 1: Strategic & Architectural Breakdowns (~450 words)
+
+Three detailed breakdowns. For each item include:
+1. What happened: Primary-sourced facts + `effective_date`
+2. The architectural read: Structural bottleneck, unit-economics math, or failure boundary
+3. `[STUDIO & BUILDER ANGLE]`: Concrete action for `Systems Builders`, `Evaluation Engineers`, or `FinOps & Routing`
+
+## Section 2: Task-Weighted Model & Caching Matrix
+
+Eight-column comparison (`Model`, `SWE-Bench`, `Context`, `In $/1M`, `Cached $/1M`, `Out $/1M`, `Horizon`, `Routing Role`) enforcing `>= 4,096`-token static prefix placement for 90% to 95% implicit caching.
+
+## Section 3: Zero-Trust MCP & 90 to 180 Day Radar
+
+- OAuth 2.1 PKCE, `APPROVED_MCP_ORIGINS` (`redirect: "manual"`), Dual-RLS tenant checks, durable `RateLimitBucket` state, and `0` `delete_*` tools exposed over public OAuth.
+- `Watch for:` falsifiable 90 to 180 day triggers.
+
+## [DID YOU KNOW] and [OPERATOR SHORTCUT]
+
+One empirical research finding plus one high-impact build or lockfile gate.
+
+## [THIS WEEK IN ONE LINE]
+
+Single-sentence systems thesis (`<240` chars, zero em-dashes).
+
+## [SKILL-PRESERVATION CHECK]
+
+Require builders to sketch their own threat-model or failure boundary before delegating critique to an LLM (`arXiv:2601.20245v3`), keeping `"I do not know / needs primary check"` labels intact.
+
+## [FREE THIS WEEK] + [ZERO-PII FIREWALL]
+
+```text
+ZERO-PII FIREWALL: Strip tenant UUIDs, production connection strings, and secret names; use synthetic component labels ([GATEWAY_A], [QUEUE_B]).
+
+[Reusable architecture audit or pre-ship gate prompt]
+```
+
+## Provenance Footer (`CLAIMS / COUNTEREXAMPLE / CONTRADICTIONS`)
+
+Tag main assertions `[SOURCED]` vs `[GENERATED]`, state one concrete `COUNTEREXAMPLE`, and preserve any unresolved source `CONTRADICTIONS` (`!`).

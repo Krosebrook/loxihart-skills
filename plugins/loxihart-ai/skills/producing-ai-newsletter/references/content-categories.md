@@ -1,176 +1,37 @@
-# Content Categories: In the Abstrekkt Newsletter
+# Content Categories: In the Abstrekkt
 
-Six content categories define the newsletter's coverage. Every story must map to at least
-one category. Stories that span several categories are stronger lead candidates.
+Six content categories govern weekly research and quarterly rotation. Every item maps to at least one category and routes differently across Tier 1 (`Everyday & Ops`) plus Tier 2 (`Technical`) and Tier 3 (`Builder`).
 
-## Category 1: AI Tools & Product Releases
+## Category 1: Workplace Cognitive Load, Handoffs & Everyday Scaffolding
 
-**What this covers:**
-- New model releases (Claude, GPT, Gemini, open-weight models)
-- Model updates, version bumps, deprecations
-- New product features (Claude Code, Cowork, plugins, connectors)
-- Platform changes (pricing, API updates, console migrations)
-- Developer tooling (Claude Code, Cursor, Antigravity, MCP servers)
-- Automation platforms (n8n, Make, Zapier)
+1. Scope: 23-minute interruption recovery, `"they showed me once"` micro-SOP capture, shift and project handoffs, new-supervisor boundary scripts, conflicting multi-boss priorities, and quarterly achievement reconstruction without daily trackers.
+2. Primary sources: Peer-reviewed HCI and workplace studies (UC Irvine, NBER, Stanford Digital Economy Lab, arXiv), Gallup, Center for Creative Leadership (CCL), Pew Research Center, Federal Reserve SBCS, and U.S. Census BTOS.
+3. Tier routing: Tier 1 (`Everyday & Ops`) leads from this pool and converts the signal into a 15-second Field Scaffold plus a jargon-free workflow reset. Tier 2 (`Technical`) translates it into developer context preservation (`/context`, session handoff files, CLI state). Tier 3 (`Builder`) translates it into durable agent checkpointers alongside compaction gates and HITL queue caps.
 
-**Primary sources:**
-- Vendor blogs and changelogs: `anthropic.com/news`, `openai.com/blog`, `blog.google/technology/ai/`
-- Model and API docs for each vendor
-- GitHub release pages; Hacker News for signal
+## Category 2: AI Models, Tooling & Runtime Releases
 
-**Tier routing:**
-- Executive: only if it changes what a small business can do or pay. Translate to outcome.
-- Technical: all releases with version numbers, benchmarks, migration paths.
-- Builder: releases plus strategic analysis (why the vendor made this move).
+1. Scope: Frontier and open-weight releases (Gemini 4, Claude 5.5/5.6, GPT-6.2/6.3, Muse Glimmer), deprecations and SDK changes alongside MCP servers and workflow runtimes.
+2. Primary sources: Official vendor blogs and changelogs alongside API docs and GitHub releases.
+3. Tier routing: Tier 1 (`Everyday & Ops`) includes releases only when a daily workspace app changes behavior on Monday morning, paired with folder and privacy hygiene. Tier 2 (`Technical`) covers version numbers and benchmark tables (`*` on vendor-reported scores) alongside cutoff dates and migration commands. Tier 3 (`Builder`) covers unit-economics routing plus implicit prefix caching (`>= 4,096` tokens) and multi-provider fallback design.
 
-**Search queries (rotate weekly):**
-- `anthropic claude release [month] [year]`
-- `openai gpt release [month] [year]`
-- `google gemini update [month] [year]`
-- `AI model benchmark [month] [year]`
-- `claude code update`, `mcp new server release`, `n8n release`
+## Category 3: AppSec, MCP Security & Supply Chain
 
----
+1. Scope: `CVE`/`CVSS` disclosures, CWE-918 SSRF vectors, OAuth 2.1 PKCE boundaries, Linux and package backdoors, hostile model-hub weights, and Entra/IAM abuse.
+2. Primary sources: MSRC and NVD advisories alongside Google Security Blog, CISA, plus primary maintainer notes.
+3. Tier routing: Tier 1 (`Everyday & Ops`) applies Zero-PII synthetic-data firewall rules and shared-folder permission checks. Tier 2 (`Technical`) delivers patch versions and `dpkg`/CLI detection one-liners plus rate-limit/allowlist fixes. Tier 3 (`Builder`) maps zero-trust MCP architecture alongside Dual-RLS tenant isolation and campaign-level behavioral defense.
 
-## Category 2: AI Strategy & Business Impact
+## Category 4: Empirical Workforce, Policy & Adoption Signals
 
-**What this covers:**
-- Small and mid-size business AI adoption data
-- Market sizing and analyst reports
-- AI ROI and productivity studies
-- Business model shifts (seat-based to usage-based, outcome pricing)
-- Workforce impact studies
+1. Scope: Actual firm adoption vs pilot stall rates plus junior skill-preservation studies (`arXiv:2601.20245v3`, NBER 35720) and liability rulings.
+2. Primary sources: Court filings and government statistical releases alongside NBER, Pew, Lawfare, plus NIST.
+3. Tier routing: Tier 1 (`Everyday & Ops`) gives plain-English boundary guidance and permission to mark AI output `"Needs human check"`. Tier 2 (`Technical`) checks access-tier throttling and audit-log retention rules. Tier 3 (`Builder`) evaluates counterparty risk alongside R&D policy contingencies and human-absorption metrics.
 
-**Primary sources:**
-- Bloomberg, Reuters, WSJ, FT
-- Analyst firms and consulting practice reports
-- Earnings calls and investor presentations
+## Category 5: First-Party Abstrekkt Studio Bench Teardowns
 
-**Tier routing:**
-- Executive: "Is AI delivering results for businesses like mine?" Plain-English data.
-- Technical: usually skip unless it affects tool selection or budgets.
-- Builder: full market analysis: funding signals, M&A, competitive positioning.
+1. Scope: Shipped routes and MCP servers alongside `slopcheck.py` pass rates, latency deltas, plus verified production failures from the Abstrekkt bench (minimum 25% of issue weight).
+2. Tier routing: Practical lesson in `Everyday & Ops` plus reproducible CLI proof in `Technical` and architectural trade-offs in `Builder`.
 
-**Search queries:**
-- `small business AI adoption [month] [year]`
-- `AI market data funding [quarter] [year]`
-- `AI productivity ROI study`
+## Category 6: Open-Source & Builder Tooling
 
----
-
-## Category 3: Security & AI Risk
-
-**What this covers:**
-- Model vulnerabilities (jailbreaks, prompt injection, data extraction)
-- AI-powered attacks (deepfakes, phishing, social engineering)
-- AI supply chain security (poisoned models, malicious MCP servers, leaked keys)
-- Safety research and red-teaming results
-- Security features in AI tools
-
-**Primary sources:**
-- CISA advisories
-- Vendor security and safety blogs
-- Academic papers (arXiv, conference proceedings)
-- Security research firms and bug bounty disclosures
-
-**Tier routing:**
-- Executive: "Are we affected?" framing only.
-- Technical: advisories with severity, impact, and action items.
-- Builder: vendor response quality, safety positioning, secure agent patterns.
-
-**Search queries:**
-- `AI security vulnerability [month] [year]`
-- `prompt injection attack [month] [year]`
-- `MCP server security`
-
----
-
-## Category 4: Policy & Regulation
-
-**What this covers:**
-- AI legislation and regulation (EU AI Act, US state laws, executive orders)
-- Government and vendor relationships
-- International competition and export controls
-- Legal challenges (copyright, liability, employment)
-
-**Primary sources:**
-- Lawfare, Brookings, RAND
-- Government publications
-- Reuters, AP, Politico
-- EU Commission, OECD
-
-**Tier routing:**
-- Executive: "Should we be worried?" framing with talking points.
-- Technical: only if it affects tool availability or compliance requirements.
-- Builder: full analysis with vendor risk implications and the Loxihart Angle.
-
-**Search queries:**
-- `AI regulation policy [month] [year]`
-- `EU AI Act enforcement`
-- `state AI law [year]`
-
----
-
-## Category 5: Loxihart Build Log
-
-**What this covers:**
-- What Kyle shipped this week: agents, skills, workflows, automations
-- Experiments and their results, including failures
-- Lessons from running AI operations for small businesses
-- New Loxihart offers or tools ready for readers
-
-**Primary source:**
-- Kyle (verbal or written input). Never invent build results.
-
-**Tier routing:**
-- Executive: "What we are building" section. Concrete, outcome-first.
-- Technical: tool and integration details, configs, gotchas.
-- Builder: architecture decisions, evaluation results, the Loxihart Angle.
-
-**This category requires Kyle's input. It cannot be researched via web search.** At the
-start of every draft cycle, ask: "Anything from the Loxihart build log to include this week?"
-
----
-
-## Category 6: Future Watch (90-180 Day Signals)
-
-**What this covers:**
-- Model pre-announcements and roadmap signals
-- Beta program openings
-- Conference schedules and expected announcements
-- Regulatory timelines (comment periods, enforcement dates)
-- Funding rounds that signal future product direction
-
-**Primary sources:**
-- Vendor beta announcements and model logs
-- Conference agendas
-- Job postings and filings
-
-**Tier routing:**
-- Executive: "Coming Up" section. One sentence per item.
-- Technical: "Watch Next Week" section. Upcoming deprecations and maintenance windows.
-- Builder: "Radar" section with "watch for" triggers.
-
----
-
-## Cross-Category Stories
-
-The highest-impact stories span several categories, for example a new agent framework that
-is both a tool release (1) and a security concern (3), or a funding round (2) that signals
-a roadmap (6). When a story spans 3+ categories, it is almost always the Builder lead and
-likely appears in all three tiers.
-
----
-
-## Weekly Coverage Targets
-
-If any category has zero coverage for 3+ consecutive weeks, flag it to Kyle.
-
-| Category | Min per week | Typical |
-|----------|-------------|---------|
-| AI Tools & Product Releases | 2 | 3-4 |
-| AI Strategy & Business Impact | 1 | 2-3 |
-| Security & AI Risk | 1 | 1-2 |
-| Policy & Regulation | 0-1 | 1-2 |
-| Loxihart Build Log | 1 | 1 |
-| Future Watch | 1 | 2-3 |
+1. Scope: Self-hosted 30B models and evaluation suites alongside deterministic linters and maintainer triage compression tools.
+2. Tier routing: Free zero-signup workflow in `Everyday & Ops` plus package pinning in `Technical` and build-vs-buy durability reads in `Builder`.

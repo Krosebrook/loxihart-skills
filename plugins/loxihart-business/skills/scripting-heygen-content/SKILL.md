@@ -1,6 +1,7 @@
 ---
 name: scripting-heygen-content
-version: "2.0.1"
+metadata:
+  version: "2.0.1"
 description: >
   Generates HeyGen avatar scripts and production prompts for Abstrekkt
   and Loxihart content. Three input modes: topic-first, bullet-first,

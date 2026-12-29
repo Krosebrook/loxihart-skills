@@ -1,6 +1,7 @@
 ---
 name: loxihart-data-analyst
-version: "1.1.0"
+metadata:
+  version: "1.1.0"
 description: >
   Analyze data from Loxihart's operational stack — PostHog product analytics, Supabase
   database queries, n8n workflow logs, domain unlock tracking, and Stripe revenue data.

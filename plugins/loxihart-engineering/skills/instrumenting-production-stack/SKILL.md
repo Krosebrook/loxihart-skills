@@ -1,6 +1,7 @@
 ---
 name: instrumenting-production-stack
-version: "3.0.1"
+metadata:
+  version: "3.0.1"
 description: >
   Sets up observability for the Vercel + Supabase + n8n + Anthropic stack.
   Live operational path runs through PostHog (MCP connected). Datadog is NOT

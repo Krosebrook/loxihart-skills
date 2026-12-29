@@ -13,7 +13,8 @@ description: >
   or uploads a Drive or NLM doc asking for a corrected or improved version.
   FAIL if rebuilt output ships without web search on top 3 gaps. FAIL if
   CLAIMS/GAPS footers omitted. FAIL if [SOURCED]/[GENERATED] tags missing.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 # Correcting AI-Generated Content

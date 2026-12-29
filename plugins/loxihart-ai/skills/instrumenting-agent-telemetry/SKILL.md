@@ -1,6 +1,7 @@
 ---
 name: instrumenting-agent-telemetry
-version: "2.0.0"
+metadata:
+  version: "2.0.0"
 description: >
   Instruments AI agents to produce observable telemetry — what to log at
   each agent step, which metrics signal health vs. degradation, how to wire

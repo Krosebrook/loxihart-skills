@@ -1,6 +1,7 @@
 ---
 name: capturing-meeting-intelligence
-version: "1.1.1"
+metadata:
+  version: "1.1.1"
 description: >
   Connects Otter.ai (transcription), Granola (structured meeting notes), and
   Mem (knowledge storage) into a unified meeting intelligence workflow for

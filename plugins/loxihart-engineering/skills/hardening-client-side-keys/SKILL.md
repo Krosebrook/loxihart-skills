@@ -10,7 +10,8 @@ description: >
   Turnstile gate on an API, harden a single-file HTML tool, stop shipping secrets to the client,
   keys pasted in a browser modal. NOT for rotating a leaked credential (use managing-credential-lifecycle)
   or building a full app from scratch (use kyle-vibe-coding).
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 allowed-tools: Read, Write, Edit, Bash, WebFetch
 ---
 

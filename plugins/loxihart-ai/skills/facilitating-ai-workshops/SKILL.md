@@ -11,7 +11,8 @@ description: >
   mapping, KPI-to-AI mapping, HITL architecture, workshop facilitation, AI
   strategy session, AI discovery exercise, stakeholder AI alignment, or any
   request to help a team figure out where and how to adopt AI.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 <essential_principles>

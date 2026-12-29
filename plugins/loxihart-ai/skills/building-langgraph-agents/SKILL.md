@@ -1,6 +1,7 @@
 ---
 name: building-langgraph-agents
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Builds stateful AI agents using LangGraph — the graph-based state
   machine framework for agents with complex conditional flows, retry

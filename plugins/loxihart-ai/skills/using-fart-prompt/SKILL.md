@@ -1,6 +1,7 @@
 ---
 name: using-fart-prompt
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Breaks creative, writing, planning, and thinking paralysis by generating
   intentionally ugly, messy, half-baked versions of an idea before the

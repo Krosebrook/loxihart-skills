@@ -11,7 +11,8 @@ description: >
   debugging skill activation, or implementing progressive disclosure. Also
   triggers on: how do I write a skill, SKILL.md not working, skill not firing,
   write a SKILL.md, skill authoring guide, or how do skills work.
-version: "2.0.0"
+metadata:
+  version: "2.0.0"
 ---
 
 # Developing Skills — 2026 Authorship Guide

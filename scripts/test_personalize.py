@@ -32,19 +32,29 @@ class Personalization(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / ".claude-plugin").mkdir()
-            for name in ("listed", "draft", "lookalike"):
-                skill = root / "portable/plugins" / name / "skills/demo"
+            for name in ("listed", "trailing", "draft", "lookalike", "bare", "dotted", "doubled", "doubletrail"):
+                skill = root / "portable/plugins" / name / "skills" / f"demo-{name}"
                 skill.mkdir(parents=True)
                 (skill / "SKILL.md").write_text("x", encoding="utf-8")
             (root / ".claude-plugin/marketplace.json").write_text(json.dumps({"plugins": [
                 {"name": "listed", "source": "./portable/plugins/listed"},
+                {"name": "trailing", "source": "./portable/plugins/trailing/"},
                 {"name": "lookalike", "source": "./notportable/plugins/lookalike"},
+                {"name": "bare", "source": "portable/plugins/bare"},
+                {"name": "dotted", "source": "./portable/plugins/./dotted"},
+                {"name": "doubled", "source": "./portable//plugins/doubled"},
+                {"name": "doubletrail", "source": "./portable/plugins/doubletrail//"},
+                {"name": "dot", "source": "./portable/plugins/."},
+                {"name": "dotdot", "source": "./portable/plugins/.."},
+                {"name": "empty", "source": "./portable/plugins/"},
+                {"name": "backslash", "source": "./portable/plugins/back\\slash"},
+                {"name": "nested", "source": "./portable/plugins/draft/extra"},
                 {"name": "remote", "source": {"source": "github", "repo": "example/remote"}},
                 {"name": "nosource"},
             ]}), encoding="utf-8")
             with patch.object(app, "ROOT", root / "portable/plugins"):
-                self.assertEqual(app.released(), {"listed"})
-                self.assertEqual({p.parents[2].name for p in app.skill_catalog().values()}, {"listed"})
+                self.assertEqual(app.released(), {"listed", "trailing"})
+                self.assertEqual({p.parents[2].name for p in app.skill_catalog().values()}, {"listed", "trailing"})
 
     def test_packages(self):
         skills = list(app.ROOT.glob("*/skills/*/SKILL.md"))

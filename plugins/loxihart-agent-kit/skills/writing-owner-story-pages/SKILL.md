@@ -3,7 +3,7 @@ name: writing-owner-story-pages
 description: >
   Turns a small-business owner's true account of how the business started, what it does and who it
   serves into website page copy: home, about, services and contact. Interviews the owner, keeps every
-  claim tied to something the owner said or a document they gave, and hands back drafts for the owner
+  claim tied to something the owner said or a document the owner controls and vouches for, and hands back drafts for the owner
   to approve. Never publishes. Use when the owner says: write my about page, website copy, tell our
   story, homepage text, services page, rewrite my site, our story.
 ---

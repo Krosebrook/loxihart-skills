@@ -57,9 +57,10 @@ def released():
         source = entry.get("source") if isinstance(entry, dict) else None
         if not isinstance(source, str):
             continue  # git or URL sources are never local portable plugins
-        parts = Path(source).parts  # Path drops a leading "./"
-        if len(parts) == 3 and parts[:2] == ("portable", "plugins"):
-            names.add(parts[2])
+        trimmed = source[:-1] if source.endswith("/") and not source.endswith("//") else source
+        raw = trimmed.split("/")
+        if len(raw) == 4 and raw[:3] == [".", "portable", "plugins"] and raw[3] not in ("", ".", "..") and "\\" not in raw[3]:
+            names.add(raw[3])
     return names
 
 

@@ -24,3 +24,13 @@ e9f47bdc7d3b1bcb40885f796ae0c66691f5c1ee:vendor/tonone/team/warden/tests/test-wa
 # Two fake test values in commit 4f33d3a (PR #19), fixed in the next commit by building them from parts.
 4f33d3a0bf2876bd6b7691627caade2bf95e1f08:plugins/loxihart-agent-kit/tests/test_guard_check.py:generic-api-key:214
 4f33d3a0bf2876bd6b7691627caade2bf95e1f08:plugins/loxihart-agent-kit/tests/test_guard_check.py:generic-api-key:217
+
+# Eight dummy test values in tonone v1.23.0, synced byte-for-byte from tonone-ai/tonone@c23332fb in commit da41d7ad.
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/bash_063_curl-h-authorization-token-ghp-abcdefghi.json:curl-auth-header:7
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/bash_063_curl-h-authorization-token-ghp-abcdefghi.json:github-pat:7
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/edit_more_than_five.json:aws-access-token:1
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/write_js_19_const-k-akiaabcdefghijklmnop.json:aws-access-token:8
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/write_js_22_const-t-ghp-abcdefghijklmnopqrstuvwxyz01.json:github-pat:8
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/parity_warden_guard.rs:gcp-api-key:368
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/parity_warden_guard.rs:gitlab-pat:368
+da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/team/apex/tests/test_second_opinion.py:private-key:30

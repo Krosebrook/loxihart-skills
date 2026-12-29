@@ -313,12 +313,23 @@ def mark_case_arms(cmd, depth=0):
     def scrub_pat_keep_subst(s):
         # Like scrub_pat, but $(...) and `...` inside a double-quoted pattern stay as they are,
         # so the code they run is still scanned: "case) $(id)" must not end the arm early.
+        # A case or a comment inside the substitution can hold a ) that is not the one closing it,
+        # so counting would go wrong: keep such a pattern raw, as main does.
+        if re.search(r"(^|[^\w-])(case|esac)([^\w-]|$)|#", s[s.find("$("):]):
+            return s
         out, j, depth, in_bt = [], 0, 0, False
         while j < len(s):
             ch = s[j]
             if ch == "\\" and j + 1 < len(s):
                 out.append(s[j:j + 2])
                 j += 2
+                continue
+            if depth and ch == "'":
+                # Quoted text inside $(...) is data to the count: printf ')' does not close it.
+                k = s.find("'", j + 1)
+                k = len(s) if k < 0 else k + 1
+                out.append(s[j:k])
+                j = k
                 continue
             if in_bt:
                 in_bt = ch != "`"

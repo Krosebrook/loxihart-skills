@@ -57,9 +57,8 @@ def released():
         source = entry.get("source") if isinstance(entry, dict) else None
         if not isinstance(source, str):
             continue  # git or URL sources are never local portable plugins
-        # Only the exact ./portable/plugins/<name> form counts. Check the raw text, because Path
-        # folds "./", "/./" and "//" away and would accept an alias of a draft folder.
-        raw = source.rstrip("/").split("/")  # a trailing slash names the same folder
+        trimmed = source[:-1] if source.endswith("/") and not source.endswith("//") else source
+        raw = trimmed.split("/")
         if len(raw) == 4 and raw[:3] == [".", "portable", "plugins"] and raw[3] not in ("", ".", "..") and "\\" not in raw[3]:
             names.add(raw[3])
     return names

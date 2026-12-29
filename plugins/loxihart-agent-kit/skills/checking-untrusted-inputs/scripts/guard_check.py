@@ -89,7 +89,7 @@ CODE = [
 
 # SEG is "the rest of this command segment", bounded so long hostile input stays linear.
 SEG = r"[^;&|\n]{0,400}"
-PATH_PREFIX = r"[^\s;&|()`]{0,120}(?:\([^\s;&|()`]{0,60}\)[^\s;&|()`]{0,120}){0,3}/"
+PATH_PREFIX = r"[^\s;&|()`]{0,200}(?:\([^\s;&|()`]{0,60}\)[^\s;&|()`]{0,120}){0,3}/"
 
 COMMAND = [
     (r"(^|\s)find\b" + SEG + r"\s-delete\b", "block", "find with delete"),
@@ -136,7 +136,8 @@ SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish"}
 # Shell words that can come before a command in a stage: then curl ..., do (curl ...).
 SHELL_KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "!"}
 SHELL_DASH_C = re.compile(r"^-[A-Za-z]*c[A-Za-z]*$")
-MAX_REWALKS = 16
+SHELL_VALUE_FLAGS = {"-o", "+o", "-O", "+O", "--rcfile", "--init-file"}
+ENV_SPLIT_PREFIX = re.compile(r"^(?:--split-string(?:=|$)|-[A-BD-RT-Za-tv-z0]*S)+")
 
 
 def strip_format_chars(text):
@@ -301,9 +302,12 @@ def mark_case_arms(cmd, depth=0):
     Also recurse into the quoted argument of `shell -c` or `eval` up to bounded depth."""
     out = []
     i, n = 0, len(cmd)
-    case_stack = []  # entries: [state, pat_sub] with state in {"need_in", "pattern", "body"}
+    case_stack = []  # entries: [state, pat_sub, in_bt] with state in {"need_in", "pattern", "body"}
     quoted_code = 0  # 0=none, 1=saw shell, 3=saw shell -c or eval
     at_cmd_start = True
+    last_wrapper = ""
+    expect_wrap_val = False
+    expect_shell_val = False
     word_stop = " \t\r\n;|&()`<>\\'\""
 
     def scrub_pat(s):
@@ -344,7 +348,7 @@ def mark_case_arms(cmd, depth=0):
 
     while i < n:
         c = cmd[i]
-        in_pat = bool(case_stack and case_stack[-1][0] == "pattern" and case_stack[-1][1] == 0)
+        in_pat = bool(case_stack and case_stack[-1][0] == "pattern" and case_stack[-1][1] == 0 and not case_stack[-1][2])
         if c == "'":
             end = cmd.find("'", i + 1)
             if end == -1:
@@ -357,8 +361,14 @@ def mark_case_arms(cmd, depth=0):
                 out.append("'" + mark_case_arms(inner, depth + 1) + "'")
             else:
                 out.append(cmd[i:end + 1])
-            quoted_code = 0
-            at_cmd_start = False
+            if expect_wrap_val:
+                expect_wrap_val = False
+            elif expect_shell_val:
+                expect_shell_val = False
+            else:
+                quoted_code = 0
+                at_cmd_start = False
+                last_wrapper = ""
             i = end + 1
             continue
         if c == '"':
@@ -382,8 +392,14 @@ def mark_case_arms(cmd, depth=0):
                 out.append('"' + mark_case_arms(inner, depth + 1) + '"')
             else:
                 out.append(cmd[i:j + 1])
-            quoted_code = 0
-            at_cmd_start = False
+            if expect_wrap_val:
+                expect_wrap_val = False
+            elif expect_shell_val:
+                expect_shell_val = False
+            else:
+                quoted_code = 0
+                at_cmd_start = False
+                last_wrapper = ""
             i = j + 1
             continue
         if c == "\\" and i + 1 < n:
@@ -393,6 +409,9 @@ def mark_case_arms(cmd, depth=0):
                 out.append(cmd[i:i + 2])
             quoted_code = 0
             at_cmd_start = False
+            last_wrapper = ""
+            expect_wrap_val = False
+            expect_shell_val = False
             i += 2
             continue
         if c in " \t\r":
@@ -404,70 +423,102 @@ def mark_case_arms(cmd, depth=0):
             if not in_pat:
                 at_cmd_start = True
             quoted_code = 0
+            last_wrapper = ""
+            expect_wrap_val = False
+            expect_shell_val = False
             i += 1
             continue
         if case_stack and case_stack[-1][0] == "pattern":
-            if c == "$" and i + 1 < n and cmd[i + 1] == "(":
-                out.append("$(")
-                case_stack[-1][1] += 1
+            if c == "`":
+                case_stack[-1][2] = not case_stack[-1][2]
+                out.append("`")
+                at_cmd_start = case_stack[-1][2]
                 quoted_code = 0
-                at_cmd_start = True
-                i += 2
+                last_wrapper = ""
+                expect_wrap_val = False
+                expect_shell_val = False
+                i += 1
                 continue
-            if c == "(":
-                if case_stack[-1][1] > 0:
-                    out.append("(")
+            if not case_stack[-1][2]:
+                if c == "$" and i + 1 < n and cmd[i + 1] == "(":
+                    out.append("$(")
                     case_stack[-1][1] += 1
-                else:
-                    out.append(" ")
-                quoted_code = 0
-                i += 1
-                continue
-            if c == ")":
-                if case_stack[-1][1] > 0:
-                    out.append(")")
-                    case_stack[-1][1] -= 1
-                    at_cmd_start = False
-                else:
-                    out.append(") ")
-                    case_stack[-1][0] = "body"
+                    quoted_code = 0
                     at_cmd_start = True
-                quoted_code = 0
-                i += 1
-                continue
-            if in_pat and c == "|":
-                out.append("_")
-                quoted_code = 0
-                i += 1
-                continue
-            if in_pat and c in ";&":
-                if depth > 0:
+                    last_wrapper = ""
+                    expect_wrap_val = False
+                    expect_shell_val = False
+                    i += 2
+                    continue
+                if c == "(":
+                    if case_stack[-1][1] > 0:
+                        out.append("(")
+                        case_stack[-1][1] += 1
+                    else:
+                        out.append(" ")
+                    quoted_code = 0
+                    last_wrapper = ""
+                    expect_wrap_val = False
+                    expect_shell_val = False
+                    i += 1
+                    continue
+                if c == ")":
+                    if case_stack[-1][1] > 0:
+                        out.append(")")
+                        case_stack[-1][1] -= 1
+                        at_cmd_start = False
+                    else:
+                        out.append(") ")
+                        case_stack[-1][0] = "body"
+                        at_cmd_start = True
+                    quoted_code = 0
+                    last_wrapper = ""
+                    expect_wrap_val = False
+                    expect_shell_val = False
+                    i += 1
+                    continue
+                if in_pat and c == "|":
                     out.append("_")
                     quoted_code = 0
                     i += 1
                     continue
-                case_stack.pop()
+                if in_pat and c in ";&":
+                    if depth > 0:
+                        out.append("_")
+                        quoted_code = 0
+                        i += 1
+                        continue
+                    case_stack.pop()
         if case_stack and case_stack[-1][0] == "need_in" and c in ";&|":
             case_stack.pop()
         if case_stack and case_stack[-1][0] == "body":
             if cmd.startswith(";;&", i):
                 out.append("; case _ in ")
-                case_stack[-1] = ["pattern", 0]
+                case_stack[-1] = ["pattern", 0, False]
                 at_cmd_start = False
                 quoted_code = 0
+                last_wrapper = ""
+                expect_wrap_val = False
+                expect_shell_val = False
                 i += 3
                 continue
             if cmd.startswith((";&", ";;"), i):
                 out.append("; case _ in ")
-                case_stack[-1] = ["pattern", 0]
+                case_stack[-1] = ["pattern", 0, False]
                 at_cmd_start = False
                 quoted_code = 0
+                last_wrapper = ""
+                expect_wrap_val = False
+                expect_shell_val = False
                 i += 2
                 continue
         if c in word_stop or (c == "$" and i + 1 < n and cmd[i + 1] == "("):
             out.append("$(" if c == "$" else c)
             at_cmd_start = c in ";&|({`$"
             quoted_code = 0
+            last_wrapper = ""
+            expect_wrap_val = False
+            expect_shell_val = False
             i += 2 if c == "$" else 1
             continue
         j = i
@@ -477,36 +528,79 @@ def mark_case_arms(cmd, depth=0):
         out.append(word)
         i = j
         if word == "case" and at_cmd_start:
-            case_stack.append(["need_in", 0])
+            case_stack.append(["need_in", 0, False])
             at_cmd_start = False
             quoted_code = 0
+            last_wrapper = ""
+            expect_wrap_val = False
+            expect_shell_val = False
         elif case_stack and case_stack[-1][0] == "need_in" and word == "in":
-            case_stack[-1] = ["pattern", 0]
+            case_stack[-1] = ["pattern", 0, False]
             at_cmd_start = False
             quoted_code = 0
+            last_wrapper = ""
+            expect_wrap_val = False
+            expect_shell_val = False
         elif case_stack and case_stack[-1][0] in ("pattern", "body") and word == "esac" and (
-            at_cmd_start or case_stack[-1][0] == "pattern"
+            at_cmd_start or in_pat
         ):
             case_stack.pop()
             at_cmd_start = False
             quoted_code = 0
-        elif "=" in word:
-            at_cmd_start = bool(at_cmd_start)
+            last_wrapper = ""
+            expect_wrap_val = False
+            expect_shell_val = False
+        elif expect_wrap_val:
+            expect_wrap_val = False
+            at_cmd_start = True
             quoted_code = 0
-        else:
+        elif expect_shell_val:
+            expect_shell_val = False
+        elif quoted_code == 1:
+            if word == "--":
+                quoted_code = 0
+            elif word in SHELL_VALUE_FLAGS:
+                expect_shell_val = True
+            elif SHELL_DASH_C.match(word):
+                quoted_code = 3
+            elif not word.startswith(("-", "+")):
+                quoted_code = 0
+        elif quoted_code == 3:
+            if word != "--":
+                quoted_code = 0
+        elif at_cmd_start and last_wrapper and word == "--":
+            last_wrapper = ""
+        elif at_cmd_start and last_wrapper and word.startswith("-"):
+            if word in WRAPPER_VALUE_FLAGS.get(last_wrapper, set()):
+                expect_wrap_val = True
+        elif at_cmd_start and "=" in word and (not last_wrapper or last_wrapper in ("env", "sudo", "doas")):
+            quoted_code = 0
+        elif at_cmd_start:
             base = word.split("/")[-1]
             if base == "eval":
                 quoted_code = 3
+                last_wrapper = ""
+                at_cmd_start = False
             elif base in SHELLS:
                 quoted_code = 1
-            elif quoted_code == 1 and word.startswith("-"):
-                if SHELL_DASH_C.match(word):
-                    quoted_code = 3
-            elif quoted_code == 3 and word == "--":
-                pass
-            else:
+                last_wrapper = ""
+                at_cmd_start = False
+            elif base in WRAPPERS:
+                last_wrapper = base
                 quoted_code = 0
-            at_cmd_start = bool(at_cmd_start and (word in SHELL_KEYWORDS or base in WRAPPERS))
+                at_cmd_start = True
+            elif word in SHELL_KEYWORDS:
+                last_wrapper = ""
+                quoted_code = 0
+                at_cmd_start = True
+            else:
+                last_wrapper = ""
+                quoted_code = 0
+                at_cmd_start = False
+        else:
+            last_wrapper = ""
+            quoted_code = 0
+            at_cmd_start = False
     return "".join(out)
 
 
@@ -525,11 +619,10 @@ def normalize_command(cmd):
 
 def unwrap_tokens(tokens, start=0, strip_chars=""):
     """Remove leading wrappers (sudo, env, xargs...), their options and option values, and VAR=value.
-    Walks an index and a bounded pending LIFO stack iteratively so long runs stay linear."""
+    Walks an index and a pending LIFO stack iteratively so long runs stay linear."""
     wrapper_heads = []
     pending = []
     i, n = start, len(tokens)
-    splits = 0
 
     def peek():
         nonlocal i
@@ -539,26 +632,26 @@ def unwrap_tokens(tokens, start=0, strip_chars=""):
                 if not t:
                     pending.pop()
                     continue
-                return t, True
+                return t
             if i < n:
                 t = tokens[i].strip(strip_chars) if strip_chars else tokens[i]
                 if not t:
                     i += 1
                     continue
-                return t, False
-            return None, False
+                return t
+            return None
 
     def pop_tok():
         nonlocal i
         if pending:
             t = pending.pop()
-            return (t.strip(strip_chars) if strip_chars else t), True
+            return t.strip(strip_chars) if strip_chars else t
         t = tokens[i]
         i += 1
-        return (t.strip(strip_chars) if strip_chars else t), False
+        return t.strip(strip_chars) if strip_chars else t
 
     while True:
-        tok, from_pending = peek()
+        tok = peek()
         if tok is None:
             break
         head = tok.split("/")[-1]
@@ -566,40 +659,30 @@ def unwrap_tokens(tokens, start=0, strip_chars=""):
             pop_tok()
             wrapper_heads.append(head)
             value_flags = WRAPPER_VALUE_FLAGS.get(head, set())
-            if not from_pending:
-                splits = 0
             while True:
-                flag, _ = peek()
+                flag = peek()
                 if flag is None or not flag.startswith("-"):
                     break
                 pop_tok()
                 if flag == "--":
                     break
-                if head == "env" and (
-                    flag == "--split-string"
-                    or flag.startswith("--split-string=")
-                    or re.match(r"^-[A-BD-RT-Za-tv-z0]*S", flag)
-                ):
-                    # env -S 'rm -rf /': the value is a command line, so keep parsing env options from it.
-                    # Forms: -S CMD, -SCMD, --split-string CMD, --split-string=CMD.
-                    if flag.startswith("--split-string="):
-                        rest = flag.split("=", 1)[1]
-                    elif flag.startswith("--"):
-                        rest = ""
-                    else:
-                        rest = flag[flag.index("S") + 1:]
-                    if rest and splits < 8:
-                        parts = rest.split()
-                        if parts:
-                            splits += 1
-                            pending.extend(reversed(parts))
-                    continue
+                if head == "env":
+                    split_match = ENV_SPLIT_PREFIX.match(flag)
+                    if split_match:
+                        # env -S 'rm -rf /': the value is a command line, so keep parsing env options from it.
+                        # Forms: -S CMD, -SCMD, --split-string CMD, --split-string=CMD.
+                        # Stripping repeated -S / --split-string= prefixes at once keeps runs linear with no drop cap.
+                        rest = flag[split_match.end():]
+                        if rest:
+                            parts = rest.split()
+                            if parts:
+                                pending.extend(reversed(parts))
+                        continue
                 if flag in value_flags:
-                    nxt, _ = peek()
-                    if nxt is not None:
+                    if peek() is not None:
                         pop_tok()
             if head == "timeout":
-                nxt, _ = peek()
+                nxt = peek()
                 if nxt is not None and re.match(r"^\d", nxt):
                     pop_tok()
         elif re.match(r"^\w+=", tok) or tok.startswith("-"):
@@ -616,6 +699,25 @@ def strip_wrappers(tokens):
     return (extra + tokens[next_index:]) if extra else tokens[next_index:]
 
 
+def shell_c_body_offset(get_tok, limit):
+    """Return the token offset of the command body after `shell [opts] -c`, or None."""
+    k = 1
+    while k < limit:
+        opt = get_tok(k)
+        if not opt:
+            k += 1
+            continue
+        if opt == "--" or not opt.startswith(("-", "+")):
+            return None
+        if SHELL_DASH_C.match(opt):
+            return k + 1
+        if opt in SHELL_VALUE_FLAGS:
+            k += 2
+            continue
+        k += 1
+    return None
+
+
 def stage_scan(stage, arm=False):
     """Return (wrapper_heads, command_heads) for one stage, unwrapping wrappers, case arms,
     shell keywords, and `shell -c` prefixes in linear time."""
@@ -623,7 +725,6 @@ def stage_scan(stage, arm=False):
     wrapper_heads = []
     command_heads = []
     i = 0
-    walks = 0
     arm_ready = arm
     while i < len(words):
         # A case arm's ) is read before the keyword check, so a pattern spelled like a keyword,
@@ -678,43 +779,37 @@ def stage_scan(stage, arm=False):
         head = first_token.strip("(){}").split("/")[-1]
         if head:
             command_heads.append(head)
-        if head in SHELLS and walks < MAX_REWALKS:
-            k = 1
-            c_found = False
-            while True:
-                if k < rem_len:
-                    opt = extra[k].strip("(){}")
-                else:
-                    idx = next_index + (k - rem_len)
-                    if idx >= len(words):
-                        break
-                    opt = words[idx].strip("(){}")
-                if not opt:
-                    k += 1
-                    continue
-                if not opt.startswith("-") or opt == "--":
-                    break
-                if SHELL_DASH_C.match(opt):
-                    c_found = True
-                    k += 1
-                    break
-                k += 1
-            if c_found:
-                walks += 1
+        if head in SHELLS:
+            limit = rem_len + (len(words) - next_index)
+            body_k = shell_c_body_offset(
+                lambda k: (extra[k] if k < rem_len else words[next_index + (k - rem_len)]).strip("(){}"),
+                limit,
+            )
+            if body_k is not None:
                 arm_ready = False
-                if k < rem_len:
-                    words = extra[k:] + words[next_index:]
-                    i = 0
+                if body_k < rem_len:
+                    tail = extra[body_k:]
+                    pos = next_index - len(tail)
+                    if pos > i:
+                        words[pos:next_index] = tail
+                        i = pos
+                    else:
+                        words = tail + words[next_index:]
+                        i = 0
                 else:
-                    i = next_index + (k - rem_len)
+                    i = next_index + (body_k - rem_len)
                 continue
-        if unwrapped and walks < MAX_REWALKS and (
+        if unwrapped and (
             head == "case" or head in SHELL_KEYWORDS or ")" in first_token.lstrip("(")
         ):
-            walks += 1
             if extra:
-                words = extra + words[next_index:]
-                i = 0
+                pos = next_index - len(extra)
+                if pos > i:
+                    words[pos:next_index] = extra
+                    i = pos
+                else:
+                    words = extra + words[next_index:]
+                    i = 0
             else:
                 i = next_index
             continue
@@ -722,30 +817,53 @@ def stage_scan(stage, arm=False):
     return wrapper_heads, command_heads
 
 
-def recursive_force_rm(cmd, depth=0):
+def recursive_force_rm(cmd):
     for segment in re.split(r"[;&|\n()`]+", cmd):
-        tokens = strip_wrappers(segment.split())
-        if not tokens:
-            continue
-        head = tokens[0].split("/")[-1]
-        if head in SHELLS and depth < 3:
-            # bash -c '<command>': quotes are already gone, so check what follows -c as its own command.
-            c_at = next((i for i, t in enumerate(tokens[1:], 1) if SHELL_DASH_C.match(t)), None)
-            if c_at is not None:
-                hit = recursive_force_rm(" ".join(tokens[c_at + 1:]), depth + 1)
-                if hit:
-                    return hit
-            continue
-        if head != "rm":
-            continue
-        flags = "".join(t[1:] for t in tokens[1:] if re.match(r"^-[A-Za-z]+$", t))
-        longs = {t for t in tokens[1:] if t.startswith("--")}
-        recursive = "r" in flags or "R" in flags or "--recursive" in longs
-        force = "f" in flags or "--force" in longs
-        if recursive and force:
-            return " ".join(tokens)[:80]
-        if recursive and any(t in ("/", "/*", "~", "~/", "$HOME", "*", ".") for t in tokens[1:]):
-            return " ".join(tokens)[:80]
+        words = segment.split()
+        i = 0
+        while i < len(words):
+            _, next_index, extra = unwrap_tokens(words, start=i)
+            rem_len = len(extra) if extra else 0
+            if extra:
+                first_token = extra[0]
+            elif next_index < len(words):
+                first_token = words[next_index]
+            else:
+                break
+            head = first_token.split("/")[-1]
+            if head in SHELLS:
+                # bash -c '<command>': quotes are already gone, so check what follows -c as its own command.
+                limit = rem_len + (len(words) - next_index)
+                body_k = shell_c_body_offset(
+                    lambda k: extra[k] if k < rem_len else words[next_index + (k - rem_len)],
+                    limit,
+                )
+                if body_k is None:
+                    break
+                if body_k < rem_len:
+                    tail = extra[body_k:]
+                    pos = next_index - len(tail)
+                    if pos > i:
+                        words[pos:next_index] = tail
+                        i = pos
+                    else:
+                        words = tail + words[next_index:]
+                        i = 0
+                else:
+                    i = next_index + (body_k - rem_len)
+                continue
+            if head != "rm":
+                break
+            tail_tokens = (extra[1:] + words[next_index:]) if extra else words[next_index + 1:]
+            flags = "".join(t[1:] for t in tail_tokens if re.match(r"^-[A-Za-z]+$", t))
+            longs = {t for t in tail_tokens if t.startswith("--")}
+            recursive = "r" in flags or "R" in flags or "--recursive" in longs
+            force = "f" in flags or "--force" in longs
+            if recursive and force:
+                return " ".join([first_token] + tail_tokens)[:80]
+            if recursive and any(t in ("/", "/*", "~", "~/", "$HOME", "*", ".") for t in tail_tokens):
+                return " ".join([first_token] + tail_tokens)[:80]
+            break
     return None
 
 

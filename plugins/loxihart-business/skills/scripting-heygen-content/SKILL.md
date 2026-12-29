@@ -1,6 +1,7 @@
 ---
 name: scripting-heygen-content
-version: "2.0.1"
+metadata:
+  version: "2.0.1"
 description: >
   Generates HeyGen avatar scripts and production prompts for Abstrekkt
   and Loxihart content. Three input modes: topic-first, bullet-first,
@@ -41,7 +42,7 @@ Duration specified?
 
 CTA destination specified?
 ├── Yes → pull from CTA Library → references/production-prompt.md
-└── No  → default: "Find me at FlashFusion.co"
+└── No  → default: "Find me at loxihart.com"
 ```
 
 ---
@@ -153,7 +154,7 @@ time, while managing a team of forty.
 people think it can do — that's the work I do now.</emphasis>
 I help teams cross that gap without needing a technical hire.
 <break time="0.5s" />
-Find me at FlashFusion.co.
+Find me at loxihart.com.
 
 PRODUCTION PROMPTS
 ──────────────────
@@ -181,7 +182,7 @@ CREDIT ESTIMATE (HeyGen Creator Plan)
 
 ASSUMPTIONS
 - Duration: 60s (user specified)
-- CTA: FlashFusion.co default (no destination specified)
+- CTA: loxihart.com default (no destination specified)
 - Audience: Both domain expert and curious learner
 - Look: Smart-Casual (origin story register)
 ```

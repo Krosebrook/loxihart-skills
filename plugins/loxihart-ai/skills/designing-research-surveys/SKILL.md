@@ -1,6 +1,7 @@
 ---
 name: designing-research-surveys
-version: "1.0.1"
+metadata:
+  version: "1.0.1"
 description: >
   Designs, deploys, and analyzes surveys for four recurring Loxihart and INT use cases: AI adoption measurement (INT), post-engagement client feedback (Loxihart), workshop and training feedback (both), and audience/content research (Loxihart newsletter). Pulls pre-built question templates for each use case, guides SurveyMonkey setup and distribution, and produces a one-page analysis summary from responses.
 
@@ -68,9 +69,9 @@ If unclear, ask one question: "Is this for measuring AI adoption at INT, getting
 - Communication rating (1–5)
 - Value-for-cost rating (1–5)
 
-**Analysis step:** After each engagement, add the scores to a running log in Notion (`FlashFusion/Clients/Feedback Log`). At quarterly review, calculate rolling NPS and identify any rating below 3 for follow-up.
+**Analysis step:** After each engagement, add the scores to a running log in Notion (`Loxihart/Clients/Feedback Log`). At quarterly review, calculate rolling NPS and identify any rating below 3 for follow-up.
 
-**Quote extraction:** Scan open-ended responses for specific, quotable answers to "What was most valuable?" — these go directly into case study drafts and proposal testimonials. Store the best ones in `FlashFusion/Content/Testimonials`.
+**Quote extraction:** Scan open-ended responses for specific, quotable answers to "What was most valuable?" — these go directly into case study drafts and proposal testimonials. Store the best ones in `Loxihart/Content/Testimonials`.
 
 ---
 
@@ -114,7 +115,7 @@ If unclear, ask one question: "Is this for measuring AI adoption at INT, getting
 - Format preference (deep dives vs. quick hits vs. tools vs. case studies)
 - Audience composition (role distribution — tells you if your readership is drifting from your target)
 
-**Analysis step:** After closing, run `searchfit-seo:keyword-clustering` on verbatim answers to the "biggest challenge with AI" open question. The clusters become content brief seeds — the exact language your audience uses is the language your content should use. Store the NPS and topic distribution in `FlashFusion/Content/Audience Research/{{YYYY-Q}}.md`.
+**Analysis step:** After closing, run `searchfit-seo:keyword-clustering` on verbatim answers to the "biggest challenge with AI" open question. The clusters become content brief seeds — the exact language your audience uses is the language your content should use. Store the NPS and topic distribution in `Loxihart/Content/Audience Research/{{YYYY-Q}}.md`.
 
 ---
 

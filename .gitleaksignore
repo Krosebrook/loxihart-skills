@@ -34,3 +34,13 @@ da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/fi
 da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/parity_warden_guard.rs:gcp-api-key:368
 da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/rust/tonone-hook/tests/parity_warden_guard.rs:gitlab-pat:368
 da41d7ad3be717c3e11306928ed8d7baee999c51:vendor/tonone/team/apex/tests/test_second_opinion.py:private-key:30
+
+# The same eight dummy test values, at the commit where PR 26 was squash-merged into main (c216808). The da41d7ad lines above match the branch commit only.
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/bash_063_curl-h-authorization-token-ghp-abcdefghi.json:curl-auth-header:7
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/bash_063_curl-h-authorization-token-ghp-abcdefghi.json:github-pat:7
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/edit_more_than_five.json:aws-access-token:1
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/write_js_19_const-k-akiaabcdefghijklmnop.json:aws-access-token:8
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/fixtures/warden_guard/write_js_22_const-t-ghp-abcdefghijklmnopqrstuvwxyz01.json:github-pat:8
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/parity_warden_guard.rs:gcp-api-key:368
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/rust/tonone-hook/tests/parity_warden_guard.rs:gitlab-pat:368
+c21680865a6aa230a96c852891e8c7c32c9d5324:vendor/tonone/team/apex/tests/test_second_opinion.py:private-key:30

@@ -2,6 +2,13 @@
 
 [![Validate](https://github.com/Krosebrook/loxihart-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Krosebrook/loxihart-skills/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-026BD2)](LICENSE)
 
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg">
+  <img alt="Loxihart Toolchest architecture diagram" src="assets/architecture-dark.svg" width="100%">
+</picture>
+
 > **Not a developer? Using Claude in your browser or desktop app?** Most packs in this repository are built for operators and engineers. For beginner-friendly, 1-click `.zip` downloads (including `using-fart-prompt.zip`), start with the [7-Day Claude Duet Quick-Start](https://krosebrook.github.io/duet.html) or open the [GUI guide](access/GUI.md).
 
 ## Choose your interface

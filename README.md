@@ -37,12 +37,16 @@ If you use Claude in your browser or desktop app and want simpler everyday start
 
 Run `python3 scripts/personalize.py` (Python 3.10+) to list skill IDs and export a tailored single-skill ZIP after confirmation (no network upload or auto-install).
 
+Documentation: [GUI guide](access/GUI.md) · [CLI guide](access/CLI.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Notice](NOTICE.md)
+
 ### Claude Code marketplace install
 
-```
+```text
 /plugin marketplace add Krosebrook/loxihart-skills
 /plugin install loxihart-ops@loxihart-skills
 ```
+
+`.claude-plugin/marketplace.json` installs the GUI-safe portable mirrors under `portable/plugins/*` (`2.0.0-rc.1` across the five general-availability domain packs and `0.1.0-draft` for `loxihart-agent-kit`), paired 1-for-1 with the full authoring manifests under `plugins/*`.
 
 | Plugin | Skills | Description |
 |---|---|---|

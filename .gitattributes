@@ -1,0 +1,4 @@
+# Keep GitHub Linguist focused on executable code rather than vendored Gherkin specs and HTML fixtures
+*.feature linguist-detectable=false
+*.html linguist-documentation
+*.htm linguist-documentation

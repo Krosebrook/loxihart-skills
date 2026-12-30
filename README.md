@@ -1,6 +1,8 @@
 # Loxihart Toolchest · Skill Foundry
 
-> **Not a developer? Using Claude in your browser or desktop app?** Most packs in this repository are built for operators, designers, and engineers. For beginner-friendly, 1-click `.zip` downloads (including `using-fart-prompt.zip`), start with the [7-Day Claude Duet Quick-Start](https://krosebrook.github.io/duet.html) or open the [GUI guide](access/GUI.md).
+[![Validate](https://github.com/Krosebrook/loxihart-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Krosebrook/loxihart-skills/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-026BD2)](LICENSE)
+
+> **Not a developer? Using Claude in your browser or desktop app?** Most packs in this repository are built for operators and engineers. For beginner-friendly, 1-click `.zip` downloads (including `using-fart-prompt.zip`), start with the [7-Day Claude Duet Quick-Start](https://krosebrook.github.io/duet.html) or open the [GUI guide](access/GUI.md).
 
 ## Choose your interface
 
@@ -21,8 +23,8 @@ The six first-party marketplace installs now use portable/plugins. These 105 com
 
 Try "Set this up for my workflow" with a specific task. Answer only what matters, say "skip" for a generic draft, or "reset setup" to start over. Answers stay in the task instructions. Host chat retention still applies. No automatic account sync or profile storage.
 
-> **Loxihart Suite:** `Loxihart Toolchest` (`loxihart-toolchest`) · **Architectural Role:** Skill Foundry · **Lexicon:** *Toolchest*
-> **Purpose:** Claude Code plugin marketplace housing 105 Loxihart ops, AI, engineering, design, business and agent-kit skills.
+> Loxihart Suite: `Loxihart Toolchest` (`loxihart-toolchest`) · Architectural Role: Skill Foundry · Lexicon: *Toolchest*
+> Purpose: Claude Code plugin marketplace housing 105 Loxihart ops, AI, engineering, design, business and agent-kit skills.
 
 Claude Code marketplace of Loxihart skills, grouped by domain: 6 plugins plus vendored tonone.
 
@@ -44,121 +46,121 @@ Claude Code marketplace of Loxihart skills, grouped by domain: 6 plugins plus ve
 ## Skills
 
 ### loxihart-agent-kit
-- checking-untrusted-inputs
-- governing-swarm-dispatch
-- logging-field-touches
-- reviewing-skill-performance
-- running-incident-playbooks
-- writing-owner-story-pages
+- `checking-untrusted-inputs`
+- `governing-swarm-dispatch`
+- `logging-field-touches`
+- `reviewing-skill-performance`
+- `running-incident-playbooks`
+- `writing-owner-story-pages`
 
 ### loxihart-ai
-- ai-agents-workflow
-- ai-solution-architecture
-- applying-adversarial-review
-- auditing-agent-security
-- auditing-cross-lane-routine-artifacts
-- avoiding-ai-slop
-- briefing-loxihart-leadership
-- building-langgraph-agents
-- capturing-meeting-intelligence
-- coaching-colleagues-on-ai
-- correcting-ai-generated-content
-- create-meta-prompts
-- create-subagents
-- deep-research-lcot
-- designing-hitl-workflows
-- designing-research-surveys
-- developing-skills
-- enabling-ai-solutions
-- enforcing-output-formats
-- evaluating-ai-agents
-- facilitating-ai-workshops
-- loxihart-agent-stack-v199
-- generating-audience-tier-reports
-- instrumenting-agent-telemetry
-- loxihart-ai-enablement-pm
-- loxihart-data-analyst
-- managing-agent-context
-- orchestrating-ai-agents
-- packaging-skills
-- producing-ai-newsletter
-- reminding-skill-usage
-- roi-calculator-building
-- running-drive-automation
-- scoping-ai-engagements
-- task-decomposition
-- use-case-discovery
-- using-fart-prompt
+- `ai-agents-workflow`
+- `ai-solution-architecture`
+- `applying-adversarial-review`
+- `auditing-agent-security`
+- `auditing-cross-lane-routine-artifacts`
+- `avoiding-ai-slop`
+- `briefing-loxihart-leadership`
+- `building-langgraph-agents`
+- `capturing-meeting-intelligence`
+- `coaching-colleagues-on-ai`
+- `correcting-ai-generated-content`
+- `create-meta-prompts`
+- `create-subagents`
+- `deep-research-lcot`
+- `designing-hitl-workflows`
+- `designing-research-surveys`
+- `developing-skills`
+- `enabling-ai-solutions`
+- `enforcing-output-formats`
+- `evaluating-ai-agents`
+- `facilitating-ai-workshops`
+- `loxihart-agent-stack-v199`
+- `generating-audience-tier-reports`
+- `instrumenting-agent-telemetry`
+- `loxihart-ai-enablement-pm`
+- `loxihart-data-analyst`
+- `managing-agent-context`
+- `orchestrating-ai-agents`
+- `packaging-skills`
+- `producing-ai-newsletter`
+- `reminding-skill-usage`
+- `roi-calculator-building`
+- `running-drive-automation`
+- `scoping-ai-engagements`
+- `task-decomposition`
+- `use-case-discovery`
+- `using-fart-prompt`
 
 ### loxihart-business
-- drafting-multi-format-content
-- generating-social-posts
-- launching-digital-products
-- managing-community-presence
-- managing-loxihart-contracts
-- managing-loxihart-finances
-- managing-loxihart-pipeline
-- operating-loxihart-marketing-crew
-- operating-shopify-store
-- producing-video-content
-- publishing-optimized-content
-- researching-content-opportunities
-- scripting-heygen-content
-- shipping-branded-essay-series
+- `drafting-multi-format-content`
+- `generating-social-posts`
+- `launching-digital-products`
+- `managing-community-presence`
+- `managing-loxihart-contracts`
+- `managing-loxihart-finances`
+- `managing-loxihart-pipeline`
+- `operating-loxihart-marketing-crew`
+- `operating-shopify-store`
+- `producing-video-content`
+- `publishing-optimized-content`
+- `researching-content-opportunities`
+- `scripting-heygen-content`
+- `shipping-branded-essay-series`
 
 ### loxihart-design
-- advanced-ux-patterns
-- auditing-cross-app-experiences
-- advanced-visual-design
-- applying-web-design-standards
-- building-loxihart-live-artifacts
-- building-parallax-scroll-effects
-- compiling-brand-design-systems
-- design-system-builder
-- designing-abstrekkt-systems
-- elite-ui-design
-- executing-branded-frontends
-- frontend-design
-- managing-design-briefs
-- producing-graphics
-- professional-web-design
-- prototyping-testing
-- purging-icon-slop
-- shipping-cowork-live-artifacts
-- ui-component-library
+- `advanced-ux-patterns`
+- `auditing-cross-app-experiences`
+- `advanced-visual-design`
+- `applying-web-design-standards`
+- `building-loxihart-live-artifacts`
+- `building-parallax-scroll-effects`
+- `compiling-brand-design-systems`
+- `design-system-builder`
+- `designing-abstrekkt-systems`
+- `elite-ui-design`
+- `executing-branded-frontends`
+- `frontend-design`
+- `managing-design-briefs`
+- `producing-graphics`
+- `professional-web-design`
+- `prototyping-testing`
+- `purging-icon-slop`
+- `shipping-cowork-live-artifacts`
+- `ui-component-library`
 
 ### loxihart-engineering
-- administering-supabase
-- auditing-logic
-- code-auditor
-- code-transfer
-- debug-like-expert
-- engineering-patterns
-- engineering-staff-workflows
-- fixing-tests
-- generating-build-specs
-- governing-stack-costs
-- hardening-client-side-keys
-- implementing-review-feedback
-- instrumenting-production-stack
-- kyle-vibe-coding
-- managing-credential-lifecycle
-- operating-n8n-production
-- organizing-projects
-- project-bootstrapper
-- refactoring-code
-- sparc-methodology-coach
-- workflow-automation
-- writing-shell-scripts
+- `administering-supabase`
+- `auditing-logic`
+- `code-auditor`
+- `code-transfer`
+- `debug-like-expert`
+- `engineering-patterns`
+- `engineering-staff-workflows`
+- `fixing-tests`
+- `generating-build-specs`
+- `governing-stack-costs`
+- `hardening-client-side-keys`
+- `implementing-review-feedback`
+- `instrumenting-production-stack`
+- `kyle-vibe-coding`
+- `managing-credential-lifecycle`
+- `operating-n8n-production`
+- `organizing-projects`
+- `project-bootstrapper`
+- `refactoring-code`
+- `sparc-methodology-coach`
+- `workflow-automation`
+- `writing-shell-scripts`
 
 ### loxihart-ops
-- building-kb-pipelines
-- generating-kb-articles
-- imaging-loxihart-endpoints
-- kb-screenshot-automator
-- operating-loxihart-service-desk
-- unifying-service-desk
-- writing-workflow-tutorials
+- `building-kb-pipelines`
+- `generating-kb-articles`
+- `imaging-loxihart-endpoints`
+- `kb-screenshot-automator`
+- `operating-loxihart-service-desk`
+- `unifying-service-desk`
+- `writing-workflow-tutorials`
 
 ## Placeholders
 

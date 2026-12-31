@@ -20,7 +20,7 @@ In the first five minutes, find out what is broken, since when, who is affected 
 Read-only checks by case:
 - Site down: does the address still point to the right server, does the secure connection work, the host's status page, any site update in the last day.
 - Mail not arriving: the domain's mail records, the provider's status page, one test account's spam folder.
-- Card payments failing: the processor's status page, recent decline reasons, an expired connection key.
+- Card payments failing: the processor's status page, recent decline reasons, an expired processor credential.
 - Locked drive or app: provider status, the admin audit log, license or billing state.
 - Suspected compromised account: sign-in log, forwarding rules, new app grants.
 - Automation behaving wrongly: run history, last change, cost so far, what it sent or changed.

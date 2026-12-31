@@ -3,7 +3,6 @@ name: edge-route
 description: Design an edge routing and geo-distribution strategy — latency routing, failover, and edge logic. Use when asked to "geo-route our traffic", "reduce global latency", or "design edge failover".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, edge-computing, cdn, route]

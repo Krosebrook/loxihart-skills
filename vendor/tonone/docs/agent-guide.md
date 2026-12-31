@@ -202,7 +202,7 @@ Hard constraints that prevent bad output:
      "description": "...",
      "version": "0.1.0",
      "source": "./team/<agent>",
-     "author": { "name": "tonone-ai", "url": "https://tonone.ai" },
+     "author": { "name": "loxihart-tonone", "url": "" },
      "category": "<domain>",
      "tags": ["relevant", "tags"]
    }

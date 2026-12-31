@@ -3,7 +3,6 @@ name: dock-recon
 description: Read-only audit of workplace — utilization, cost per seat, equipment inventory, safety compliance, remote stipend coverage. Use when asked to "audit our office usage", "check workplace safety compliance", "review our remote work setup".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, workplace]

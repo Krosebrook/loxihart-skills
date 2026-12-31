@@ -3,7 +3,6 @@ name: staff-brief
 description: Prepare a board or leadership packet — ask-first structure, pre-read, risks, decision slate, rehearsal Q&A. Use when asked to "prep the board meeting", "build the leadership offsite packet", "draft the board pre-read".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, board-prep]

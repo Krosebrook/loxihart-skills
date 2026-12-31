@@ -3,7 +3,6 @@ name: quota-recon
 description: Read-only audit of the CRM and forecast process — data quality, stage integrity, forecast accuracy. Use when asked to "audit our CRM", "why is our forecast off", or "check pipeline hygiene".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, revops]

@@ -3,7 +3,6 @@ name: reach-recon
 description: Read-only audit of paid acquisition and demand gen — channels, spend, CAC, tracking integrity, creative health. Use when asked to "audit our paid campaigns", "why is our CAC rising", "review our demand gen programs".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, paid-acquisition]

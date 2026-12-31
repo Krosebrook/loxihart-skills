@@ -3,7 +3,6 @@ name: visa-recon
 description: Read-only audit of where employees and contractors work, how they are engaged, visa status, and cross-border tax risk. Use when asked to "audit our global workforce", "where do our remote people live", or "check our visa and PE exposure".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, global-mobility]

@@ -3,7 +3,6 @@ name: reply-macros
 description: Build the support macro library and tone guide — structure, response templates, de-escalation scripts, multilingual rules, governance. Use when asked to "write support macros", "create a tone guide for support", or "write de-escalation scripts".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, macros, tone-guide]

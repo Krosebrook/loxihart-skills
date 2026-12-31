@@ -3,7 +3,6 @@ name: remit-onboard
 description: Design vendor onboarding and master data controls — intake form, tax documents, bank verification, risk tiering, approval matrix, offboarding. Use when asked to "onboard a new vendor", "build a vendor intake process", or "set up an approval matrix".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, vendor-onboarding]

@@ -1,7 +1,7 @@
 # tonone-mcp
 
 MCP server that answers one question for an AI agent: _which tonone specialist should handle this task?_
-It serves the catalog of [tonone](https://github.com/tonone-ai/tonone) — 140 agents across 15 teams and 573 skills — read-only, no network, no credentials.
+It serves the catalog of tonone — 140 agents across 15 teams and 573 skills — read-only, no network, no credentials.
 
 ## Tools
 
@@ -19,7 +19,7 @@ claude mcp add tonone -- npx -y tonone-mcp
 
 Any MCP client works the same way: command `npx`, args `["-y", "tonone-mcp"]`. That includes Copilot CLI and Grok Build.
 
-This server only describes the catalog. To run the agents, install the plugin: `/plugin marketplace add tonone-ai/tonone`.
+This server only describes the catalog. To run the agents, install the plugin: `/plugin marketplace add Krosebrook/loxihart-skills`.
 
 ## Develop
 

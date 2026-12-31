@@ -8,7 +8,7 @@
 [ROOT_ONLY]
 # "Root-only" = the skill's job is the full `tonone` root plugin itself, so it has
 # no meaning inside a bundle, which is an already-scoped fixed subset.
-#  - apex-profile writes `enabledPlugins` to choose which <agent>@tonone-ai
+#  - apex-profile writes `enabledPlugins` to choose which <agent>@loxihart-tonone
 #    plugins stay on instead of the full roster; it needs lib/signals
 #    (project-shape.js), which no bundle ships. apex-stats and tonone-onboard
 #    are its roster-level siblings (usage stats before pruning, install tour).
@@ -264,7 +264,6 @@ onboard-recon
 patch-plan
 patch-recon
 patch-triage
-pave-contribute
 pave-lsp
 perk-benefits
 perk-payroll

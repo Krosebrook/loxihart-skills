@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Full tonone team \u2014 all 31 agents (Engineering + Product + Operations) with all 177 skills",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "agents",

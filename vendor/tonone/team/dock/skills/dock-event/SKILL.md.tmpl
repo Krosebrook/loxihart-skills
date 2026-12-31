@@ -3,7 +3,6 @@ name: dock-event
 description: Run event logistics — budget, venue, travel, run-of-show, safety plan, accessibility, and post-event metrics. Use when asked to "plan the company offsite", "organize an event", "build a run of show".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, events]

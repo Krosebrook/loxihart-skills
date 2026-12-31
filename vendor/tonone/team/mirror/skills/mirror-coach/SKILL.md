@@ -3,7 +3,6 @@ name: mirror-coach
 description: Build agent coaching plans from QA review data — focus areas, practice, targets, check-ins. Use when asked to "coach this agent", "write a coaching plan", or "help our new support hire improve".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, coaching, quality]

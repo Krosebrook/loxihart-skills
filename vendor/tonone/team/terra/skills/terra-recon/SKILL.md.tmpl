@@ -3,7 +3,6 @@ name: terra-recon
 description: Audit existing Terraform code — find state issues, security gaps, and module quality problems. Use when asked to "audit our Terraform", "find state management issues", or "check IaC security gaps".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, terraform, iac, recon]

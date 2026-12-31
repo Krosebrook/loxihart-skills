@@ -3,7 +3,6 @@ name: shift-staff
 description: Build the support staffing and schedule model — Erlang requirements, shrinkage, shift patterns, hiring and BPO options. Use when asked to "how many support agents do we need", "build a staffing model", or "should we outsource support".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, staffing, scheduling]

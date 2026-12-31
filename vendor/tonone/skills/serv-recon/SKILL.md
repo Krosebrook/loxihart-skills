@@ -3,7 +3,6 @@ name: serv-recon
 description: Audit existing serverless functions — find misconfigurations, cold start issues, and cost inefficiencies. Use when asked to "audit our serverless functions", "find function misconfigurations", or "check serverless cost issues".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, reliability, recon]

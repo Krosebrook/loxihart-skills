@@ -3,7 +3,6 @@ name: shift-forecast
 description: Forecast support ticket and contact volume by channel and interval with drivers and error bands. Use when asked to "forecast ticket volume", "predict support load", or "plan for the launch spike".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, forecasting, workforce]

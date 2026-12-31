@@ -3,7 +3,6 @@ name: sast-fix
 description: Analyze and fix a SAST finding — root cause, exploitability, and secure code alternative. Use when asked to "fix this SAST finding", "is this vulnerability exploitable", or "what is the secure alternative to this code".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.5.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [security, appsec, fix]

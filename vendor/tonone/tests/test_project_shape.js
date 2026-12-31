@@ -169,10 +169,10 @@ test("the first install command installs exactly the roster", async () => {
   const named = commands[0]
     .replace("claude plugin install ", "")
     .split(" ")
-    .map((token) => token.replace("@tonone-ai", ""));
+    .map((token) => token.replace("@loxihart-tonone", ""));
   assert.deepEqual(named, shape.agentsFor(rec.roster));
   assert.equal(named[0], "apex");
-  assert.equal(commands[1], "claude plugin install design-team@tonone-ai");
+  assert.equal(commands[1], "claude plugin install design-team@loxihart-tonone");
 });
 
 test("every roster's exact command covers its agents, bundles come after", () => {
@@ -180,7 +180,7 @@ test("every roster's exact command covers its agents, bundles come after", () =>
     const commands = shape.installCommands(roster);
     for (const agent of shape.agentsFor(roster)) {
       assert.ok(
-        commands[0].includes(agent + "@tonone-ai"),
+        commands[0].includes(agent + "@loxihart-tonone"),
         `roster ${roster.id} omits ${agent} from its exact install command`,
       );
     }
@@ -188,7 +188,7 @@ test("every roster's exact command covers its agents, bundles come after", () =>
       assert.ok(
         commands
           .slice(1)
-          .includes("claude plugin install " + bundle + "@tonone-ai"),
+          .includes("claude plugin install " + bundle + "@loxihart-tonone"),
         `roster ${roster.id} lost bundle ${bundle}`,
       );
     }

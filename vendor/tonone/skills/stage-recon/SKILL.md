@@ -3,7 +3,6 @@ name: stage-recon
 description: Read-only audit of the events and field marketing portfolio — spend, pipeline, follow-up speed and portfolio mix. Use when asked to "audit our events", "which conferences are worth it", "review our event spend".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, events]

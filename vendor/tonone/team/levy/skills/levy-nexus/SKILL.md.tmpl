@@ -3,7 +3,6 @@ name: levy-nexus
 description: Nexus and indirect tax build — exposure by jurisdiction, product taxability, registration sequencing, tax engine setup, voluntary disclosure path. Use when asked to "set up sales tax", "build a nexus plan", or "handle VAT for our SaaS".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, sales-tax]

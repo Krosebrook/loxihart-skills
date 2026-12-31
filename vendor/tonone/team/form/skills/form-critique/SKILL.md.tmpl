@@ -4,7 +4,6 @@ description: |
   Expert 5-dimension design critique, scored 0-10 with a punch list. Use when asked to "critique this design", "expert review", "score my design", "design feedback", or "review this UI". Unlike /form-audit (technical consistency QA), this judges craft. Isolated reviewer plus detector evidence. "as a report" for HTML.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.3.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, critique]

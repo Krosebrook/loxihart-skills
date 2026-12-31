@@ -3,7 +3,6 @@ name: mirror-scorecard
 description: Design the support QA scorecard and ticket review sampling plan — weights, auto-fail rules, calibration protocol. Use when asked to "build a QA scorecard", "design ticket reviews", or "set up calibration for support quality".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, quality, scorecard]

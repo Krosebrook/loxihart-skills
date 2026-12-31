@@ -3,7 +3,6 @@ name: lumen-metrics
 description: Metrics architecture — North Star, input metrics tree, instrumentation spec, action triggers, counter-metrics for a product. Use when asked to "design a metrics framework", "what should we measure", "define our KPIs", "metrics strategy", or "what do we track".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, analytics, metrics]

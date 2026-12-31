@@ -6,7 +6,6 @@ description: |
   practices", "Vue component patterns", "Next.js performance"
 allowed-tools: Read, Bash, Glob, Grep
 version: 0.6.6
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, frontend, stack]

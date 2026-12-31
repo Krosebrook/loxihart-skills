@@ -3,7 +3,6 @@ name: pitch-copy
 description: 'Write landing page and marketing copy: hero, problem/solution blocks, proof points, CTAs. Use when asked to "write landing page copy", "write the homepage", "marketing copy for this feature", "product page copy", or "write the hero section".'
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, marketing, copy]

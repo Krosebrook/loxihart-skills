@@ -3,7 +3,6 @@ name: helm-recon
 description: Product landscape reconnaissance — survey existing briefs, research, strategy, and team output before writing briefs or dispatching specialists. Use when asked to "understand the product state", "what briefs exist", or "orient me on this product".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, strategy, recon]

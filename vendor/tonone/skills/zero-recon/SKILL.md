@@ -3,7 +3,6 @@ name: zero-recon
 description: Survey existing network and identity controls for zero trust readiness. Use when asked "are we ready for zero trust", "survey our identity controls", or "assess our network segmentation".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.5.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [security, zero-trust, recon]

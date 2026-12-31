@@ -3,7 +3,6 @@ name: kit-lifecycle
 description: Design joiner-mover-leaver automation — HRIS to IdP to SaaS, device kits, day-one SLA, offboarding runbook. Use when asked to "automate onboarding and offboarding", "design joiner mover leaver", "set up day-one laptop and accounts".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, provisioning]

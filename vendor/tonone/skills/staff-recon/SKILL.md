@@ -3,7 +3,6 @@ name: staff-recon
 description: Read-only audit of executive operating rhythm — calendar load, decision hygiene, open loops, follow-through rate. Use when asked to "audit our exec cadence", "how healthy are our leadership meetings", "find our open loops".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, chief-of-staff]

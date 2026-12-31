@@ -3,7 +3,6 @@ name: stack-route
 description: Design lead scoring, routing rules and lifecycle stage definitions with SLAs and closed-won validation. Use when asked to "design our lead scoring", "set up lead routing", "define MQL and SQL".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, lead-routing]

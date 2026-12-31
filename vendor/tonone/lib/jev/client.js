@@ -347,7 +347,7 @@ async function callProvider(provider, payload, opts) {
   const retries = opts.retries;
   const headers = { Authorization: "Bearer " + provider.key };
   if (provider.name === "openrouter") {
-    headers["HTTP-Referer"] = "https://github.com/tonone-ai/tonone";
+    headers["HTTP-Referer"] = "https://github.com/Krosebrook/loxihart-skills";
     headers["X-Title"] = "tonone";
   }
 

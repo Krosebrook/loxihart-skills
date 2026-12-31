@@ -3,7 +3,6 @@ name: buzz-devrel
 description: Developer relations playbook — community platform, contributor tiers, ambassador criteria, event strategy, success metrics. Use when asked to "build a DevRel program", "design our developer community", "create a contributor program", or "start a developer advocacy program".
 allowed-tools: Read, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, pr, community, devrel]

@@ -3,7 +3,6 @@ name: lens-dashboard
 description: Design and spec an analytical dashboard — the question each chart answers, SQL queries, layout and refresh cadence, ready to implement. Use when asked to "build a dashboard", "analytics dashboard", "BI dashboard", "weekly product health", or "visualize this data".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, analytics, bi, dashboard]

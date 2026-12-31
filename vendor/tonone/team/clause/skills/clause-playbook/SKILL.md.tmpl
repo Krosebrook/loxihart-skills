@@ -3,7 +3,6 @@ name: clause-playbook
 description: Generate negotiation playbook for a specific contract type. Use when asked to "build a negotiation playbook", "how do we negotiate this clause", or "what are our fallback positions".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [legal, contracts, playbook]

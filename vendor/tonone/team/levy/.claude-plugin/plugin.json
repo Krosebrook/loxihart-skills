@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Tax — entity and nexus strategy, sales tax/VAT, R&D credits, transfer pricing basics, tax calendar and provisions",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "tax",

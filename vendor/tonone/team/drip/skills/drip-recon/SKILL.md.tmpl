@@ -3,7 +3,6 @@ name: drip-recon
 description: Read-only audit of email and lifecycle programs — flows, authentication, list health, segmentation and performance. Use when asked to "audit our email program", "why are our emails going to spam", "review our lifecycle marketing".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, email]

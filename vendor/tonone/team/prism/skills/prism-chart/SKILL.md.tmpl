@@ -6,7 +6,6 @@ description: |
   visualization for comparison data", "chart component for analytics"
 allowed-tools: Read, Bash, Glob, Grep
 version: 0.6.6
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, frontend, chart]

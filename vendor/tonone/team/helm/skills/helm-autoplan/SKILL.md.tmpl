@@ -3,7 +3,6 @@ name: helm-autoplan
 description: Chained brief-to-decision pipeline. Use when asked to "autoplan this", "run the full review on this idea", "brief it and review it", or "give me a decision brief" - brief, four parallel reviews, one go/no-go.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Task, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, strategy, review, pipeline]

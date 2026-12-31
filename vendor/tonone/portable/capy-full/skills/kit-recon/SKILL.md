@@ -3,7 +3,6 @@ name: kit-recon
 description: Read-only audit of corporate IT — SSO coverage, device posture, SaaS inventory, joiner/leaver hygiene, helpdesk load. Use when asked to "audit our IT setup", "what SaaS apps do we have", "check our onboarding and offboarding".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, it]

@@ -3,10 +3,14 @@
   "version": "1.23.0",
   "description": "Data Science Team \u2014 Drift: ML monitoring \u2014 data drift, concept drift, model degradation, production ML health",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "data-science-team", "drift", "data-science", "ml"]
+  "keywords": [
+    "agents",
+    "data-science-team",
+    "drift",
+    "data-science",
+    "ml"
+  ]
 }

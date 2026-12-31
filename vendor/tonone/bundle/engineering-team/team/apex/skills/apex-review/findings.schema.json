@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tonone.ai/schemas/apex-review-findings.json",
+  "$id": "urn:tonone:schema:apex-review-findings",
   "title": "Apex review findings",
   "description": "Shared output contract for every apex-review lens agent (warden, spine, flux, proof, red). 'disputes' is used by the red-team pass only.",
   "type": "object",

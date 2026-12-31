@@ -3,7 +3,6 @@ name: spend-renewals
 description: Run contract renewals and negotiation — 120-day calendar, usage and value review, leverage plan, target terms, savings capture, and consolidation decisions. Use when asked to "prepare for this renewal", "negotiate this vendor contract", or "build a renewal calendar".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, contract-renewals]

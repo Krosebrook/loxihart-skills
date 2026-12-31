@@ -3,7 +3,6 @@ name: coach-recon
 description: Read-only audit of enablement — ramp time, call quality, content usage, win/loss insight. Use when asked to "audit our sales enablement", "why do new reps ramp slowly", or "review our sales training".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, enablement]

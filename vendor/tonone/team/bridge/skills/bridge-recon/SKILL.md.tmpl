@@ -3,7 +3,6 @@ name: bridge-recon
 description: Read-only audit of partnerships — partner roster, sourced pipeline, conflicts, program gaps. Use when asked to "audit our partnerships", "how is our channel performing", or "review our partner program".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, partnerships]

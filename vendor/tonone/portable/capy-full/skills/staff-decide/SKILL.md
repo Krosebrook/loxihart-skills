@@ -3,7 +3,6 @@ name: staff-decide
 description: Build a decision log and decision-rights map — DRI per decision class, reversibility tiers, review dates. Use when asked to "set up a decision log", "who decides what", "stop us re-litigating decisions".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, decisions]

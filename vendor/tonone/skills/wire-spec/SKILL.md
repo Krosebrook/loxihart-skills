@@ -3,7 +3,6 @@ name: wire-spec
 description: Write a developer handoff spec for a component or feature — states, tokens, edge cases. Use when asked to "write a handoff spec", "spec this component for engineering", or "document component states".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.3.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [design, prototyping, spec]

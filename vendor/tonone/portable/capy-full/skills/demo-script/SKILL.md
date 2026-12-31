@@ -3,7 +3,6 @@ name: demo-script
 description: Design a demo — discovery-driven narrative, flow, environment, failure handling. Use when asked to "design a demo", "prepare for the technical demo", or "write a demo script".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, demo]

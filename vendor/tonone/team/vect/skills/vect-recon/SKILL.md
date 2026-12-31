@@ -3,7 +3,6 @@ name: vect-recon
 description: Audit existing vector search or RAG implementation — find quality gaps and performance issues. Use when asked to "audit our RAG system", "why is retrieval bad", or "find vector search quality gaps".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.4.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [data-science, embeddings, vector-search, recon]

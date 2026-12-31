@@ -3,7 +3,6 @@ name: helm-arbiter
 description: Scope arbitration — resolve product-vs-engineering disagreements on what is in or out of scope, with a decision log and escalation path. Use when asked to "resolve this scope disagreement", "scope is creeping", or "help us decide what to cut".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, strategy, arbiter]

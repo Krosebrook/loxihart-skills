@@ -3,7 +3,6 @@ name: swat-repro
 description: Reproduce a reported bug — environment matching, minimal failing case, log and trace diagnosis, bisection. Use when asked to "reproduce this bug", "diagnose this ticket", or "figure out why the customer sees this error".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, debugging, repro]

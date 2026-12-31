@@ -11,7 +11,6 @@ mod elephant_engrave;
 mod session_tracker;
 mod agent_tracker;
 mod statusline_setup;
-mod star_ask;
 mod onboard;
 mod notify;
 mod warden_guard;
@@ -19,7 +18,6 @@ mod apex_guard;
 mod elephant_changelog_guard;
 mod elephant_autorecord;
 mod elephant_version_guard;
-mod pr_attribution;
 mod form_design_lint;
 
 pub type HookFn = fn(&Value);
@@ -32,7 +30,6 @@ const REGISTRY: &[(&str, HookFn)] = &[
     ("session_tracker", session_tracker::run),
     ("agent_tracker", agent_tracker::run),
     ("statusline_setup", statusline_setup::run),
-    ("star_ask", star_ask::run),
     ("onboard", onboard::run),
     ("notify", notify::run),
     ("warden_guard", warden_guard::run),
@@ -40,7 +37,6 @@ const REGISTRY: &[(&str, HookFn)] = &[
     ("elephant_changelog_guard", elephant_changelog_guard::run),
     ("elephant_autorecord", elephant_autorecord::run),
     ("elephant_version_guard", elephant_version_guard::run),
-    ("pr_attribution", pr_attribution::run),
     ("form_design_lint", form_design_lint::run),
 ];
 

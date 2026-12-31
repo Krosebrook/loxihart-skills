@@ -3,7 +3,6 @@ name: demo-recon
 description: Read-only audit of SE readiness — demo assets, POC history, questionnaire bank, technical win rate. Use when asked to "audit our sales engineering", "how good are our demos", or "review our POC process".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, solutions]

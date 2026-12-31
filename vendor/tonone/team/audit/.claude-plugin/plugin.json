@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Legal compliance audit \u2014 internal controls review, legal risk register, audit trail documentation",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "audit",

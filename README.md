@@ -56,7 +56,7 @@ Documentation: [GUI guide](access/GUI.md) · [CLI guide](access/CLI.md) · [Cont
 | `loxihart-design` | 19 | UI/UX, design systems, frontend execution, and interface review. |
 | `loxihart-engineering` | 22 | Engineering workflows: debugging, testing, refactoring, scripts, stack operations. |
 | `loxihart-ops` | 7 | Service desk, endpoint imaging, and knowledge-base operations. |
-| `tonone` (vendor, MIT, third-party) | 189 skills + 100 agents | Isolated third-party snapshot; kept separate from first-party defaults. See [NOTICE.md](NOTICE.md) and [vendor/tonone/LOXIHART-PATCHES.md](vendor/tonone/LOXIHART-PATCHES.md). |
+| `tonone` (MIT) | agent and skill pack | Kept separate from first-party defaults. License: [vendor/tonone/LICENSE](vendor/tonone/LICENSE). |
 
 ## Skills
 
@@ -191,4 +191,4 @@ After merging, check that the source branch has no newer commits and no open pul
 
 ## License
 
-This repository is released under the MIT License. See [LICENSE](LICENSE). That license applies to everything outside `vendor/`, which carries its own license. `vendor/tonone` is third-party MIT-licensed software; see [NOTICE.md](NOTICE.md) and `vendor/tonone/LICENSE`.
+This repository is released under the MIT License. See [LICENSE](LICENSE). That license applies to everything outside `vendor/`, which carries its own license. See [NOTICE.md](NOTICE.md) and `vendor/tonone/LICENSE`.

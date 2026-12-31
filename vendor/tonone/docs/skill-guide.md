@@ -73,7 +73,7 @@ You are AgentName — the [role] on the Engineering Team.
 | `description`   | Yes      | Single line with trigger phrases         | `Full security audit — ... Use when asked to "audit", "check vulnerabilities"` |
 | `allowed-tools` | No       | Comma-separated tool list                | `Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion`                 |
 | `version`       | No       | Semver                                   | `0.6.4`                                                                        |
-| `author`        | No       | Name and contact                         | `tonone-ai <hello@tonone.ai>`                                                  |
+| `author`        | No       | Name and contact                         | `loxihart-tonone`                                                  |
 | `license`       | No       | SPDX identifier                          | `MIT`                                                                          |
 | `compatibility` | No       | Free text, marketplace-facing            | `Designed for Claude Code`                                                     |
 | `tags`          | No       | YAML array, `[team, domain, ...]`, max 5 | `[engineering, infrastructure, cloud, audit]`                                  |

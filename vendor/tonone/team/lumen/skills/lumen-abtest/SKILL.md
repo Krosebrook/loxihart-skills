@@ -3,7 +3,6 @@ name: lumen-abtest
 description: A/B test design — experiment spec with hypothesis, primary metric, MDE, sample size, run time, decision rule; also says when NOT to A/B test. Use when asked to "design an A/B test", "should we test this", "experiment design", or "what's the sample size".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, analytics, abtest]

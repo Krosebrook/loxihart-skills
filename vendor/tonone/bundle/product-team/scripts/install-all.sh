@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MARKETPLACE="tonone-ai"
+MARKETPLACE="loxihart-tonone"
 
 PLUGINS=(
 	"tonone-helm"

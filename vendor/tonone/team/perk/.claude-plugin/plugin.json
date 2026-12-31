@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Benefits, payroll and HR operations — benefits design and renewal, payroll accuracy, leave administration, HRIS hygiene, HR compliance calendar",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "benefits",

@@ -3,7 +3,6 @@ name: wiki-recon
 description: Audit the knowledge base operation — article inventory, freshness, coverage, search health, deflection baseline. Read-only. Use when asked to "audit our knowledge base", "how healthy is our help center", or "why is our KB not deflecting tickets".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, knowledge-base, recon]

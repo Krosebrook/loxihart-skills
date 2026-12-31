@@ -82,7 +82,7 @@ def test_plugin_json_skills_and_agents_are_not_stale_arrays():
             assert not isinstance(value, list), (
                 f"{agent}/plugin.json: '{key}' is a stale array of "
                 f"{{name, path}} objects — this fails `claude plugin install "
-                f"{agent}@tonone-ai`. Remove the key; auto-discovery covers it."
+                f"{agent}@loxihart-tonone`. Remove the key; auto-discovery covers it."
             )
 
 

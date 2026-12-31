@@ -3,7 +3,6 @@ name: pilot-charter
 description: Write a program charter — outcome metric, scope, milestones, RACI, dependency map, RAID seed, exit criteria. Use when asked to "write a program charter", "scope this project", "map dependencies for this initiative".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, charter]

@@ -3,7 +3,6 @@ name: sample-recon
 description: Survey existing code samples — coverage, language parity, and freshness. Use when asked to "survey our code samples", "check language parity for examples", or "find stale samples".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.6.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [devex, code-samples, recon]

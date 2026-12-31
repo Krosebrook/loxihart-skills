@@ -3,7 +3,6 @@ name: form-quieter
 description: Tone down a loud, noisy design. Use when asked to "make it quieter", "too busy", "calm it down", or "it feels overwhelming".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, quieter]

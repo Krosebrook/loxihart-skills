@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Finance engineer \u2014 P&L, runway, unit economics, fundraising, board reporting, and cap table management",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "finance",

@@ -3,7 +3,6 @@ name: vault-forecast
 description: Build the 13-week direct cash forecast and liquidity plan — receipts from AR, disbursements from AP and payroll, buffer, triggers, accuracy tracking. Use when asked to "build a 13-week cash forecast", "forecast our liquidity", or "how much cash will we have in 90 days".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, liquidity]

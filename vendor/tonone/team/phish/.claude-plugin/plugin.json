@@ -3,10 +3,14 @@
   "version": "1.23.0",
   "description": "Security Operations Team \u2014 Phish: Security awareness \u2014 phishing simulation design, security training programs, social engineering assessment",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "secops-team", "phish", "security", "secops"]
+  "keywords": [
+    "agents",
+    "secops-team",
+    "phish",
+    "security",
+    "secops"
+  ]
 }

@@ -3,7 +3,6 @@ name: brace-recon
 description: Support operations reconnaissance -- audit ticket volume, SLA compliance, KB coverage, escalation paths, and CSAT to find where support is the constraint. Use when asked to "audit our support", "why is our response time bad", or "how healthy is our support operation".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, support, recon]

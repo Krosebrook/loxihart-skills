@@ -3,7 +3,6 @@ name: coach-ramp
 description: Design the onboarding ramp — 30/60/90 plan, certifications, quota ramp. Use when asked to "build a sales onboarding plan", "design a ramp for new AEs", or "create a 30-60-90 plan".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, onboarding]

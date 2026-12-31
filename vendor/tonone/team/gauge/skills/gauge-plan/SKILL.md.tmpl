@@ -3,7 +3,6 @@ name: gauge-plan
 description: Design the annual and quarterly planning cycle — backward calendar, inputs, owners, targets, plan-vs-actual loop. Use when asked to "design our planning process", "set up annual planning", "build the quarterly planning calendar".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, planning]

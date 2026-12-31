@@ -3,7 +3,6 @@ name: reach-creative
 description: Design and run paid creative testing programs with hypotheses, test matrices, kill thresholds and a learning log. Use when asked to "test our ad creative", "design a creative testing plan", "which ad concepts should we kill".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, creative-testing]

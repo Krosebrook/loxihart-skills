@@ -3,7 +3,6 @@ name: bill-recon
 description: Read-only audit of billing and receivables — DSO, aging, invoice timeliness and accuracy, dunning coverage, involuntary churn, unapplied cash. Use when asked to "audit our AR", "why is DSO high", or "review our billing process".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, accounts-receivable]

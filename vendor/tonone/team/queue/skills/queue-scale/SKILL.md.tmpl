@@ -3,7 +3,6 @@ name: queue-scale
 description: Design a backpressure and scaling strategy for a queue consumer system. Use when asked "our consumers are falling behind", "design backpressure", or "scale queue consumers".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, messaging, scale]

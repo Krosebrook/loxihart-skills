@@ -3,7 +3,6 @@ name: reach-model
 description: Build CAC, payback and channel budget models with marginal returns and pipeline-sourced targets. Use when asked to "model our CAC", "calculate payback by channel", "how much pipeline can paid generate".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, cac-modeling]

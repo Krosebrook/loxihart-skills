@@ -3,7 +3,6 @@ name: serv-cold
 description: Diagnose and optimize Lambda/serverless cold start performance. Use when asked to "fix Lambda cold starts", "our functions are slow to start", or "reduce cold start latency".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, reliability, cold]

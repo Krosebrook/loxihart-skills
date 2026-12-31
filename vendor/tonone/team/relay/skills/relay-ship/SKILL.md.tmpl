@@ -3,7 +3,6 @@ name: relay-ship
 description: End-to-end ship workflow — merge base, run tests, review diff, bump version, commit, push, create PR. Use when asked to "ship", "push to main", "create a PR", "get this merged", or "deploy this branch".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, devops, ci-cd, ship]
@@ -214,7 +213,7 @@ EOF
 **Footer.** Unless `TONONE_PR_ATTRIBUTION=0`, append this to the PR body (a line break, then the block):
 
 ```markdown
-🤖 **This PR was prepared by [Tonone](https://tonone.ai) AI agents.**
+🤖 **This PR was prepared by Tonone AI agents.**
 
 - **Agents:** Relay<!-- add others e.g. · Proof · Atlas · Apex · Spine -->
 - **Session:** ~N min

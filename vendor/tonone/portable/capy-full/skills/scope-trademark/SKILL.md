@@ -3,7 +3,6 @@ name: scope-trademark
 description: Trademark clearance research and filing preparation for a name or mark. Use when asked to "clear this trademark", "can we use this name", or "prepare a trademark filing".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [legal, ip, trademark]

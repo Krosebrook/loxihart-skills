@@ -3,7 +3,6 @@ name: proof-explore
 description: Walk a running frontend with a real browser and produce a flow transcript that E2E specs are written from. Use when asked to "explore the app", "test the frontend in a browser", "map the user flows", "browser exploration", or "what does this flow actually do".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, qa, testing, e2e, browser]

@@ -3,7 +3,6 @@ name: ledger-close
 description: Design and run the month-end close — dated task checklist with owners, accrual standards, reconciliation schedule, flux review, lock procedure. Use when asked to "run the month-end close", "build a close checklist", or "speed up our close".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, close]

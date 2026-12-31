@@ -3,7 +3,6 @@ name: cut-fetch
 description: Fetch licensed real photos and icons by subject, with credits recorded. Use when asked to "find a photo of", "get an icon for", "fetch stock imagery", or "source real assets". Local files only, per-asset licence record, refuses unclear licences.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [design, illustration, assets, licensing]

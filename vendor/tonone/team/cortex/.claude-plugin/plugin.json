@@ -3,10 +3,15 @@
   "version": "1.23.0",
   "description": "ML/AI engineer \u2014 model training, MLOps, feature engineering, LLM integration",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["ml", "ai", "mlops", "models", "llm", "feature-engineering"]
+  "keywords": [
+    "ml",
+    "ai",
+    "mlops",
+    "models",
+    "llm",
+    "feature-engineering"
+  ]
 }

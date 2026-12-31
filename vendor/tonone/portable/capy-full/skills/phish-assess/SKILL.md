@@ -3,7 +3,6 @@ name: phish-assess
 description: Design a phishing simulation program — scenario selection, difficulty curve, and measurement. Use when asked to "run a phishing simulation", "design a phishing test", or "measure phishing susceptibility".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.5.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [security, awareness, assess]

@@ -3,7 +3,6 @@ name: mint-board
 description: Produce board financial package — monthly or quarterly financial update with P&L, cash position, key metrics, and variance vs plan. Use when asked to "prepare board materials", "write the financial section of the board deck", or "what metrics does the board care about".
 allowed-tools: Read, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, finance, board]

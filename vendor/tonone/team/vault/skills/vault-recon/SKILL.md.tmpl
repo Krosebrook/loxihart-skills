@@ -3,7 +3,6 @@ name: vault-recon
 description: Read-only audit of treasury — cash by institution, concentration, reach time, FX exposure, investment policy, debt covenants, payment controls. Use when asked to "audit our treasury", "where is our cash held", or "check our bank concentration".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, treasury]

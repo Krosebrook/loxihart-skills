@@ -3,7 +3,6 @@ name: rev-recon
 description: Read-only audit of the revenue engine — coverage, capacity, conversion, org gaps. Use when asked to "audit our revenue engine", "why are we missing the number", or "assess our GTM org".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, recon]

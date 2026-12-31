@@ -3,7 +3,6 @@ name: lumen-review
 description: Post-publish review card for one piece of content — day 1/3/7 results per platform, compared with the previous piece at the same age. Use when asked to "review how this post did", "how did the launch video perform", "compare this to the last one", or "day 3 results for this piece".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, analytics, content, review]

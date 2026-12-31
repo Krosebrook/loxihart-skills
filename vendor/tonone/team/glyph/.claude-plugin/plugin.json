@@ -3,10 +3,13 @@
   "version": "1.23.0",
   "description": "Design Team \u2014 Glyph: Typography system design \u2014 font pairing, type scale, hierarchy, readability tokens",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "design-team", "glyph", "design"]
+  "keywords": [
+    "agents",
+    "design-team",
+    "glyph",
+    "design"
+  ]
 }

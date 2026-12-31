@@ -3,7 +3,6 @@ name: swat-recon
 description: Audit the Tier-2/3 support engineering operation — repro rate, escalation quality, bug aging, bounce-backs. Read-only. Use when asked to "audit our escalations", "how healthy is our Tier 2", or "why does engineering hate our tickets".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, engineering-escalation, recon]

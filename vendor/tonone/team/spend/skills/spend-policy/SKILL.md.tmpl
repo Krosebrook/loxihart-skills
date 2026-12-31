@@ -3,7 +3,6 @@ name: spend-policy
 description: Write the purchasing, card, and T&E policy — intake front door, approval limits, card controls, SaaS buying rules, expense policy, and vendor consolidation plan. Use when asked to "write a purchasing policy", "set up spend approvals", or "create a T&E policy".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, purchasing-policy]

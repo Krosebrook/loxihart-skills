@@ -3,7 +3,6 @@ name: gauge-recon
 description: Read-only audit of the operating system — metric inventory, definition conflicts, planning calendar, review coverage. Use when asked to "audit our operating metrics", "do we have a planning cycle", "find conflicting KPI definitions".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, business-ops]

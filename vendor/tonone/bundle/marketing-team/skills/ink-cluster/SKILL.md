@@ -3,7 +3,6 @@ name: ink-cluster
 description: Topic cluster and keyword-to-page mapping — group keywords by intent, map clusters to pages, flag cannibalization, lay out pillar and supporting posts. Use when asked to "build a content cluster", "map our SEO cluster for [topic]", or "which page should target these keywords".
 allowed-tools: Read, Write, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, content, marketing, cluster, seo]

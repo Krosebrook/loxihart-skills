@@ -3,7 +3,6 @@ name: quota-forecast
 description: Build the forecast — stage weights, commit/best-case/upside, accuracy tracking. Use when asked to "build a sales forecast", "set up forecast categories", or "forecast this quarter".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, forecast]

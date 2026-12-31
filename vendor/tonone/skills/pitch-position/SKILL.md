@@ -3,7 +3,6 @@ name: pitch-position
 description: Complete positioning document using the Dunford framework — alternatives, unique attributes, value, best-fit customer, category, statement, tagline. Use when asked to "write our positioning", "define our value prop", "positioning statement", "how do we position against X", or "write our messaging foundation".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, marketing, position]

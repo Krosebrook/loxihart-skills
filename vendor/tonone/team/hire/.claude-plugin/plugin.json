@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Talent acquisition and recruiting — sourcing, structured interviews, scorecards, offer and close, pipeline metrics, employer brand",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "recruiting",

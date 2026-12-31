@@ -3,7 +3,6 @@ name: apex-guard
 description: Opt-in session guard that confirms destructive commands and freezes edits to one directory. Use when asked to "be careful", "freeze edits to src/", or "guard this session".
 allowed-tools: Bash, Read, Write
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, safety, guardrails]

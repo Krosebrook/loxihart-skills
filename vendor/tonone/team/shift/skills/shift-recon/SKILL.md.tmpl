@@ -3,7 +3,6 @@ name: shift-recon
 description: Audit the support workforce position — forecast accuracy, occupancy, shrinkage, schedule fit, coverage gaps. Read-only. Use when asked to "audit our support staffing", "are we understaffed", or "check our capacity".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, workforce, recon]

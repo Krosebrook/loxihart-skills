@@ -3,7 +3,6 @@ name: terms-privacy
 description: Draft a GDPR-compliant privacy policy for the described product and data flows. Use when asked to "write a privacy policy", "draft a GDPR privacy notice", or "we need a cookie policy".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [legal, privacy]

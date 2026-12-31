@@ -3,7 +3,6 @@ name: terms-tos
 description: Draft Terms of Service for the described product. Use when asked to "write Terms of Service", "draft our ToS", or "write a user agreement".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [legal, privacy, tos]

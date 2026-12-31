@@ -3,7 +3,6 @@ name: shield-assess
 description: Regulatory exposure assessment for a described product or geography. Use when asked "what is our regulatory exposure", "can we launch in the EU", or "assess compliance risk for this feature".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [legal, regulatory, assess]

@@ -3,7 +3,6 @@ name: scout-list
 description: Build the target list — ICP scoring, triggers, enrichment, suppression. Use when asked to "build a prospect list", "define our ICP", or "find accounts to target".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, prospecting]

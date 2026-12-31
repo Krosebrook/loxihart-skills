@@ -3,7 +3,6 @@ name: wage-recon
 description: Read-only audit of current compensation structure, bands, compa-ratios, and exceptions. Use when asked to "audit our comp", "are we paying fairly", or "review pay bands".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, compensation]

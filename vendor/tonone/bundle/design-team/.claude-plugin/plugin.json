@@ -3,10 +3,13 @@
   "version": "1.23.0",
   "description": "Design Team \u2014 10 agents: Hue, Grid, Glyph, Move, Wire, Mark, Cut, Axe, Tone, Copy",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "design-team", "design", "bundle"]
+  "keywords": [
+    "agents",
+    "design-team",
+    "design",
+    "bundle"
+  ]
 }

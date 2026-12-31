@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Content Marketing engineer \u2014 blog strategy, SEO, thought leadership, developer content, and content calendar",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "content",

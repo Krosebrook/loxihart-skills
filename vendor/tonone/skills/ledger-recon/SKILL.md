@@ -3,7 +3,6 @@ name: ledger-recon
 description: Read-only audit of the current accounting state — close timeline, reconciliation coverage, journal entry controls, revenue recognition policy, audit readiness. Use when asked to "audit our books", "how healthy is our close", or "review our accounting setup".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, accounting]

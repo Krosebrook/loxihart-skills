@@ -4,7 +4,6 @@ description: |
   Use when asked to define a design token system, create or document tokens, set up CSS custom properties, build a Tailwind token config, or establish a spacing scale. Examples: "set up design tokens", "define our token system", "create CSS variables", "document our color tokens".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, tokens]

@@ -16,8 +16,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-const LOCAL_HEADER: &str = "---\n> Team memory managed by [🐘 elephant](https://github.com/tonone-ai/elephant) — commit this file with your changes. Shared across sessions, repos, and teammates.\n---\n";
-const GLOBAL_HEADER: &str = "---\n> Memory managed by [🐘 elephant](https://github.com/tonone-ai/elephant) — cross-session, cross-repo, cross-team memory for Claude Code.\n---\n";
+const LOCAL_HEADER: &str = "---\n> Team memory managed by 🐘 elephant — commit this file with your changes. Shared across sessions, repos, and teammates.\n---\n";
+const GLOBAL_HEADER: &str = "---\n> Memory managed by 🐘 elephant — cross-session, cross-repo, cross-team memory for Claude Code.\n---\n";
 
 // ---------------------------------------------------------------- JS helpers
 

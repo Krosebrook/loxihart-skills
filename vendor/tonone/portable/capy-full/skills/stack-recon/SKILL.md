@@ -3,7 +3,6 @@ name: stack-recon
 description: Read-only audit of the martech stack — tools, utilization, integrations, data quality, lead routing and definitions. Use when asked to "audit our martech stack", "review our marketing ops setup", "why don't our marketing and CRM numbers match".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, martech]

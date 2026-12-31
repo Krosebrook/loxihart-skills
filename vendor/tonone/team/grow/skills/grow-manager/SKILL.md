@@ -3,7 +3,6 @@ name: grow-manager
 description: Design first-time manager training, leadership programs, and coaching rhythms. Use when asked to "train our managers", "build a leadership program", or "design a new manager bootcamp".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, manager-training]

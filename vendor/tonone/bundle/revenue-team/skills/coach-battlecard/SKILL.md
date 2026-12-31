@@ -3,7 +3,6 @@ name: coach-battlecard
 description: Build battlecards and talk tracks from win/loss evidence. Use when asked to "write a battlecard", "build a competitor card", or "create talk tracks for objections".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, battlecards]

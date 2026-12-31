@@ -3,7 +3,6 @@ name: port-design
 description: Design an SDK architecture for an API — language targets, idiomatic patterns, and code generation strategy. Use when asked to "design our SDK", "which languages should we support", or "plan SDK code generation".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.6.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [devex, sdk, design]

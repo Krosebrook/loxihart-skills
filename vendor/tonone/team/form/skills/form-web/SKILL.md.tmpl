@@ -3,7 +3,6 @@ name: form-web
 description: Design a landing page or marketing website that converts or informs. Use when asked to "design a landing page for X", "create a marketing site", "we need a homepage", "design our website", or "build a page for our launch".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, web]

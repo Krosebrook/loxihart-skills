@@ -3,7 +3,6 @@ name: prism-variants
 description: Generate 3-5 side-by-side variants of one UI component, screenshot each, compare, fold the winner in. Use when asked to "try variants", "explore options for this component", "show me alternatives", or "A/B this component visually".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, frontend, design, variants]

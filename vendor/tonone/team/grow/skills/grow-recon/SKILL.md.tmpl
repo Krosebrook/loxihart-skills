@@ -3,7 +3,6 @@ name: grow-recon
 description: Read-only audit of learning programs, career ladders, manager readiness, and internal mobility. Use when asked to "audit our L&D", "how ready are our managers", or "review career ladders".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, learning]

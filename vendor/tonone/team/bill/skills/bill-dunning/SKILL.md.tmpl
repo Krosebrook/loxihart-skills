@@ -3,7 +3,6 @@ name: bill-dunning
 description: Design the dunning and collections playbook — pre-due reminders, timed escalation cadence, card retry logic, dispute handling, write-off policy. Use when asked to "build a dunning process", "speed up collections", or "reduce failed payments".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, collections]

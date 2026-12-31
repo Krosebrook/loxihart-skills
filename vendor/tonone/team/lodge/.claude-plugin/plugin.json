@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Regulatory filings \u2014 DMCA responses, FTC disclosures, GDPR DPA agreements, government filings, state registrations",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "filings",

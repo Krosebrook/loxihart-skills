@@ -3,7 +3,6 @@ name: perk-payroll
 description: Design payroll controls, leave administration, HRIS hygiene, and an HR compliance calendar. Use when asked to "fix our payroll process", "build an HR compliance calendar", or "clean up our HRIS".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, payroll]

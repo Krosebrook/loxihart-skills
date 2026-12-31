@@ -44,7 +44,7 @@ import urllib.robotparser
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-USER_AGENT = "tonone-site-signals/1.0 (+https://github.com/tonone-ai/tonone)"
+USER_AGENT = "tonone-site-signals/1.0"
 TIMEOUT = 10.0
 MAX_BYTES = 1_500_000
 DOMAIN_DELAY = 1.0  # seconds between domains; be a polite visitor

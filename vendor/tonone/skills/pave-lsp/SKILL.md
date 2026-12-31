@@ -3,7 +3,6 @@ name: pave-lsp
 description: Wire LSP and semantic-code plugins for the project's languages so Claude gets go-to-definition, references and type errors instead of grep. Use when asked to "set up LSP", "wire up language servers", "install typescript-lsp", "add Serena", or "give Claude type awareness".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, platform, devex, lsp]

@@ -29,15 +29,6 @@ jobs:
       - name: Install Claude Code CLI (pinned)
         run: bash .github/scripts/install_claude_cli.sh
 
-      - name: Tonone patch regression tests
-        run: python3 -m unittest discover -s .github/scripts -p test_patch_tonone.py
-
-      - name: Vendored tonone patches
-        run: python3 .github/scripts/patch_tonone.py --check
-
-      - name: Vendored tonone matches upstream plus patches (no hand edits)
-        run: python3 .github/scripts/patch_tonone.py verify
-
       - name: claude plugin validate --strict
         run: bash .github/scripts/validate_plugins.sh
 

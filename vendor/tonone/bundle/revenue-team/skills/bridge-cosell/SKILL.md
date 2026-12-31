@@ -3,7 +3,6 @@ name: bridge-cosell
 description: Plan co-sell and marketplace motions — target partners, listing, joint pipeline. Use when asked to "plan co-sell with AWS", "list us on a marketplace", or "build an alliance motion".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, co-sell]

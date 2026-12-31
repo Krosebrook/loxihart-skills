@@ -2,7 +2,6 @@
 name: apex-status
 description: CTO-level project status from git and codebase state. Use when asked "where are we", "project status", "what's done", or at the start of a work session.
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, orchestration, status]

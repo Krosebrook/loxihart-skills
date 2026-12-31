@@ -3,7 +3,6 @@ name: remit-recon
 description: Read-only audit of the AP and procure-to-pay process — aging, touchless rate, duplicate payments, vendor master hygiene, segregation of duties, bank-change controls. Use when asked to "audit our AP process", "check for duplicate payments", or "review vendor payment controls".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, accounts-payable]

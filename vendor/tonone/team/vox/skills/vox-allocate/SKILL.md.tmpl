@@ -3,7 +3,6 @@ name: vox-allocate
 description: Build or rebalance the marketing budget across capture, create and brand with targets and kill criteria. Use when asked to "allocate the marketing budget", "plan next quarter's marketing spend", "rebalance our channel mix".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, budget]

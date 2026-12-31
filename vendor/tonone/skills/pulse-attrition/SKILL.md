@@ -3,7 +3,6 @@ name: pulse-attrition
 description: Analyze and model employee attrition, regretted loss, and flight risk. Use when asked to "analyze attrition", "who is at risk of leaving", or "why are people leaving".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, attrition]

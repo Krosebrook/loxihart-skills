@@ -2,7 +2,7 @@
 
 Orientation map for this repo — 140 agents, 15 teams, 576 skills across `team/`. Read this first, then drill into the specific `agents/<name>.md` or `team/<agent>/skills/<skill>/SKILL.md` the task needs. Don't crawl the whole tree; use the indexes below.
 
-This map exists because the [platform repo](https://github.com/tonone-ai/platform) (`~/repos/tn/platform`, the tonone.ai showcase site) reads its catalog content from this repo, and that sync has drifted badly — see **Known drift** below. This file is the map platform's sync should follow to catch up, and the one any agent working in this repo should read before exploring.
+This map exists because the platform repo (`~/repos/tn/platform`, the showcase site) reads its catalog content from this repo, and that sync has drifted badly — see **Known drift** below. This file is the map platform's sync should follow to catch up, and the one any agent working in this repo should read before exploring.
 
 ## Two machine-readable indexes (read these, not the raw tree)
 
@@ -43,7 +43,7 @@ Fixed same day:
 
 Fixed 2026-08-07:
 
-- ~~**Root `skills/` mirror is incomplete.**~~ Root had 192 skill dirs against 421 in `team/*/skills/` — Legal, Design, Data Science, Security Operations, Developer Experience, Infrastructure Specialist, and AI Operations (7 of 10 teams) had zero skills mirrored. This was not cosmetic: the bundle plugin (`tonone`, source `./` in `marketplace.json`) discovers skills from root `skills/` and only from there, so `claude plugin install tonone@tonone-ai` installed 100 agents but shipped skills for only 27 of them. The per-agent plugins read `team/<agent>/skills/` and were unaffected, which is why installing one-by-one appeared to be the only thing that worked. Fixed by `scripts/sync-skills.py`; root is now 454 dirs (426 mirrored + 28 root-only hub skills), and `tests/test_structure.py::test_root_skills_mirror_is_complete` fails the build if it regresses.
+- ~~**Root `skills/` mirror is incomplete.**~~ Root had 192 skill dirs against 421 in `team/*/skills/` — Legal, Design, Data Science, Security Operations, Developer Experience, Infrastructure Specialist, and AI Operations (7 of 10 teams) had zero skills mirrored. This was not cosmetic: the bundle plugin (`tonone`, source `./` in `marketplace.json`) discovers skills from root `skills/` and only from there, so `claude plugin install tonone@loxihart-tonone` installed 100 agents but shipped skills for only 27 of them. The per-agent plugins read `team/<agent>/skills/` and were unaffected, which is why installing one-by-one appeared to be the only thing that worked. Fixed by `scripts/sync-skills.py`; root is now 454 dirs (426 mirrored + 28 root-only hub skills), and `tests/test_structure.py::test_root_skills_mirror_is_complete` fails the build if it regresses.
 - ~~**7 teams were never compliance-checked.**~~ `tests/test_skill_compliance.py` reads root `skills/`, so the 257 unmirrored skills escaped every contract test. Syncing them surfaced two real gaps, both now fixed at the `team/` source: 233 skills missing the `atlas-report` overflow clause, and 209 skill descriptions with fewer than 2 quoted trigger phrases (which degrades Claude Code's skill routing).
 
 Still open:

@@ -3,7 +3,6 @@ name: drip-inbox
 description: Diagnose and fix email deliverability — authentication, warm-up, list hygiene, reputation recovery. Use when asked to "fix our email deliverability", "warm up a new sending domain", "emails are landing in spam".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, deliverability]

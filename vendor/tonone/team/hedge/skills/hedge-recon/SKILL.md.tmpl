@@ -3,7 +3,6 @@ name: hedge-recon
 description: Read-only audit of risk posture — register quality, concentration exposure, continuity coverage, insurance gaps. Use when asked to "audit our risk register", "where are we exposed", "check our business continuity readiness".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, risk]

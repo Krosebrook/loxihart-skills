@@ -3,7 +3,6 @@ name: form-polish
 description: Final polish pass on a finished UI. Use when asked to "polish this", "final pass", "tighten it up", or "last details before ship".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, polish]

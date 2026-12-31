@@ -3,7 +3,6 @@ name: tonone-onboard
 description: 'First-run onboarding — detect what kind of project this is, recommend a four-agent roster instead of all 100, and print the one-line install command. Use when asked "how do I use tonone", "which agents do I need", "what can tonone do", "show me around", or "first steps".'
 allowed-tools: Bash, Read, AskUserQuestion
 version: 0.9.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [onboarding, getting-started, roster, recommendation]
@@ -98,8 +97,8 @@ nothing matched, not that the starter roster is right:
 │  Why        UI work, a design system, an a11y pass     │
 └────────────────────────────────────────────────────────┘
 
-claude plugin install apex@tonone-ai prism@tonone-ai form@tonone-ai \
-  draft@tonone-ai axe@tonone-ai
+claude plugin install apex@loxihart-tonone prism@loxihart-tonone form@loxihart-tonone \
+  draft@loxihart-tonone axe@loxihart-tonone
 ```
 
 Print `commands[0]` verbatim, below the box where it has room to wrap. Never

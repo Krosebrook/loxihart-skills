@@ -1,13 +1,14 @@
 ---
 name: lens-metrics
-description: Produce a complete metrics definition doc — metric name, formula, data source, segmentation, SQL or event tracking spec, and what good/bad looks like. Given a product area, outputs the full metrics spec. Use when asked to "define KPIs", "metrics framework", "what should we measure", "north star metric", or "instrument this feature".
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
+description: Produce a metrics definition doc — name, formula, data source, segmentation, SQL or event tracking spec, and what good/bad looks like, for a product area. Use when asked to "define KPIs", "metrics framework", "what should we measure", "north star metric", or "instrument this feature".
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, analytics, bi, metrics]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Define and Implement Metrics
 

@@ -1,20 +1,8 @@
 ---
 name: writing-workflow-tutorials
-description: >
-  Writes step-by-step workflow tutorials for Loxihart: automation walkthroughs,
-  AI tool setup guides, and reproducible workflows for newsletter creators.
-  Covers tutorial structure, tool-specific patterns, and complexity calibration.
-  Use when writing a workflow tutorial, creating a how-to guide, building
-  a step-by-step walkthrough for Loxihart readers, or producing the Workflow
-  of the Week section.
-when_to_use: >
-  Also triggers on: write a tutorial, how-to guide, workflow walkthrough,
-  step-by-step guide, workflow of the week, set up this tool, automation tutorial,
-  beginner workflow, n8n walkthrough, Zapier tutorial, Make automation guide,
-  newsletter how-to, AI tool setup guide. Output routing (Rule 0) always runs
-  first. No mandatory intake gate — ship with defaults and labeled assumptions
-  unless context is entirely absent.
-version: "2.0.0"
+description: "Writes step-by-step workflow tutorials for Loxihart: automation walkthroughs, AI tool setup guides, and reproducible workflows for newsletter creators. Covers tutorial structure, tool-specific patterns, and complexity calibration. Use when writing a workflow tutorial, creating a how-to guide, building a step-by-step walkthrough for Loxihart readers, or producing the Workflow of the Week section. Also triggers on: write a tutorial, how-to guide, workflow walkthrough, step-by-step guide, workflow of the week, set up this tool, automation tutorial, beginner workflow, n8n walkthrough, Zapier tutorial, Make automation guide, newsletter how-to, AI tool setup guide. Output routing (Rule 0) always runs first. No mandatory intake gate — ship with defaults and labeled assumptions unless context is entirely absent."
+metadata:
+  version: "2.0.0"
 allowed-tools: Read Write
 ---
 

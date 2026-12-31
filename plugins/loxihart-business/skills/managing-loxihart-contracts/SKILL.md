@@ -1,6 +1,7 @@
 ---
 name: managing-loxihart-contracts
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Manages the full contract lifecycle for Loxihart client engagements — from proposal to signed document to archive. Selects the right template (NDA, SOW, change order, or MSA), populates it with targeted questions, applies AI-specific clauses, and walks through the DocuSeal send workflow.
 

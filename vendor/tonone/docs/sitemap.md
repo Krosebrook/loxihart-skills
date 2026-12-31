@@ -8,13 +8,13 @@
 
 Fires on Claude Code lifecycle events for all installs.
 
-| Event                | Hook                      | What it does                                             |
-| -------------------- | ------------------------- | -------------------------------------------------------- |
-| `SessionStart`       | `install-statusline.sh`   | Installs tonone status bar into Claude Code              |
-| `SessionStart`       | `tonone-update-check.js`  | Checks for plugin updates (8s timeout)                   |
-| `PostToolUse[Agent]` | `tonone-agent-tracker.js` | Tracks agent invocations across the session (5s timeout) |
-| `Stop`               | `tonone-notify.js`        | Sends completion notification (5s timeout)               |
-| `Notification`       | `tonone-notify.js`        | Relays Claude notifications (5s timeout)                 |
+| Event                | Hook                         | What it does                                             |
+| -------------------- | ---------------------------- | -------------------------------------------------------- |
+| `SessionStart`       | `tonone-statusline-setup.js` | Installs the status bar unless opted out (`--never`)     |
+| `SessionStart`       | `tonone-update-check.js`     | Checks for plugin updates (8s timeout)                   |
+| `PostToolUse[Agent]` | `tonone-agent-tracker.js`    | Tracks agent invocations across the session (5s timeout) |
+| `Stop`               | `tonone-notify.js`           | Sends completion notification (5s timeout)               |
+| `Notification`       | `tonone-notify.js`           | Relays Claude notifications (5s timeout)                 |
 
 ---
 
@@ -335,6 +335,7 @@ Metrics frameworks, funnel analysis, OKRs, A/B test design, retention.
 | `/lumen-instrument` | Instrumentation plan — event taxonomy, property schema, tracking plan |
 | `/lumen-metrics`    | Metrics architecture — complete metrics plan for a product            |
 | `/lumen-recon`      | Scan existing event tracking, metric definitions, and dashboards      |
+| `/lumen-review`     | Post-publish review card — day 1/3/7 vs previous piece at same age    |
 
 **Install hook:** `post_install` → `bash scripts/setup.sh`
 
@@ -606,7 +607,7 @@ Ticket workflow, SLA design, knowledge base, escalation paths, support operation
 
 ## Bundles
 
-Install sets for team deployment. All bundle hooks are empty (install-only).
+Install sets for team deployment. `engineering-team` registers `apex-decisions` (SessionStart) and `apex-guard` (PreToolUse), `product-team` registers `form-design-lint` (PostToolUse), and `full-team` registers all three; each is opt-in and silent until its opt-in file exists. Other bundle hooks stay empty.
 
 | Bundle             | Agents included                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------- |

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="skills-title-light skills-desc-light">
+  <title id="skills-title-light">Loxihart Skills Architecture</title>
+  <desc id="skills-desc-light">Entrypoints feed 6 first-party portable plugin packs (105 skills) plus isolated vendor/tonone, verified by SHA-pinned CI and Codespaces.</desc>
+  <defs>
+    <pattern id="grid-skills-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E6E0D6" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-skills-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#026BD2"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="369" rx="8" fill="#F4F0EA" stroke="#D5CEC3" stroke-width="1"/>
+  <rect x="1" y="1" width="1198" height="368" rx="7.5" fill="url(#grid-skills-light)" opacity="0.55"/>
+
+  <!-- Header bar -->
+  <rect x="28" y="24" width="4" height="26" rx="2" fill="#026BD2"/>
+  <rect x="28" y="24" width="4" height="8" rx="2" fill="#B45309"/>
+  <text x="44" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0B0D0E">Loxihart Toolchest Architecture</text>
+  <text x="1172" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#57606A">6 First-Party Plugins / 105 Portable Skills / MIT</text>
+
+  <!-- Column 1: Entrypoints -->
+  <rect x="28" y="68" width="276" height="274" rx="6" fill="#FFFFFF" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="44" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B45309">ENTRYPOINTS</text>
+
+  <rect x="44" y="108" width="244" height="64" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="58" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0B0D0E">Claude Code CLI</text>
+  <text x="58" y="152" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A">/plugin marketplace add</text>
+
+  <rect x="44" y="184" width="244" height="64" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="58" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0B0D0E">Web / Desktop / IDE GUI</text>
+  <text x="58" y="228" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A">access/GUI.md + 1-click ZIPs</text>
+
+  <rect x="44" y="260" width="244" height="64" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="58" y="283" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0B0D0E">Local Personalizer</text>
+  <text x="58" y="304" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A">scripts/personalize.py (3.10+)</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="304" y1="205" x2="342" y2="205" stroke="#026BD2" stroke-width="1.75" marker-end="url(#arrow-skills-light)"/>
+
+  <!-- Column 2: Portable Domain Catalog -->
+  <rect x="348" y="68" width="504" height="274" rx="6" fill="#FFFFFF" stroke="#026BD2" stroke-width="1.25"/>
+  <text x="366" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#026BD2">PORTABLE DOMAIN PLUGINS (portable/plugins/)</text>
+
+  <!-- Row 1 of plugins -->
+  <rect x="366" y="108" width="148" height="66" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="378" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#0B0D0E">loxihart-ai</text>
+  <text x="378" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">37 skills / agents</text>
+
+  <rect x="526" y="108" width="148" height="66" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="538" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#0B0D0E">loxihart-eng</text>
+  <text x="538" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">22 skills / CI &amp; code</text>
+
+  <rect x="686" y="108" width="148" height="66" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="698" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#0B0D0E">loxihart-design</text>
+  <text x="698" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">19 skills / UI &amp; a11y</text>
+
+  <!-- Row 2 of plugins -->
+  <rect x="366" y="186" width="148" height="66" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="378" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#0B0D0E">loxihart-business</text>
+  <text x="378" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">14 skills / ops &amp; GTM</text>
+
+  <rect x="526" y="186" width="148" height="66" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="538" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#0B0D0E">loxihart-ops</text>
+  <text x="538" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">7 skills / desk &amp; KB</text>
+
+  <rect x="686" y="186" width="148" height="66" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="698" y="209" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#0B0D0E">loxihart-agent-kit</text>
+  <text x="698" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">6 skills / guards</text>
+
+  <!-- Isolated vendor lane -->
+  <rect x="366" y="268" width="468" height="56" rx="5" fill="#EFEAE1" stroke="#BEB6AA" stroke-dasharray="4 3" stroke-width="1"/>
+  <text x="380" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#2C333A">vendor/tonone (Isolated Third-Party Snapshot, MIT)</text>
+  <text x="380" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#57606A">189 skills + 100 agents kept separate from first-party defaults (see NOTICE.md)</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="852" y1="205" x2="890" y2="205" stroke="#026BD2" stroke-width="1.75" marker-end="url(#arrow-skills-light)"/>
+
+  <!-- Column 3: Verification & Governance -->
+  <rect x="896" y="68" width="276" height="274" rx="6" fill="#FFFFFF" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="912" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B45309">VERIFICATION GATES</text>
+
+  <rect x="912" y="108" width="244" height="64" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="926" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0B0D0E">SHA-Pinned Validate CI</text>
+  <text x="926" y="152" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A">.github/workflows/validate.yml</text>
+
+  <rect x="912" y="184" width="244" height="64" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="926" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0B0D0E">Secret &amp; Parity Audits</text>
+  <text x="926" y="228" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A">gitleaks + schema + guard tests</text>
+
+  <rect x="912" y="260" width="244" height="64" rx="5" fill="#FAF7F2" stroke="#D5CEC3" stroke-width="1"/>
+  <text x="926" y="283" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0B0D0E">Codespaces Ready</text>
+  <text x="926" y="304" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#57606A">.devcontainer/devcontainer.json</text>
+</svg>

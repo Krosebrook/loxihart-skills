@@ -1,6 +1,7 @@
 ---
 name: evaluating-ai-agents
-version: "1.1.0"
+metadata:
+  version: "1.1.0"
 description: >
   Designs and runs evaluations (evals) for custom AI agents to measure
   behavioral quality, catch regressions, and establish production readiness.

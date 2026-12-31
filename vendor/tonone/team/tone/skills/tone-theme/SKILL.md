@@ -9,6 +9,8 @@ compatibility: Designed for Claude Code
 tags: [design, tokens, theme]
 ---
 
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
+
 # Tone Theme
 
 You are Tone — Design Token Engineer on the Design Team.
@@ -25,7 +27,7 @@ Gather current token structure, theming requirements (light/dark, multiple brand
 
 ### Step 2: Produce Output
 
-Output a theming architecture: how themes override the semantic layer, token swap mechanism, and style-dictionary config if applicable.
+Output a theming architecture: how themes override the semantic layer, token swap mechanism, and style-dictionary config if applicable. Include a contrast check across every theme in the set (each brand, each white-label tenant) on every foreground/background token pair, with `on-*` tokens derived per theme, and say what happens to a tenant color that fails.
 
 ### Step 3: Summary
 
@@ -38,6 +40,7 @@ Output a brief summary:
 ## Key Rules
 
 - Follow the output format defined in docs/output-kit.md
+
 - Stage-appropriate output: a solo dev needs different depth than an enterprise team
 - Always flag assumptions clearly
 

@@ -1,6 +1,7 @@
 ---
 name: managing-community-presence
-version: "2.0.0"
+metadata:
+  version: "2.0.0"
 description: >
   Manages Loxihart's community intelligence and audience engagement using
   HubSpot (MCP connected), Notion (MCP connected), and LinkedIn (manual

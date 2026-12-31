@@ -14,7 +14,8 @@ description: >
   in WinPE", "PXE timeout", "domain not found", "access denied joining domain", or
   any request to validate or document a finished endpoint build. Do NOT use for
   server imaging, MDM/mobile devices, or VM provisioning.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 # Imaging Loxihart Endpoints

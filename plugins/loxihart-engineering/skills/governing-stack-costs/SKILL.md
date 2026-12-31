@@ -1,6 +1,7 @@
 ---
 name: governing-stack-costs
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Tracks, alerts on, and optimizes cloud infrastructure costs across the
   production stack — Anthropic API token spend, Supabase compute and

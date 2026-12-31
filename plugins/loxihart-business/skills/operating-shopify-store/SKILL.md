@@ -1,6 +1,7 @@
 ---
 name: operating-shopify-store
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Manages Loxihart's Shopify storefront operations — product management,
   order fulfillment, basic analytics, and storefront health. Note: the Wix

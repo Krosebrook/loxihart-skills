@@ -11,11 +11,11 @@ description: >
   article quality gate.
 license: MIT
 allowed-tools: Read, Write
-compatible-with: claude-code, codex, openclaw
 metadata:
   version: "2.0.0"
   track: loxihart
   type: procedure
+  compatible-with: "claude-code, codex, openclaw"
 ---
 
 # Building KB Pipelines

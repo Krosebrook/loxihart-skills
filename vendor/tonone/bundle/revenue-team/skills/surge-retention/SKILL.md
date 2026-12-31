@@ -1,6 +1,6 @@
 ---
 name: surge-retention
-description: Retention diagnosis + intervention plan — analyze the retention curve, identify the primary drop-off point, and produce a specific intervention plan with expected impact. Use when asked to "improve retention", "why are users churning", "build a retention playbook", "reduce churn", "win-back campaign", or "users aren't coming back".
+description: Retention diagnosis and intervention plan — analyze the retention curve, find the primary drop-off, and produce a specific intervention plan with expected impact. Use when asked to "improve retention", "why are users churning", "reduce churn", "win-back campaign", or "users aren't coming back".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
 author: tonone-ai <hello@tonone.ai>
@@ -8,6 +8,8 @@ license: MIT
 compatibility: Designed for Claude Code
 tags: [product, growth, retention]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Retention Diagnosis + Intervention Plan
 

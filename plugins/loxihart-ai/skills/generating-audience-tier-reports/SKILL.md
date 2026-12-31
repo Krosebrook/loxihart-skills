@@ -21,10 +21,7 @@ metadata:
     automated diff-checking across lanes; consistency is manually verified via
     the Fact-Lock Audit step. Does not cover more than ~6 lanes before the
     shared-fact-layer becomes unwieldy to hand-audit.
-  chains:
-    - nlm-core:routing-pipeline-lanes
-    - correcting-ai-generated-content
-    - deep-research-lcot
+  chains: "nlm-core:routing-pipeline-lanes, correcting-ai-generated-content, deep-research-lcot"
   source: >
     Pattern extracted 2026-07-08 from 5 Google Drive docs (2026 unicorn/VC
     landscape) generated ~15 seconds apart, each targeting a different reader

@@ -27,9 +27,7 @@ metadata:
     distribution, or press outreach. Loxihart brand block in
     references/brand-template-contract.md has confirmed color tokens but
     unconfirmed display/body fonts — confirm before first Loxihart run.
-  chains:
-    - producing-ai-newsletter
-    - packaging-skills
+  chains: "producing-ai-newsletter, packaging-skills"
 ---
 
 # Shipping a Branded Essay Series

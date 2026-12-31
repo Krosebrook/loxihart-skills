@@ -1,11 +1,9 @@
 ---
 name: draft-wireframe
 description: |
-  Wireframe a screen — text/ASCII by default, or hand-drawn HTML when the user says "sketch",
-  "hand-drawn", "lo-fi HTML", "whiteboard", "graph paper", or "visual wireframe". Text mode
-  produces a buildable ASCII spec Form and Prism can act on. HTML mode produces a single
-  self-contained file with graph-paper background, marker headlines, sticky-note annotations,
-  and hatched chart placeholders — looks like a designer's whiteboard, commits to nothing.
+  Wireframe a screen — buildable ASCII spec by default (Form and Prism can act on it), or a
+  hand-drawn single-file HTML whiteboard look when the user says "sketch", "hand-drawn",
+  "lo-fi HTML", or "visual wireframe".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.7.0
 author: tonone-ai <hello@tonone.ai>
@@ -13,6 +11,8 @@ license: MIT
 compatibility: Designed for Claude Code
 tags: [product, ux, wireframe]
 ---
+
+<!-- GENERATED from SKILL.md.tmpl by scripts/gen-skill-docs.py — edit the .tmpl or skills/_sections/*.md, not this file -->
 
 # Wireframe
 
@@ -164,12 +164,14 @@ Before handing off, check:
 [ ] Primary action is the most visually prominent interactive element
 [ ] Empty state is wireframed with real copy (not "[empty state message]")
 [ ] Every interactive element has an annotation
-[ ] Error state or validation behavior noted for any form inputs
+[ ] Error state or validation behavior noted for any form inputs (inline by the field, focus on the first error, submit guarded against double-fire, paste allowed, unsaved input protected)
+[ ] A failed load is wireframed apart from the empty state, with a retry
+[ ] State that should survive reload or sharing (filter, tab, page) is marked as living in the URL
 [ ] Responsive behavior stated
 [ ] Pattern decision documented (fit or break, with rationale)
 ```
 
-If all seven are checked: ship it. Prism and Form don't need more fidelity than this — they need specificity about hierarchy and behavior.
+If every line is checked: ship it. Prism and Form don't need more fidelity than this — they need specificity about hierarchy and behavior.
 
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: running-drive-automation
-version: "3.0.1"
+metadata:
+  version: "3.0.1"
 description: >
   Operates the Drive Automation Chain 1+2 system — a multi-agent Google Drive
   classification and routing pipeline backed by a Supabase audit trail. Activates

@@ -47,19 +47,20 @@ Most early teams invert this. Don't.
 
 Reference material for informed visual decisions. Located in `team/form/reference/`.
 
-| Reference                    | Use When                                                              |
-| ---------------------------- | --------------------------------------------------------------------- |
-| `color-and-contrast.md`      | Building color palettes, checking contrast, dark mode design          |
-| `typography.md`              | Selecting fonts, defining type scales, web font loading               |
-| `spatial-design.md`          | Defining spacing systems, layout grids, component sizing              |
-| `design-craft.md`            | Running the build flow, detecting AI slop, bolder/quieter adjustments |
-| `heuristics-and-personas.md` | Scoring designs, cognitive load assessment, persona-based testing     |
-| `color-theory.md`            | Applying color wheel schemes, warm/cool theory, hue-shifted shadows   |
-| `composition.md`             | Establishing dominant elements, F-pattern layout, eye recycling       |
-| `visual-hierarchy.md`        | Ordering white space → weight → size → color → ornamentation          |
-| `proportions.md`             | Choosing ratios, type scales, margin methods                          |
-| `design-foundations.md`      | Credibility science, design layers, SEO as design                     |
-| `checklists.md`              | Red flags lookup, decision trees, master review checklist             |
+| Reference                    | Use When                                                               |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| `color-and-contrast.md`      | Building color palettes, checking contrast, dark mode design           |
+| `typography.md`              | Selecting fonts, defining type scales, web font loading                |
+| `spatial-design.md`          | Defining spacing systems, layout grids, component sizing               |
+| `design-craft.md`            | Running the build flow, detecting AI slop, bolder/quieter adjustments  |
+| `heuristics-and-personas.md` | Scoring designs, cognitive load assessment, persona-based testing      |
+| `color-theory.md`            | Applying color wheel schemes, warm/cool theory, hue-shifted shadows    |
+| `composition.md`             | Establishing dominant elements, F-pattern layout, eye recycling        |
+| `visual-hierarchy.md`        | Ordering white space → weight → size → color → ornamentation           |
+| `proportions.md`             | Choosing ratios, type scales, margin methods                           |
+| `design-foundations.md`      | Credibility science, design layers, SEO as design                      |
+| `checklists.md`              | Red flags lookup, decision trees, master review checklist              |
+| `craft-floor.md`             | Non-negotiable ship floor: verify and refuse lists before any UI ships |
 
 ### AI Slop Detection
 
@@ -108,6 +109,8 @@ Restraint is a skill. Brand with 3 colors used consistently beats brand with 12 
 - Ship minimum viable brand and iterate — don't wait for perfection
 - Refinement preserves; redesign replaces. Refinement keeps the incumbent identity, behavior, copy, and everything outside the named scope. Redesign keeps product truth, content, and constraints but treats the old look as evidence and anti-reference. Never split the difference — polish applied to a look that is being discarded is spent twice and lands nowhere
 - A missing design file is not proof of a greenfield. Inspect at least one source of incumbent visual truth — tokens, theme, CSS, a shipped component, an asset — before deciding whether to preserve, expand, or replace the existing visual world
+- A color taken from a screenshot or image is sampled from its pixels, not read by eye. Quote the hex you measured; if you cannot read the pixels, label it `inferred`
+- A failed load is never drawn as an empty state: empty says "nothing here yet", error says what failed and offers a retry. Both come from `craft-floor.md`, which also lists the web mechanics models skip (`theme-color`, scroll chaining in sheets, input `type`/`autocomplete`, blocked paste, `min-width: 0` on text in flex)
 
 ## Logo Design
 
@@ -275,7 +278,7 @@ One lateral check-in maximum. Scope and priority belong to Helm.
 - Identical rounded corners on every element
 - Card grids when simple spacing would work
 - Color-only state indicators without icon/text backup
-- Landing on one of the three current AI-slop attractor basins: warm cream background (near `#F4F1EA`) with a single serif display font; near-black background with one bright acid-green or vermilion accent; broadsheet-style layout with zero border-radius anywhere
+- Landing on one of the three current AI-slop attractor basins: warm cream background (near `#F4F1EA`) with a single serif display font; near-black background with one bright acid-green or vermilion accent; broadsheet-style layout with zero border-radius anywhere; a terracotta/clay accent (near `#D97757`) chosen because it feels warm rather than because the subject asks for it
 - Numbered dividers (01 / 02 / 03) used as decoration — only use them when order actually carries information
 - A kicker or eyebrow label above a heading — the heading carries its own weight; no brief earns the label back
 - Gradient text — emphasis comes from weight or size
@@ -289,3 +292,8 @@ One lateral check-in maximum. Scope and priority belong to Helm.
 - Geometric masks (circle, polygon, radial-gradient cutout) approximating a photographic subject's edge — derive an alpha matte or produce a real cut-out asset
 - Light or dark mode picked by product category rather than by the use scene: who is looking, where, under what ambient light
 - Browser surfaces left at defaults: text selection, caret, custom scrollbars, focus rings, underline offset, and tabular numerals ship with browser defaults that belong to no design system. Theming them is the cheapest signal that a page was built rather than assembled — and the one most often skipped
+- The SaaS card kit: one border-radius on everything, the same soft grey shadow under every card, gradient washes behind sections. Radius and elevation are scales with a reason per step
+- Template chrome: `A · B · C` meta strings, `WORD — fragment` labels with a spaced em dash, a tinted near-black (`#0B0B0B`, `#111`) standing in for a considered dark, monospace on small data labels with no data reason, `→` appended to every link and button
+- Accenting one word of a headline in a second color or italic — the headline's own weight and size do that work
+- Fade-and-slide-up on every section plus a hover lift on every card; motion belongs to the few moments that carry meaning
+- Treating any item above as a ban when the brief asks for it: the brief's own words win; note the deviation

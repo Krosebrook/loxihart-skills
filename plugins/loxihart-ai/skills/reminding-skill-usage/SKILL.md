@@ -1,7 +1,8 @@
 ---
 name: reminding-skill-usage
 description: Analyzes your task and suggests which skills from your library would be most helpful. Use when starting a new task or unsure which existing skills apply to your current work.
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 ---
 
 <objective>

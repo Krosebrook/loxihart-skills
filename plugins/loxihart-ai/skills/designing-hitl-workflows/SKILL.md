@@ -1,6 +1,7 @@
 ---
 name: designing-hitl-workflows
-version: "1.0.0"
+metadata:
+  version: "1.0.0"
 description: >
   Designs human-in-the-loop (HITL) checkpoints for AI agent workflows —
   deciding where to pause for human approval, structuring the approval

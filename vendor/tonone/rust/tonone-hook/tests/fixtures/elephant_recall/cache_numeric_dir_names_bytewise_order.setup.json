@@ -1,13 +1,13 @@
 {
   "home_files": {
-    ".claude/plugins/cache/tonone-ai/tonone/10.0.0/.elephant/memory.md": "{{TS:-5}} : from 10\n",
-    ".claude/plugins/cache/tonone-ai/tonone/9.0.0/.elephant/memory.md": "{{TS:-5}} : from 9\n",
-    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : from 1\n"
+    ".claude/plugins/cache/loxihart-tonone/tonone/10.0.0/.elephant/memory.md": "{{TS:-5}} : from 10\n",
+    ".claude/plugins/cache/loxihart-tonone/tonone/9.0.0/.elephant/memory.md": "{{TS:-5}} : from 9\n",
+    ".claude/plugins/cache/loxihart-tonone/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : from 1\n"
   },
   "mtimes": {
-    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/10.0.0/.elephant/memory.md": 100,
-    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/9.0.0/.elephant/memory.md": 100,
-    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": 100
+    "{{HOME}}/.claude/plugins/cache/loxihart-tonone/tonone/10.0.0/.elephant/memory.md": 100,
+    "{{HOME}}/.claude/plugins/cache/loxihart-tonone/tonone/9.0.0/.elephant/memory.md": 100,
+    "{{HOME}}/.claude/plugins/cache/loxihart-tonone/tonone/1.0.0/.elephant/memory.md": 100
   },
   "expect": {
     "has": {

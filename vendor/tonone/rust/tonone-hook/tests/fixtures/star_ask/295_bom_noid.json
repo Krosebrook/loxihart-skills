@@ -1,8 +1,0 @@
-{
-  "stdin": {
-    "source": "startup"
-  },
-  "files": {
-    "cfg/star-ask.json": "﻿{\"asked\":true}"
-  }
-}

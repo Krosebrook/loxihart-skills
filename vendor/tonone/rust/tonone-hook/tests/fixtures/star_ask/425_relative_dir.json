@@ -1,8 +1,0 @@
-{
-  "env": {
-    "TONONE_CONFIG_DIR": "rel/cfg"
-  },
-  "stdin": {
-    "session_id": "a"
-  }
-}

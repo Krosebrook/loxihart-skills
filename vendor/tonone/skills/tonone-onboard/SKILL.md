@@ -97,8 +97,8 @@ nothing matched, not that the starter roster is right:
 │  Why        UI work, a design system, an a11y pass     │
 └────────────────────────────────────────────────────────┘
 
-claude plugin install apex@tonone-ai prism@tonone-ai form@tonone-ai \
-  draft@tonone-ai axe@tonone-ai
+claude plugin install apex@loxihart-tonone prism@loxihart-tonone form@loxihart-tonone \
+  draft@loxihart-tonone axe@loxihart-tonone
 ```
 
 Print `commands[0]` verbatim, below the box where it has room to wrap. Never

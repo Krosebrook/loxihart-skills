@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tonone-ai/tonone",
+  "name": "io.github.Krosebrook/tonone",
   "description": "Routes a task to the right tonone specialist agent or skill (140 agents, 573 skills).",
   "version": "0.1.2",
   "packages": [

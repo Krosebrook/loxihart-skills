@@ -7,8 +7,8 @@ AGENT_DESCRIPTION
 In Claude Code:
 
 ```
-/plugin marketplace add tonone-ai/tonone
-/plugin install AGENT_SLUG@tonone-ai
+/plugin marketplace add Krosebrook/loxihart-skills
+/plugin install AGENT_SLUG@loxihart-tonone
 ```
 
 ## Prerequisites

@@ -157,9 +157,9 @@ def manifests(version: str, n_agents: int, n_skills: int):
         "name": "tonone-core",
         "description": desc,
         "version": version,
-        "author": {"name": "tonone-ai", "url": "https://tonone.ai"},
-        "homepage": "https://github.com/tonone-ai/tonone",
-        "repository": "https://github.com/tonone-ai/tonone",
+        "author": {"name": "tonone contributors"},
+        "homepage": "https://github.com/Krosebrook/loxihart-skills",
+        "repository": "https://github.com/Krosebrook/loxihart-skills",
         "license": "MIT",
         "keywords": [
             "agents",
@@ -176,7 +176,7 @@ def manifests(version: str, n_agents: int, n_skills: int):
         "displayName": "tonone core",
     }
     # Cursor's author object is {name, email?}; no url.
-    cursor = {**common, "author": {"name": "tonone-ai"}}
+    cursor = {**common, "author": {"name": "loxihart-tonone"}}
     return {
         ".antigravity-plugin/plugin.json": antigravity,
         ".cursor-plugin/plugin.json": cursor,
@@ -473,8 +473,8 @@ def build() -> dict:
     desc = mf[".cursor-plugin/plugin.json"]["description"]
     catalogs = {
         ".cursor-plugin/marketplace.json": {
-            "name": "tonone-ai",
-            "owner": {"name": "tonone-ai"},
+            "name": "loxihart-tonone",
+            "owner": {"name": "loxihart-tonone"},
             "plugins": [
                 {
                     "name": "tonone-core",
@@ -484,7 +484,7 @@ def build() -> dict:
             ],
         },
         ".agents/plugins/marketplace.json": {
-            "name": "tonone-ai",
+            "name": "loxihart-tonone",
             "interface": {"displayName": "tonone"},
             "plugins": [
                 {

@@ -357,7 +357,7 @@ fn migrate(local: &Path, legacy: &Path) -> Option<usize> {
         return Some(count_lines(&content));
     }
 
-    let base = home_dir().join(".claude").join("plugins").join("cache").join("tonone-ai").join("tonone");
+    let base = home_dir().join(".claude").join("plugins").join("cache").join("loxihart-tonone").join("tonone");
     let mut names: Vec<_> = fs::read_dir(&base).map(|d| d.flatten().map(|e| e.file_name()).collect()).unwrap_or_default();
     names.sort(); // libuv scandir sorts (alphasort)
     let mut cands: Vec<(PathBuf, f64)> = Vec::new();

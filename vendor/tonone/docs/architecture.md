@@ -88,7 +88,7 @@ Every plugin level has a `plugin.json`:
   "name": "tonone",
   "version": "0.4.0",
   "description": "...",
-  "author": { "name": "tonone-ai", "url": "" },
+  "author": { "name": "loxihart-tonone", "url": "" },
   "repository": "",
   "license": "MIT",
   "keywords": ["agents", "engineering-team"]
@@ -104,8 +104,8 @@ The marketplace registry (`.claude-plugin/marketplace.json`) lists all installab
 
 ```json
 {
-  "name": "tonone-ai",
-  "owner": { "name": "tonone-ai", "url": "" },
+  "name": "loxihart-tonone",
+  "owner": { "name": "loxihart-tonone", "url": "" },
   "plugins": [
     {
       "name": "tonone",
@@ -131,9 +131,9 @@ owns them, so there is nothing to install at skill granularity.
 ### Install Flow
 
 ```
-/plugin marketplace add tonone-ai/tonone     ← registers the marketplace
-/plugin install tonone@tonone-ai              ← installs root bundle (all 100 agents)
-/plugin install forge@tonone-ai               ← or install one agent
+/plugin marketplace add Krosebrook/loxihart-skills     ← registers the marketplace
+/plugin install tonone@loxihart-tonone              ← installs root bundle (all 100 agents)
+/plugin install forge@loxihart-tonone               ← or install one agent
 ```
 
 ## Agent Model

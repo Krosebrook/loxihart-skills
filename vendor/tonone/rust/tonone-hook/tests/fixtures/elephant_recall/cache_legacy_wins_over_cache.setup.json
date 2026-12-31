@@ -3,12 +3,12 @@
     ".elephant/memory.md": "{{TS:-5}} : legacy\n"
   },
   "home_files": {
-    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : cache\n"
+    ".claude/plugins/cache/loxihart-tonone/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : cache\n"
   },
   "expect": {
     "stdout": "legacy",
     "has": {
-      "home/.claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "cache"
+      "home/.claude/plugins/cache/loxihart-tonone/tonone/1.0.0/.elephant/memory.md": "cache"
     }
   }
 }

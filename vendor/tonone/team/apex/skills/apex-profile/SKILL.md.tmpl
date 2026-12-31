@@ -16,13 +16,13 @@ You are Apex — the engineering lead. Scope the installed agent roster to what 
 
 ## Why this exists
 
-Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.claude-plugin/marketplace.json`, self-contained with its own skills, hooks, and scripts. Installing the monolithic `tonone@tonone-ai` plugin registers all ~100 agents in every session regardless of project. Toggling individual agent plugins on/off via `enabledPlugins` in `.claude/settings.json` gives per-project scoping without any new plugin architecture — this skill automates writing that config correctly.
+Each tonone agent is registered as its own plugin (`<agent>@loxihart-tonone`) in `.claude-plugin/marketplace.json`, self-contained with its own skills, hooks, and scripts. Installing the monolithic `tonone@loxihart-tonone` plugin registers all ~100 agents in every session regardless of project. Toggling individual agent plugins on/off via `enabledPlugins` in `.claude/settings.json` gives per-project scoping without any new plugin architecture — this skill automates writing that config correctly.
 
 **Recommended default after install.** The full bundle lists ~37,500 tokens of skill/agent descriptions at every session start; the `web-app` preset lists ~3,300 (estimated chars/4, measured with `scripts/measure-context.py`).
 
 ## Steps
 
-1. **Read current state.** Check for an existing `.claude/settings.json` and `.claude/settings.local.json` in the project root. If either has an `enabledPlugins` block, show what's currently enabled (in particular, whether `tonone@tonone-ai` — the full bundle — is on).
+1. **Read current state.** Check for an existing `.claude/settings.json` and `.claude/settings.local.json` in the project root. If either has an `enabledPlugins` block, show what's currently enabled (in particular, whether `tonone@loxihart-tonone` — the full bundle — is on).
 
 2. **Ask how to pick the roster** (AskUserQuestion, single-select):
    - **Detected shape** — let the project pick. Run the shared detector and offer its `agents` array as the roster. `CLAUDE_PLUGIN_ROOT` is not exported into the Bash tool's environment, so locate the detector first — plugin root if set, then the repository checkout you are standing in, then the installed plugin cache:
@@ -82,14 +82,14 @@ Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.cla
    plugins = data.setdefault("enabledPlugins", {})
 
    if roster:
-       plugins["tonone@tonone-ai"] = False
+       plugins["tonone@loxihart-tonone"] = False
        for agent in roster:
-           plugins[f"{agent}@tonone-ai"] = True
+           plugins[f"{agent}@loxihart-tonone"] = True
    else:
        # full roster / undo
-       plugins["tonone@tonone-ai"] = True
+       plugins["tonone@loxihart-tonone"] = True
        for key in list(plugins):
-           if key != "tonone@tonone-ai" and key.endswith("@tonone-ai"):
+           if key != "tonone@loxihart-tonone" and key.endswith("@loxihart-tonone"):
                del plugins[key]
 
    target.parent.mkdir(parents=True, exist_ok=True)
@@ -97,7 +97,7 @@ Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.cla
    PYEOF
    ```
 
-5. **Report.** Roster size vs full 100, which file was written, and that the change takes effect on the **next Claude Code session** (plugin enablement is read at startup, not live). Note each enabled agent brings its own skills automatically (e.g. `spine@tonone-ai` includes `spine-api`, `spine-design`, etc. — no separate skill toggles needed). If output exceeds the 40-line CLI budget, invoke `/atlas-report` with the full findings. The HTML report is the output. CLI is the receipt — box header, one-line verdict, and the report path.
+5. **Report.** Roster size vs full 100, which file was written, and that the change takes effect on the **next Claude Code session** (plugin enablement is read at startup, not live). Note each enabled agent brings its own skills automatically (e.g. `spine@loxihart-tonone` includes `spine-api`, `spine-design`, etc. — no separate skill toggles needed). If output exceeds the 40-line CLI budget, invoke `/atlas-report` with the full findings. The HTML report is the output. CLI is the receipt — box header, one-line verdict, and the report path.
 
 6. **Suggest skills for what is already here (read-only).** Using the same evidence (`evidence` from the detector, or a quick `Glob` of the repo root), print at most 6 one-line hints mapping signals to real tonone skills. Names below are from `docs/skill-index.json`; never invent one, and drop a hint if its skill is not in the index.
 
@@ -121,7 +121,7 @@ Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.cla
 ## Notes
 
 - This scopes the **Agent tool menu**, not this skill itself or other gstack/root skills — `apex-status`, `apex-profile`, etc. stay available regardless of roster.
-- Disabling `tonone@tonone-ai` while enabling individual `<agent>@tonone-ai` plugins is intentional — the monolithic bundle and the per-agent plugins both register the same `agents/*.md` files, so leaving the bundle on defeats the scoping.
+- Disabling `tonone@loxihart-tonone` while enabling individual `<agent>@loxihart-tonone` plugins is intentional — the monolithic bundle and the per-agent plugins both register the same `agents/*.md` files, so leaving the bundle on defeats the scoping.
 - If unsure which agents a project needs, run `/apex-stats` first — it's the evidence this skill should act on. On a repository with no usage history yet, the **Detected shape** option is the substitute: `apex-stats` reads what has been used, the detector reads what the project _is_.
 - `/tonone-onboard` calls this skill with an already-detected roster as a **Custom list**. It recommends; this skill writes. Neither writes `enabledPlugins` twice, and the roster is never negotiated in both places.
 - **Recommended default:** install the lean core (the preset, not the full 100) and lean on `/apex-route` for occasional long-tail needs — that combination gets a small "Available agent types" listing every session AND full access to all 100 specialists. Reserve installing an extra agent natively for one that `apex-stats` shows is used often enough that the per-route persona-read cost isn't worth paying repeatedly.

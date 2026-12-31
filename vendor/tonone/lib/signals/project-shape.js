@@ -605,11 +605,11 @@ function installCommands(roster) {
   const exact =
     "claude plugin install " +
     agentsFor(roster)
-      .map((a) => a + "@tonone-ai")
+      .map((a) => a + "@loxihart-tonone")
       .join(" ");
   return [exact].concat(
     (roster.bundles || []).map(
-      (b) => "claude plugin install " + b + "@tonone-ai",
+      (b) => "claude plugin install " + b + "@loxihart-tonone",
     ),
   );
 }

@@ -6,7 +6,7 @@
     "{{REPO}}": 365
   },
   "home_files": {
-    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : cache\n"
+    ".claude/plugins/cache/loxihart-tonone/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : cache\n"
   },
   "expect": {
     "stdout": "no memory yet"

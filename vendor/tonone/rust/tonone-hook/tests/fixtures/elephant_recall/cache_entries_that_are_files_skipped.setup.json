@@ -1,7 +1,7 @@
 {
   "home_files": {
-    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n",
-    ".claude/plugins/cache/tonone-ai/tonone/stray.txt": "x"
+    ".claude/plugins/cache/loxihart-tonone/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n",
+    ".claude/plugins/cache/loxihart-tonone/tonone/stray.txt": "x"
   },
   "expect": {
     "stdout": "migrated 2"

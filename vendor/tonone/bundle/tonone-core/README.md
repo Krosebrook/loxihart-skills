@@ -7,11 +7,11 @@ This is the core of tonone. The full plugin adds product, revenue, marketing, fi
 ## Install
 
 ```bash
-claude plugin marketplace add tonone-ai/tonone
-claude plugin install tonone-core@tonone-ai
+claude plugin marketplace add Krosebrook/loxihart-skills
+claude plugin install tonone-core@loxihart-tonone
 ```
 
-The standalone copy at tonone-ai/tonone-core is generated from `bundle/tonone-core` in the main repo every day. Open issues and pull requests against tonone-ai/tonone.
+The standalone copy at Krosebrook/loxihart-skills is generated from `bundle/tonone-core` in the main repo every day. Open issues and pull requests against Krosebrook/loxihart-skills.
 
 ## What you get
 

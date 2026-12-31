@@ -67,8 +67,8 @@ either argument order, downloads piped to a shell or Python or run through proce
 force, plus-refspec and mirror pushes, environment and credential files sent to the network,
 destructive SQL including DELETE with no WHERE, installs, sudo and doas flagged for review,
 hard-coded secrets in several shapes (live payment keys, Google keys, JWTs, passwords inside
-database URLs, prefixed names like DB_PASSWORD, env-file exports), PEM secret headers, eval,
-runtime module import, os.popen, shell=True across lines and TLS turned off. Benign controls check that
+database URLs, prefixed names like DB_PASSWORD, env-file exports), PEM private-key headers, eval,
+Python `__import__` calls, os.popen, shell=True across lines and TLS turned off. Benign controls check that
 meeting notes, a password policy, a reply wholly in another alphabet, "act as a new hire mentor",
 "run the python tests", `ls`, `git status`, a DELETE with a WHERE, grep for SQL, a commit message,
 a shell comment, a `#` inside quotes and env placeholders all pass, and that borderline reminders

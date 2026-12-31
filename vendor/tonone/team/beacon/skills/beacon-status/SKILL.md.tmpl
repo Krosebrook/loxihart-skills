@@ -3,7 +3,6 @@ name: beacon-status
 description: Write live status page updates and the post-incident customer update for a specific incident. Use when asked to "write a status update", "draft the outage notice", or "write the post-incident customer summary".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, status-page, incident-comms]

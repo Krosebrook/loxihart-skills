@@ -3,7 +3,6 @@ name: voice-recon
 description: Audit the voice-of-customer system — tag quality, survey coverage, reporting cadence, feedback loop closure. Read-only. Use when asked to "audit our customer feedback process", "how good is our ticket tagging", or "do we have a VoC program".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, voice-of-customer, recon]

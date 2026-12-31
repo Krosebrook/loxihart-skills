@@ -3,7 +3,6 @@ name: form-deal
 description: Deal a pre-vetted palette and type pairing for a trade and page kind, avoiding recent picks. Use when asked to "deal me a palette", "pick a starting palette and fonts", "re-deal", or "form-deal". A starting deal, not a verdict.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, palette, typography]

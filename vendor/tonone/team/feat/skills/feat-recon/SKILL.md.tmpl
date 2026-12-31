@@ -3,7 +3,6 @@ name: feat-recon
 description: Audit feature engineering code for leakage, quality issues, and pipeline correctness. Use when asked to "audit our feature pipeline", "is there data leakage", or "find feature quality issues".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.4.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [data-science, feature-engineering, recon]

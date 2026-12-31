@@ -3,7 +3,6 @@ name: bond-pip
 description: Build a performance improvement plan or a defensible termination process. Use when asked to "write a PIP", "prepare a termination", or "coach a manager through a performance exit".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, performance]

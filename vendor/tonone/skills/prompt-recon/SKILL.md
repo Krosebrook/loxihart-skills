@@ -3,7 +3,6 @@ name: prompt-recon
 description: Audit prompt library — duplication, quality, coverage gaps, version drift, eval alignment. Use when asked to "audit our prompt library", "find duplicate prompts", or "check for prompt version drift".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [ai-ops, prompt-engineering, recon]

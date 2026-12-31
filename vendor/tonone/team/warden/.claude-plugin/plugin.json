@@ -3,10 +3,14 @@
   "version": "1.23.0",
   "description": "Security engineer \u2014 IAM, secrets, compliance, threat modeling",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["security", "iam", "secrets", "compliance", "threat-modeling"]
+  "keywords": [
+    "security",
+    "iam",
+    "secrets",
+    "compliance",
+    "threat-modeling"
+  ]
 }

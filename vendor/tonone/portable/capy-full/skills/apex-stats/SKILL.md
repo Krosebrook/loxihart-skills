@@ -3,7 +3,6 @@ name: apex-stats
 description: Spawn-count analytics for the tonone roster — which agents this project actually uses, from local session transcripts. Use when "which agents do we actually use", "show tonone stats", "prune the roster", or before running apex-profile.
 allowed-tools: Read, Write, Bash, Glob
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, orchestration, stats]

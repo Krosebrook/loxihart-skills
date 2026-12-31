@@ -2,7 +2,7 @@
 
 Orientation map for this repo — 140 agents, 15 teams, 576 skills across `team/`. Read this first, then drill into the specific `agents/<name>.md` or `team/<agent>/skills/<skill>/SKILL.md` the task needs. Don't crawl the whole tree; use the indexes below.
 
-This map exists because the [platform repo](https://github.com/tonone-ai/platform) (`~/repos/tn/platform`, the tonone.ai showcase site) reads its catalog content from this repo, and that sync has drifted badly — see **Known drift** below. This file is the map platform's sync should follow to catch up, and the one any agent working in this repo should read before exploring.
+This map exists because the platform repo (`~/repos/tn/platform`, the tonone.ai showcase site) reads its catalog content from this repo, and that sync has drifted badly — see **Known drift** below. This file is the map platform's sync should follow to catch up, and the one any agent working in this repo should read before exploring.
 
 ## Two machine-readable indexes (read these, not the raw tree)
 

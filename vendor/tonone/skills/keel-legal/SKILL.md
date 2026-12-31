@@ -3,7 +3,6 @@ name: keel-legal
 description: Draft or review legal ops documents — NDA, MSA, SaaS agreement review checklist, vendor contract terms. Use when asked to "review this contract", "draft an NDA", "what should I look for in this agreement", or "build our contract review process".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, process, vendor, legal]

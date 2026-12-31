@@ -3,7 +3,6 @@ name: levy-recon
 description: Read-only audit of tax posture — entity map, nexus exposure, registration status, filing calendar, sales tax and VAT setup, credit capture. Use when asked to "audit our tax exposure", "do we have nexus problems", or "review our tax compliance".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, tax]

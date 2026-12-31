@@ -3,7 +3,6 @@ name: echo-panel
 description: Synthetic stakeholder panel — grounded personas react to a launch, pricing change, PRD, or message; returns ranked objections and messages to test. Use when asked to "simulate how users will react", "test this launch with a synthetic panel", "focus group this", or "pressure-test this message".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, user-research, simulation, panel]

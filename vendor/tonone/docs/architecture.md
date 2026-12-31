@@ -88,8 +88,8 @@ Every plugin level has a `plugin.json`:
   "name": "tonone",
   "version": "0.4.0",
   "description": "...",
-  "author": { "name": "tonone-ai", "url": "https://tonone.ai" },
-  "repository": "https://github.com/tonone-ai/tonone",
+  "author": { "name": "tonone-ai", "url": "" },
+  "repository": "",
   "license": "MIT",
   "keywords": ["agents", "engineering-team"]
 }
@@ -105,7 +105,7 @@ The marketplace registry (`.claude-plugin/marketplace.json`) lists all installab
 ```json
 {
   "name": "tonone-ai",
-  "owner": { "name": "tonone-ai", "url": "https://tonone.ai" },
+  "owner": { "name": "tonone-ai", "url": "" },
   "plugins": [
     {
       "name": "tonone",

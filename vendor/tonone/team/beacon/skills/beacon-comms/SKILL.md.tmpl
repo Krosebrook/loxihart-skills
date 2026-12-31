@@ -3,7 +3,6 @@ name: beacon-comms
 description: Build the incident communications plan — severity matrix, cadence, templates, roles, approval rules. Use when asked to "set up incident comms", "write outage notification templates", or "define our status update cadence".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, incident-comms, templates]

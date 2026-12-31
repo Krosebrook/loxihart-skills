@@ -3,7 +3,6 @@ name: stage-pick
 description: Evaluate and select conferences and sponsorships with ICP density, true cost, expected pipeline and a go/no-go call. Use when asked to "should we sponsor this conference", "pick which events to attend", "evaluate this sponsorship".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, sponsorship]

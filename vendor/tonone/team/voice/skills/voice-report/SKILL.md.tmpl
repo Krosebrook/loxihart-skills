@@ -3,7 +3,6 @@ name: voice-report
 description: Produce the voice-of-customer report — CSAT/NPS/CES drivers, ranked themes, product asks with evidence. Use when asked to "write the VoC report", "what are customers complaining about", or "summarize support feedback for product".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, voice-of-customer, reporting]

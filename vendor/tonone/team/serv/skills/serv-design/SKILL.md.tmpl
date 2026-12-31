@@ -3,7 +3,6 @@ name: serv-design
 description: Design a serverless architecture for a workload — runtime selection, event wiring, and scaling config. Use when asked to "design a serverless architecture", "should this be a Lambda", or "wire up events for functions".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, reliability, design]

@@ -3,7 +3,6 @@ name: copy-slop
 description: 'Run the deterministic copy-slop check on drafts or UI strings: AI-tell words, residue, em-dash and contrast-frame overuse, with waivers for client terms. Use when asked to "check for AI slop", "does this sound like AI", "run the slop check", or "lint this copy".'
 allowed-tools: Read, Write, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [design, content, ux-writing, lint]

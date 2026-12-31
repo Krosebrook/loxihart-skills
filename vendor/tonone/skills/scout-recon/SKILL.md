@@ -3,7 +3,6 @@ name: scout-recon
 description: Read-only audit of the outbound engine — ICP, list quality, sequences, deliverability, handoff. Use when asked to "audit our outbound", "why is our SDR team not booking meetings", or "review our prospecting".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, outbound]

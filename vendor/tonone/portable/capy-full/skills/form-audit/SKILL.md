@@ -4,7 +4,6 @@ description: |
   Use when asked to audit UI for visual quality, design consistency, brand alignment, or design system compliance before launch. Examples: "audit our UI", "check visual consistency", "is our UI on-brand", "design QA before launch".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, audit]

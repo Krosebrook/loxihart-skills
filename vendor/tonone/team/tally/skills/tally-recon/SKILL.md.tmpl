@@ -3,7 +3,6 @@ name: tally-recon
 description: Read-only audit of planning and forecasting — plan existence, driver coverage, forecast accuracy, headcount-to-GL tie-out, budget owner cadence. Use when asked to "audit our budget process", "how accurate is our forecast", or "review our planning model".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, fpa]

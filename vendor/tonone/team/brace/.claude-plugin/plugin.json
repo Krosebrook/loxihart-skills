@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Support engineer -- ticket workflow design, SLA architecture, knowledge base, escalation paths, and support operations at scale",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "support",

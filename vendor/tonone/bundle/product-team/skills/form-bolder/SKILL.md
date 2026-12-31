@@ -3,7 +3,6 @@ name: form-bolder
 description: Make a timid design bolder. Use when asked to "make it bolder", "more punch", "too safe", or "it looks generic".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, bolder]

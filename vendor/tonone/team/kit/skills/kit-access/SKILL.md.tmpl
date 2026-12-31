@@ -3,7 +3,6 @@ name: kit-access
 description: Run an access review — entitlement export, owner attestation, orphan and privilege cleanup, evidence for auditors. Use when asked to "run an access review", "clean up user permissions", "prepare SOC2 access review evidence".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, access-review]

@@ -3,7 +3,6 @@ name: drip-flow
 description: Design lifecycle and nurture flows with triggers, timing, exit conditions, segmentation and success metrics. Use when asked to "design an onboarding email flow", "build a nurture program", "set up a win-back campaign".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, lifecycle]

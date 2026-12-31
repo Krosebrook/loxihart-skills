@@ -3,7 +3,6 @@ name: attrib-recon
 description: Read-only audit of marketing measurement — tracking, attribution model, data quality and reporting trust. Use when asked to "audit our marketing attribution", "can we trust our marketing numbers", "review marketing measurement".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, measurement]

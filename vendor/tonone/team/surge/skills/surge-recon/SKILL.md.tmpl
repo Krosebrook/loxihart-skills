@@ -3,7 +3,6 @@ name: surge-recon
 description: Growth state reconnaissance — scan onboarding flows, acquisition channels, funnels, and experiment logs for current growth state. Use when asked to "what's our growth state", "audit the funnel", "what growth experiments have we run", or before designing new growth experiments.
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, growth, recon]

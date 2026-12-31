@@ -3,7 +3,6 @@ name: keel-cadence
 description: Design meeting and communication cadence — what meetings to run, how often, who attends, and what decisions they make. Use when asked to "design our meeting structure", "what meetings should we have", "reduce meeting load", or "build our operating rhythm".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, process, vendor, cadence]

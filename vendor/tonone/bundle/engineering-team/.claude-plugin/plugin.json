@@ -3,10 +3,12 @@
   "version": "1.23.0",
   "description": "Engineering team \u2014 15 agents: Apex, Forge, Relay, Spine, Flux, Warden, Vigil, Prism, Cortex, Touch, Volt, Atlas, Lens, Proof, Pave",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "engineering-team", "bundle"]
+  "keywords": [
+    "agents",
+    "engineering-team",
+    "bundle"
+  ]
 }

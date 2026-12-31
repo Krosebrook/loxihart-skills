@@ -4,7 +4,6 @@ description: |
   Use when asked to improve activation, map the growth funnel, identify growth levers, or design a referral program. Examples: "how do we grow faster", "improve our activation rate", "design a referral program", "what are our best growth levers", "map our growth funnel".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, growth, activation]

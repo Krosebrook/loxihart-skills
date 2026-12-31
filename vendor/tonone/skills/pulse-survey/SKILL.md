@@ -3,7 +3,6 @@ name: pulse-survey
 description: Design engagement surveys, eNPS pulses, and the action loop that follows. Use when asked to "run an engagement survey", "measure eNPS", or "design a pulse survey".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, engagement]

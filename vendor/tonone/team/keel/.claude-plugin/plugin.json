@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Operations engineer -- process design, vendor management, legal ops, compliance, OKR execution, and cross-functional coordination",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "operations",

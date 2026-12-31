@@ -3,7 +3,6 @@ name: pilot-launch
 description: Run launch coordination — T-minus plan, readiness gates, go/no-go checklist, rollback, comms sequence. Use when asked to "coordinate the launch", "build a go/no-go checklist", "plan launch readiness".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, launch]

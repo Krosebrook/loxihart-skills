@@ -3,7 +3,6 @@ name: dock-space
 description: Plan space — attendance model, seat ratio, lease decision, layout mix, cost scenarios for office or coworking. Use when asked to "plan our office space", "should we renew the lease", "design a hybrid desk policy".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, space-planning]

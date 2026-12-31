@@ -3,7 +3,6 @@ name: keel-okr
 description: Design and run OKR program — company objectives, team key results, cascade design, and quarterly review cadence. Use when asked to "design our OKRs", "are our OKRs good", "cascade goals to teams", or "run a quarterly OKR review".
 allowed-tools: Read, Bash, Glob, Grep, WebFetch, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, process, vendor, okr]

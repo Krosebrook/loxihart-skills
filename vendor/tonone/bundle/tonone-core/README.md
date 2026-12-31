@@ -2,7 +2,7 @@
 
 An engineering team for Claude Code. Fifteen specialist agents and 85 skills, led by **Apex**, the engineering lead, which scopes each request and routes it to the right specialists.
 
-This is the core of [tonone](https://github.com/tonone-ai/tonone). The full plugin adds product, revenue, marketing, finance, people, operations, support, legal, design, data science, security operations, developer experience, infrastructure specialist and AI operations teams (15 teams, 140 agents, 573 skills).
+This is the core of tonone. The full plugin adds product, revenue, marketing, finance, people, operations, support, legal, design, data science, security operations, developer experience, infrastructure specialist and AI operations teams (15 teams, 140 agents, 573 skills).
 
 ## Install
 
@@ -11,7 +11,7 @@ claude plugin marketplace add tonone-ai/tonone
 claude plugin install tonone-core@tonone-ai
 ```
 
-The standalone copy at [tonone-ai/tonone-core](https://github.com/tonone-ai/tonone-core) is generated from `bundle/tonone-core` in the main repo every day. Open issues and pull requests against [tonone-ai/tonone](https://github.com/tonone-ai/tonone).
+The standalone copy at tonone-ai/tonone-core is generated from `bundle/tonone-core` in the main repo every day. Open issues and pull requests against tonone-ai/tonone.
 
 ## What you get
 
@@ -51,4 +51,4 @@ tonone-core is markdown plus two small local, read-only Python scripts (`merge_f
 
 ## License
 
-MIT. Source and issues: https://github.com/tonone-ai/tonone
+MIT. Source and issues: 

@@ -3,7 +3,6 @@ name: patch-triage
 description: Triage a set of CVEs — CVSS + EPSS + KEV scoring, prioritization, and recommended remediation order. Use when asked to "triage these CVEs", "which vulnerabilities matter", or "prioritize our patching".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.5.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [security, vulnerability-management, triage]

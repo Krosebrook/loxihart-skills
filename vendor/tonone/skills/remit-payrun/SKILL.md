@@ -3,7 +3,6 @@ name: remit-payrun
 description: Prepare and control a payment run — invoice selection by terms, match status, duplicate check, cash availability, dual approval, release and remittance. Use when asked to "prepare the payment run", "pay this week's bills", or "optimize payment timing".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, payment-run]

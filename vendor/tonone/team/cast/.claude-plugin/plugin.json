@@ -3,10 +3,14 @@
   "version": "1.23.0",
   "description": "Data Science Team \u2014 Cast: Time series forecasting \u2014 demand prediction, trend analysis, seasonal decomposition",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "data-science-team", "cast", "data-science", "ml"]
+  "keywords": [
+    "agents",
+    "data-science-team",
+    "cast",
+    "data-science",
+    "ml"
+  ]
 }

@@ -3,7 +3,6 @@ name: attrib-model
 description: Build multi-touch attribution and incrementality-calibrated channel ROI, and assess marketing-mix model readiness. Use when asked to "build a multi-touch attribution model", "calculate channel ROI", "should we do marketing mix modeling".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, attribution]

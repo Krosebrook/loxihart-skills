@@ -3,7 +3,6 @@ name: copy-audit
 description: 'Audit UX copy in a product or codebase: find passive errors, generic labels, missing states, and AI-sounding slop. Use when asked to "audit our UX copy", "our error messages are bad", or "review the microcopy".'
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.3.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [design, content, ux-writing, audit]

@@ -3,7 +3,6 @@ name: quota-territory
 description: Design territories and quotas — account segmentation, fairness, assignment rules. Use when asked to "design sales territories", "set quotas", or "rebalance territories".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, territory]

@@ -3,7 +3,6 @@ name: bond-recon
 description: Read-only audit of employee relations cases, policies, PIPs, and termination practices. Use when asked to "audit our ER process", "review our HR policies", or "how risky are our terminations".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, employee-relations]

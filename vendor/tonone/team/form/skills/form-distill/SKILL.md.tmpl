@@ -3,7 +3,6 @@ name: form-distill
 description: Strip a design to its essence. Use when asked to "simplify this", "distill it", "too cluttered", or "cut it down".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, visual, distill]

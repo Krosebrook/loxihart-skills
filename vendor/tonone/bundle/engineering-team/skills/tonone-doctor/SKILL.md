@@ -3,7 +3,6 @@ name: tonone-doctor
 description: 'Read-only health report for tonone state — corrupt .tonone/ files, hook wiring, drift between skills, mirror, bundles and index. Use when asked to "run tonone doctor", "check tonone health", "why is tonone broken", or "diagnose my setup".'
 allowed-tools: Bash, Read
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [doctor, health, diagnostics, hooks]

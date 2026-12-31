@@ -3,7 +3,6 @@ name: move-moments
 description: Catalogue of scroll and hero motion moments with implementation sketches and reduced-motion fallbacks. Use when asked for "a hero animation", "scroll effects", "scrollytelling", or "make the landing page feel alive". Picks at most 1-2 per page, scaled by MOTION_INTENSITY.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [design, motion, scroll, hero]

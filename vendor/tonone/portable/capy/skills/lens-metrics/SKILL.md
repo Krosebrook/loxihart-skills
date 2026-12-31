@@ -2,7 +2,6 @@
 name: lens-metrics
 description: Produce a metrics definition doc — name, formula, data source, segmentation, SQL or event tracking spec, and what good/bad looks like, for a product area. Use when asked to "define KPIs", "metrics framework", "what should we measure", "north star metric", or "instrument this feature".
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, analytics, bi, metrics]

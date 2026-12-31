@@ -3,7 +3,6 @@ name: reply-recon
 description: Audit support reply quality — macro library health, tone consistency, language coverage, AI draft risk. Read-only. Use when asked to "audit our support macros", "review how our replies sound", or "check our canned responses".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, macros, recon]

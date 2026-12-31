@@ -3,7 +3,6 @@ name: levy-credits
 description: R&D tax credit and incentive capture — qualified activity scoping, QRE build, documentation standard, Section 174 treatment, payroll offset for startups. Use when asked to "claim R&D credits", "estimate our R&D tax credit", or "set up tax credit documentation".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, r-and-d-credit]

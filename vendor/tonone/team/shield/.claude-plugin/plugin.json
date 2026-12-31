@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Regulatory risk assessment \u2014 GDPR exposure, CCPA, FTC rules, financial regulation, export controls",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "regulatory",

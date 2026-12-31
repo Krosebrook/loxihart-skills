@@ -3,7 +3,6 @@ name: scout-sequence
 description: Write the outbound sequence — multi-touch cadence, copy, A/B plan, handoff rules. Use when asked to "write an outbound sequence", "draft cold emails", or "build a cadence".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, sequences]

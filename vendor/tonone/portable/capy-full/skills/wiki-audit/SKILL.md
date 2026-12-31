@@ -3,7 +3,6 @@ name: wiki-audit
 description: Score KB articles for quality and freshness and decide keep, fix, merge, or retire with a prioritized work queue. Use when asked to "audit these help articles", "clean up our knowledge base", or "find stale articles".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, knowledge-base, content-audit]

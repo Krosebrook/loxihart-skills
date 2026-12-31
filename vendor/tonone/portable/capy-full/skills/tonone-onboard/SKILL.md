@@ -3,7 +3,6 @@ name: tonone-onboard
 description: 'First-run onboarding — detect what kind of project this is, recommend a four-agent roster instead of all 100, and print the one-line install command. Use when asked "how do I use tonone", "which agents do I need", "what can tonone do", "show me around", or "first steps".'
 allowed-tools: Bash, Read, AskUserQuestion
 version: 0.9.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [onboarding, getting-started, roster, recommendation]

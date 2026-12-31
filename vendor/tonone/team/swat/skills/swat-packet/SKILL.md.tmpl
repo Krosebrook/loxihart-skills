@@ -3,7 +3,6 @@ name: swat-packet
 description: Build the engineering escalation packet — repro steps, evidence, impact, workaround, severity, owner. Use when asked to "escalate this to engineering", "write a bug report from this ticket", or "prepare a repro packet".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, escalation, bug-report]

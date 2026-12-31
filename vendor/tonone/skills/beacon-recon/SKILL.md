@@ -3,7 +3,6 @@ name: beacon-recon
 description: Audit incident communications readiness — status page, templates, cadence, subscriber coverage, timing of past incidents. Read-only. Use when asked to "audit our incident comms", "are we ready for an outage", or "check our status page setup".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, incident-comms, recon]

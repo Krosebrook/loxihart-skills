@@ -3,7 +3,6 @@ name: tune-finetune
 description: Design a fine-tuning pipeline — PEFT config, dataset format, training loop, and evaluation. Use when asked to "fine-tune a model", "set up a LoRA config", or "should we fine-tune or prompt".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.4.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [data-science, fine-tuning, finetune]

@@ -3,10 +3,12 @@
   "version": "1.23.0",
   "description": "Marketing team — 9 agents: Attrib, Buzz, Drip, Ink, Pitch, Reach, Stack, Stage, Vox",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "marketing-team", "bundle"]
+  "keywords": [
+    "agents",
+    "marketing-team",
+    "bundle"
+  ]
 }

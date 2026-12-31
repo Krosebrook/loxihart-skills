@@ -3,7 +3,6 @@ name: deal-proposal
 description: B2B proposal generator — from deal context (ICP, pain, pricing, timeline) produces a full proposal (exec summary, solution, pricing, timeline, ROI, next steps). Use when asked to "write a proposal", "draft our deck for this deal", "build a proposal for this customer", or "generate a proposal".
 allowed-tools: Read, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, sales, revenue, proposal]

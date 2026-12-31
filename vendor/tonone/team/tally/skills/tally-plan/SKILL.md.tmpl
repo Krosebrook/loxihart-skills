@@ -3,7 +3,6 @@ name: tally-plan
 description: Build the annual operating plan — revenue drivers, headcount plan, department budgets, base/upside/downside scenarios, and planning calendar. Use when asked to "build the annual plan", "create next year's budget", or "build an operating plan".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, budget]

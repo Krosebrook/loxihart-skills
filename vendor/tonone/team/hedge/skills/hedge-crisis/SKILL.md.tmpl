@@ -3,7 +3,6 @@ name: hedge-crisis
 description: Build crisis playbooks — severity ladder, roles, decision triggers, comms templates, exercise scripts. Use when asked to "build a crisis playbook", "prepare for a data breach or outage crisis", "run a tabletop exercise".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, crisis]

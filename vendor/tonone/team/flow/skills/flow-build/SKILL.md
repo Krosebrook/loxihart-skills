@@ -3,7 +3,6 @@ name: flow-build
 description: Build an automation spec and implementation — tool selection, trigger and steps, error handling, tests, ownership. Use when asked to "automate this process", "build a workflow in n8n", "write an automation spec".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, build]

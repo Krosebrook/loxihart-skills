@@ -3,7 +3,6 @@ name: spend-recon
 description: Read-only audit of company spend — category and vendor map, SaaS license waste, renewal exposure, card and T&E policy, maverick spend, savings pipeline. Use when asked to "audit our spend", "where are we overspending", or "find savings in our vendors".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, procurement]

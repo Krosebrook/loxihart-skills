@@ -3,7 +3,6 @@ name: ink-brief
 description: Content brief generator — topic or keyword in, complete brief out (target keyword, search intent, structure, internal links, word count, CTA, competitive gaps). Use when asked to "write a content brief", "brief this blog post", "plan this article", or "what should we cover for [keyword]".
 allowed-tools: Read, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, content, marketing, brief]

@@ -3,7 +3,6 @@ name: ledger-revrec
 description: Apply ASC 606 to a revenue stream — contract identification, performance obligations, transaction price, allocation, recognition schedule, deferred revenue rollforward. Use when asked to "recognize this revenue", "apply ASC 606", or "build a deferred revenue schedule".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, revenue-recognition]

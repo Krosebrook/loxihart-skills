@@ -3,7 +3,6 @@ name: visa-expand
 description: Choose the employment vehicle for a new country and plan the first hire. Use when asked to "hire in a new country", "should we use an EOR or open an entity", or "set up international payroll".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, eor-entity]

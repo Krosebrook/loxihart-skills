@@ -3,7 +3,6 @@ name: flow-runbook
 description: Convert a runbook into automation — classify each step, climb the automation ladder safely, and roll out in stages. Use when asked to "turn this runbook into automation", "automate our SOP", "convert manual checklist to workflow".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, runbooks]

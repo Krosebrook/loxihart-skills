@@ -3,7 +3,6 @@ name: stage-run
 description: Plan and execute an event or webinar end-to-end with pre-event outreach, on-site playbook, follow-up and ROI report. Use when asked to "plan our conference presence", "run a webinar", "build an event follow-up plan".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, event-execution]

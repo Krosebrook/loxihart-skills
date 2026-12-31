@@ -3,7 +3,6 @@ name: wage-equity
 description: Run pay equity regression audits and design equity refresh programs. Use when asked to "audit pay equity", "run a gender pay gap analysis", or "design an equity refresh".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, pay-equity]

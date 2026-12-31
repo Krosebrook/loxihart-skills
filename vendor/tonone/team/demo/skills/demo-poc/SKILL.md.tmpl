@@ -3,7 +3,6 @@ name: demo-poc
 description: Run a POC or pilot — success criteria, timebox, plan, exit decision. Use when asked to "scope a POC", "plan a pilot", or "set POC success criteria".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, poc]

@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Program & Project Management — program charters, dependency maps, RAID logs, milestone tracking, launch coordination, delivery risk",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "program-management",

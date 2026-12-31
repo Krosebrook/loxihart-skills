@@ -4,7 +4,6 @@ description: |
   Use when asked to analyze a funnel, find where users drop off, diagnose low conversion or activation, set up OKRs, or measure whether a feature works. Examples: "analyze our funnel", "why is activation low", "where are users dropping off", "is this feature working".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, analytics, funnel]

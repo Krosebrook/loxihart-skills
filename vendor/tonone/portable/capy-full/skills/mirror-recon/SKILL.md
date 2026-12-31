@@ -3,7 +3,6 @@ name: mirror-recon
 description: Audit the support quality program — scorecard design, sampling coverage, calibration, coaching follow-through. Read-only. Use when asked to "audit our support QA", "how good is our ticket review process", or "is our quality scoring reliable".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, quality, recon]

@@ -3,7 +3,6 @@ name: spine-debt
 description: List every `shortcut:` comment in the codebase as a debt ledger ranked by blast radius, with limits and upgrade paths. Use when asked to "list the shortcuts", "show tech debt ledger", "what did we defer", or "what did we cut corners on".
 allowed-tools: Read, Bash, Glob, Grep, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, backend, debt, ledger]

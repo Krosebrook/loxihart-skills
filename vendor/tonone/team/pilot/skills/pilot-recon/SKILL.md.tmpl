@@ -3,7 +3,6 @@ name: pilot-recon
 description: Read-only audit of delivery health — active programs, schedule slip, dependency exposure, RAID hygiene. Use when asked to "audit our program health", "why do our projects slip", "review our delivery risks".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, program-management]

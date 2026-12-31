@@ -3,7 +3,6 @@ name: ink-seo
 description: SEO audit and keyword strategy — find real search opportunities and recommend the 1-3 changes most likely to grow converting organic traffic. Evidence-first; unknown metrics stay unknown. Use when asked to "improve our SEO", "do keyword research", "audit our SEO", or "why aren't we ranking".
 allowed-tools: Read, Write, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion
 version: 0.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, content, marketing, seo]

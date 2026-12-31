@@ -264,7 +264,6 @@ onboard-recon
 patch-plan
 patch-recon
 patch-triage
-pave-contribute
 pave-lsp
 perk-benefits
 perk-payroll

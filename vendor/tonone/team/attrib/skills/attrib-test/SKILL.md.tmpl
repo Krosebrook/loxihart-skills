@@ -3,7 +3,6 @@ name: attrib-test
 description: Design incrementality tests — geo experiments, audience holdouts, lift studies — with power, duration and readout plan. Use when asked to "run an incrementality test", "is our retargeting actually working", "design a geo holdout".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, incrementality]

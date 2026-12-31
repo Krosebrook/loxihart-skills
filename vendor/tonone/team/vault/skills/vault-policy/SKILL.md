@@ -3,7 +3,6 @@ name: vault-policy
 description: Write the treasury policy — bank structure and limits, investment policy statement, FX hedging rules, debt and facility review, payment controls. Use when asked to "write a treasury policy", "set an investment policy", or "review this venture debt term sheet".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, investment-policy]

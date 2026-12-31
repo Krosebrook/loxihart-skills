@@ -3,7 +3,6 @@ name: lodge-dmca
 description: Draft DMCA takedown notice or counter-notice. Use when asked to "file a DMCA takedown", "respond to a DMCA notice", or "draft a counter-notice".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.2.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [legal, filings, dmca]

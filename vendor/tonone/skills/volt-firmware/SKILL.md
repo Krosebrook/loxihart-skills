@@ -3,7 +3,6 @@ name: volt-firmware
 description: Firmware architecture spec for a described device — layer diagram, module responsibilities, HAL interfaces, state machines, RTOS decision. Use when asked to "design firmware architecture", "plan embedded firmware", "architect an IoT device", or "how should I structure this firmware".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, embedded, iot, firmware]

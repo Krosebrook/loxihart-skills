@@ -3,7 +3,6 @@ name: pulse-recon
 description: Read-only audit of people metrics, HRIS data quality, survey history, and reporting. Use when asked to "audit our people data", "what people metrics do we track", or "check our HR reporting".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, analytics]

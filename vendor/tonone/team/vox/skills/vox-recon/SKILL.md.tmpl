@@ -3,7 +3,6 @@ name: vox-recon
 description: Read-only audit of the current marketing function — spend, channel mix, org shape, metric ownership, plan quality. Use when asked to "audit our marketing", "review our marketing strategy", "where does our marketing money go".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, strategy]

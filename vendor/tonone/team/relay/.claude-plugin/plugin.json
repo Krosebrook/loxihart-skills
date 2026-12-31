@@ -3,10 +3,16 @@
   "version": "1.23.0",
   "description": "DevOps engineer \u2014 CI/CD, deployments, GitOps, developer experience",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["devops", "cicd", "deployments", "gitops", "dx", "ship", "pr"]
+  "keywords": [
+    "devops",
+    "cicd",
+    "deployments",
+    "gitops",
+    "dx",
+    "ship",
+    "pr"
+  ]
 }

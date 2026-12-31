@@ -3,7 +3,6 @@ name: flow-recon
 description: Read-only audit of manual work and existing automations — candidates, ROI, ownership, failure and cost hygiene. Use when asked to "audit our automations", "find what we should automate", "review our Zapier and n8n workflows".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, automation]

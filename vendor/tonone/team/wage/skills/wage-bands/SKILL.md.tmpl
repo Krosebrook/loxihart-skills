@@ -3,7 +3,6 @@ name: wage-bands
 description: Design or refresh pay bands, job levels, geo differentials, and market benchmarks. Use when asked to "build pay bands", "benchmark these roles", or "set a geo pay policy".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, pay-bands]

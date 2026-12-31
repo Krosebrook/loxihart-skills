@@ -3,7 +3,6 @@ name: spine-fix-build
 description: Resolve build, type-check, and lint failures with the smallest possible diff — one error class at a time, stop when green, never suppress. Use when asked to "fix the build", "fix type errors", "CI is red", "compile error", or "make tsc pass".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [engineering, backend, build, fix]

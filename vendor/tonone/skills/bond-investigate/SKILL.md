@@ -3,7 +3,6 @@ name: bond-investigate
 description: Plan and run a workplace investigation from intake to findings and action. Use when asked to "investigate a complaint", "handle a harassment report", or "run an ER investigation".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, investigations]

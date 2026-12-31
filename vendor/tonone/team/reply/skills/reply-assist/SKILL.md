@@ -3,7 +3,6 @@ name: reply-assist
 description: Define AI draft-assist rules and guardrails for support replies — allowed topics, review gates, evaluation, rollback. Use when asked to "set up AI draft replies for support", "write guardrails for AI support responses", or "can AI answer our tickets".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, ai-assist, guardrails]

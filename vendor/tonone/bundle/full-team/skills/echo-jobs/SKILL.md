@@ -3,7 +3,6 @@ name: echo-jobs
 description: Jobs-to-Be-Done analysis — from a product, user descriptions, transcripts, or tickets, produce a JTBD job map with switching forces and opportunity ranking. Use when asked to "find the JTBD", "what jobs are users hiring us for", or "why are users switching".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, user-research, jobs]

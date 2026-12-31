@@ -3,7 +3,6 @@ name: stack-clean
 description: Plan CRM data hygiene and UTM governance — deduplication, naming taxonomy, validation rules and decay policy. Use when asked to "clean up our CRM data", "fix our UTM tracking", "set up campaign naming conventions".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, data-hygiene]

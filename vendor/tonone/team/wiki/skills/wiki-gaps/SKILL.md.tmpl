@@ -3,7 +3,6 @@ name: wiki-gaps
 description: Mine ticket and search data for knowledge base content gaps, rank by volume and deflectability, and brief writers. Use when asked to "find KB content gaps", "what articles should we write next", or "which tickets could docs have prevented".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, knowledge-base, content-gaps]

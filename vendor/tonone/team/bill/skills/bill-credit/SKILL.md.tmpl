@@ -3,7 +3,6 @@ name: bill-credit
 description: Set credit policy — new customer credit checks, payment terms by tier, credit limits, holds, deposits, and subscription billing operating standards. Use when asked to "set a credit policy", "what payment terms should we offer", or "extend credit to this customer".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, credit-policy]

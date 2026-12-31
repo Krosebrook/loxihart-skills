@@ -3,7 +3,6 @@ name: grow-ladder
 description: Design career ladders, skills matrices, and promotion criteria. Use when asked to "build a career ladder", "create a skills matrix", or "define promotion criteria".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, career-ladders]

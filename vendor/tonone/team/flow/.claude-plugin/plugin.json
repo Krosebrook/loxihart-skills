@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Process Automation & Internal Tooling Ops — workflow automation (Zapier/n8n/scripts), no-code ops tools, automation ROI, runbook-to-automation conversion",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "automation",

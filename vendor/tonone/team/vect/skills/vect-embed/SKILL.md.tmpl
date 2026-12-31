@@ -3,7 +3,6 @@ name: vect-embed
 description: Design an embedding pipeline — model selection, chunking, and indexing strategy. Use when asked to "build an embedding pipeline", "design chunking and indexing", or "which embedding model should we use".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.4.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [data-science, embeddings, vector-search, embed]

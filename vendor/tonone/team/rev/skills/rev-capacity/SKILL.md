@@ -3,7 +3,6 @@ name: rev-capacity
 description: Build the bookings capacity model — ramped reps, quota, attainment, hiring plan. Use when asked to "build a capacity plan", "how many reps do we need", or "set quotas for next year".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, capacity]

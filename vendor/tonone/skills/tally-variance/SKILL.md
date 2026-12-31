@@ -3,7 +3,6 @@ name: tally-variance
 description: Budget-vs-actual variance analysis — materiality filter, price/volume/mix decomposition, driver commentary, reforecast decision. Use when asked to "explain the variance", "run budget vs actual", or "why did we miss plan".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [finance, variance-analysis]

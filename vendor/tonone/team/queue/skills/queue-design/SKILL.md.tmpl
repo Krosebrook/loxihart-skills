@@ -3,7 +3,6 @@ name: queue-design
 description: Design a message queuing or streaming architecture for a workload. Use when asked "should we use Kafka or SQS", "design a queue architecture", or "design event streaming".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, messaging, design]

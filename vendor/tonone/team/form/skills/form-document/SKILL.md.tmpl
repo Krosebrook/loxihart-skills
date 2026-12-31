@@ -3,7 +3,6 @@ name: form-document
 description: Derive or refresh DESIGN.md from shipped code and tokens, not intentions. Use when asked to "document the design system", "write DESIGN.md", or "refresh DESIGN.md". Frequency-ranks real values, flags one-offs as drift, diffs instead of overwriting.
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 version: 0.1.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, design, design-system, documentation]

@@ -3,10 +3,14 @@
   "version": "1.23.0",
   "description": "Security Operations Team \u2014 Sast: Application security \u2014 SAST/DAST scanning, code security review, secure SDLC design",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "secops-team", "sast", "security", "secops"]
+  "keywords": [
+    "agents",
+    "secops-team",
+    "sast",
+    "security",
+    "secops"
+  ]
 }

@@ -1,7 +1,0 @@
-{
-  "agents": "spine\nwarden\n",
-  "stdin_raw": "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"gh pr create\"",
-  "gh": {
-    "body_out": "b"
-  }
-}

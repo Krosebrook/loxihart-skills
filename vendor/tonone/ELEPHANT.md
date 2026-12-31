@@ -1,5 +1,5 @@
 ---
-> Team memory managed by [🐘 elephant](https://github.com/tonone-ai/elephant) — commit this file with your changes. Shared across sessions, repos, and teammates.
+> Team memory managed by 🐘 elephant — commit this file with your changes. Shared across sessions, repos, and teammates.
 ---
 
 [!!] 2026-05-08 21:35 : feat(ops-team): PR #88 merged — 4 new agents (Mint/Folk/Keel/Brace), 32 skills, 244 tests; 27→31 agents, 145→177 skills, v1.2.0, bundle/operations-team added — @fatih

@@ -9,18 +9,8 @@
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-update-check.js\"",
-            "timeout": 8
-          },
-          {
-            "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-skill-gate.js\"",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" star_ask",
-            "timeout": 5
           },
           {
             "type": "command",
@@ -53,16 +43,6 @@
             "type": "command",
             "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" session_tracker",
             "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" pr_attribution",
-            "timeout": 10
           }
         ]
       },

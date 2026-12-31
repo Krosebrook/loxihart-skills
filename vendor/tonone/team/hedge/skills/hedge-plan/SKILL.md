@@ -3,7 +3,6 @@ name: hedge-plan
 description: Write a business continuity plan — business impact analysis, RTO/RPO tiers, recovery strategies, test calendar. Use when asked to "write our BCP", "define RTO and RPO", "build a disaster recovery plan".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, continuity]

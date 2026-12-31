@@ -1,7 +1,7 @@
 # tonone-mcp
 
 MCP server that answers one question for an AI agent: _which tonone specialist should handle this task?_
-It serves the catalog of [tonone](https://github.com/tonone-ai/tonone) — 140 agents across 15 teams and 573 skills — read-only, no network, no credentials.
+It serves the catalog of tonone — 140 agents across 15 teams and 573 skills — read-only, no network, no credentials.
 
 ## Tools
 

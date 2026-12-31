@@ -3,7 +3,6 @@ name: hire-scorecard
 description: Design role scorecards, structured interview loops, question banks, and rating rubrics. Use when asked to "write a scorecard", "design an interview loop", or "make our interviews structured".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, interviewing]

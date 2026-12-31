@@ -42,5 +42,3 @@ wrong, the concrete case that breaks it, and the smallest fix.
 
 - Do not run the PR's code or tests. CI does that; judge the tests by reading them.
   Find bypasses by reading the patterns and describing the input, not by executing it.
-- Do not touch `vendor/tonone/` findings unless the PR edits vendored files directly
-  instead of adding a patch in `.github/scripts/patch_tonone.py`.

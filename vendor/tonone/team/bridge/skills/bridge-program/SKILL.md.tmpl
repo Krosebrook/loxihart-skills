@@ -3,7 +3,6 @@ name: bridge-program
 description: Design the partner program — types, tiers, economics, deal registration. Use when asked to "design a partner program", "set reseller margins", or "build a referral program".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, program]

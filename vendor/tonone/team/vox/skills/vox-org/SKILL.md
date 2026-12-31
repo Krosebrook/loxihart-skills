@@ -3,7 +3,6 @@ name: vox-org
 description: Design the marketing team structure, hiring order, ownership map and agency/in-house split. Use when asked to "design our marketing org", "who should we hire first in marketing", "set up the marketing team structure".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [marketing, org-design]

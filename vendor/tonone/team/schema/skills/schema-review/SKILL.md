@@ -3,7 +3,6 @@ name: schema-review
 description: Review an API schema for consistency, completeness, and developer ergonomics. Use when asked to "review this API schema", "is this spec consistent", or "assess schema ergonomics".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.6.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [devex, api-schema, review]

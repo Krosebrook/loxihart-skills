@@ -3,10 +3,8 @@
   "version": "1.23.0",
   "description": "Spend management and procurement — purchasing policy, contract renewals, vendor consolidation, approval workflows, SaaS and T&E spend control",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
   "keywords": [
     "procurement",

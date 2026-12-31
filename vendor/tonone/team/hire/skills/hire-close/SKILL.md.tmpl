@@ -3,7 +3,6 @@ name: hire-close
 description: Plan and run offer, negotiation, and close for a candidate, with pipeline velocity tracking. Use when asked to "close this candidate", "plan the offer call", or "reduce offer declines".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, offers]

@@ -3,7 +3,6 @@ name: perk-benefits
 description: Design a benefits package or run a benefits renewal. Use when asked to "design our benefits", "prepare for renewal", or "should we change health plans".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, benefits]

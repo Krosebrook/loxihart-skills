@@ -3,7 +3,6 @@ name: visa-relocate
 description: Plan visa sponsorship, relocation, and cross-border remote work for an employee. Use when asked to "sponsor a visa", "relocate an employee abroad", or "approve working from another country".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [people, immigration]

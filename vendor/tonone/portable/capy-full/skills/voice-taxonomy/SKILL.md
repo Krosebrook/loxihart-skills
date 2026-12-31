@@ -3,7 +3,6 @@ name: voice-taxonomy
 description: Design the ticket tagging taxonomy — contact drivers, product areas, sentiment, governance and tagging rules. Use when asked to "design our ticket tags", "clean up our tagging", or "build a contact reason taxonomy".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [support, tagging, taxonomy]

@@ -3,7 +3,6 @@ name: terra-drift
 description: Design a Terraform drift detection and remediation workflow. Use when asked to "detect Terraform drift", "our state does not match reality", or "build a drift remediation workflow".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.7.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [infrastructure, terraform, iac, drift]

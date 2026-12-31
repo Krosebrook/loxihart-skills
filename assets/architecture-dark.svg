@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="skills-title-dark skills-desc-dark">
   <title id="skills-title-dark">Loxihart Skills Architecture</title>
-  <desc id="skills-desc-dark">Entrypoints feed 6 first-party portable plugin packs (105 skills) plus isolated vendor/tonone, verified by SHA-pinned CI and Codespaces.</desc>
+  <desc id="skills-desc-dark">Entrypoints feed 6 first-party portable plugin packs (105 skills) plus vendor/tonone, verified by SHA-pinned CI and Codespaces.</desc>
   <defs>
     <pattern id="grid-skills-dark" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#161B22" stroke-width="1"/>
@@ -69,7 +69,7 @@
 
   <!-- Isolated vendor lane -->
   <rect x="366" y="268" width="468" height="56" rx="5" fill="#1B222C" stroke="#30363D" stroke-dasharray="4 3" stroke-width="1"/>
-  <text x="380" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#C9D1D9">vendor/tonone (Isolated Third-Party Snapshot, MIT)</text>
+  <text x="380" y="291" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#C9D1D9">vendor/tonone (Isolated Pack, MIT)</text>
   <text x="380" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8B949E">189 skills + 100 agents kept separate from first-party defaults (see NOTICE.md)</text>
 
   <!-- Connector 2 -> 3 -->

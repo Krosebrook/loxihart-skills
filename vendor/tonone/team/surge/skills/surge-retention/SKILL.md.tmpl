@@ -3,7 +3,6 @@ name: surge-retention
 description: Retention diagnosis and intervention plan — analyze the retention curve, find the primary drop-off, and produce a specific intervention plan with expected impact. Use when asked to "improve retention", "why are users churning", "reduce churn", "win-back campaign", or "users aren't coming back".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Task, TodoWrite, AskUserQuestion
 version: 0.6.4
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [product, growth, retention]

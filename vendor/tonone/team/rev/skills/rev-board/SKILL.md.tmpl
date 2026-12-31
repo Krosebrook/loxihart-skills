@@ -3,7 +3,6 @@ name: rev-board
 description: Write the board revenue narrative — bookings, pipeline, forecast, risks, asks. Use when asked to "prep the board revenue update", "write the revenue section of the board deck", or "explain the quarter to the board".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [revenue, board]

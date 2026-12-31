@@ -3,10 +3,13 @@
   "version": "1.23.0",
   "description": "Design Team \u2014 Hue: Color palette design \u2014 semantic tokens, dark/light mode, WCAG contrast compliance",
   "author": {
-    "name": "tonone-ai",
-    "url": "https://tonone.ai"
+    "name": "tonone contributors"
   },
-  "repository": "https://github.com/tonone-ai/tonone",
   "license": "MIT",
-  "keywords": ["agents", "design-team", "hue", "design"]
+  "keywords": [
+    "agents",
+    "design-team",
+    "hue",
+    "design"
+  ]
 }

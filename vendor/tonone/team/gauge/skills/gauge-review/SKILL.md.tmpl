@@ -3,7 +3,6 @@ name: gauge-review
 description: Build the MBR/QBR machine — metric tree, variance commentary rules, review template, attendee and rhythm design. Use when asked to "set up the monthly business review", "build a QBR template", "create the metric tree".
 allowed-tools: Read, Bash, Glob, Grep, Write, WebFetch, WebSearch, AskUserQuestion
 version: 1.0.0
-author: tonone-ai <hello@tonone.ai>
 license: MIT
 compatibility: Designed for Claude Code
 tags: [operations, reviews]

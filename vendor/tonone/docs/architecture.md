@@ -131,7 +131,8 @@ owns them, so there is nothing to install at skill granularity.
 ### Install Flow
 
 ```
-/plugin marketplace add Krosebrook/loxihart-skills     ← registers the marketplace
+git clone https://github.com/Krosebrook/loxihart-skills
+/plugin marketplace add ./loxihart-skills/vendor/tonone   ← registers the loxihart-tonone marketplace
 /plugin install tonone@loxihart-tonone              ← installs root bundle (all 100 agents)
 /plugin install forge@loxihart-tonone               ← or install one agent
 ```

@@ -6,8 +6,10 @@ AGENT_DESCRIPTION
 
 In Claude Code:
 
+Clone https://github.com/Krosebrook/loxihart-skills first, then:
+
 ```
-/plugin marketplace add Krosebrook/loxihart-skills
+/plugin marketplace add ./loxihart-skills/vendor/tonone
 /plugin install AGENT_SLUG@loxihart-tonone
 ```
 

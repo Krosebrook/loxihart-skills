@@ -14,7 +14,7 @@ Copy this template for every script delivered. Fill in all sections — no place
 ## Overview
 
 What this script does, why it exists, and what problem it solves in plain English.
-Include any context about when/how it was built (e.g., "Deployed via Loxihart RMM to all Windows endpoints").
+Include any context about when/how it was built (e.g., "Deployed through the endpoint management tool to all Windows endpoints").
 
 ---
 
@@ -88,6 +88,7 @@ It does NOT silently continue past failures.
 
 **Windows:** `C:\ProgramData\Loxihart\Logs\<script-name>_<timestamp>.log`
 **Linux:** `/var/log/loxihart/<script-name>.log`
+Set `SCRIPT_LOG_DIR` to write somewhere else.
 
 Log format: `[HH:MM:SS] [LEVEL] message`
 
@@ -121,7 +122,7 @@ If rollback is not applicable, state why explicitly.
 - `set -euo pipefail` / `$ErrorActionPreference = "Stop"` — fails fast, no silent errors
 - Secrets via environment variables only — nothing hardcoded
 - Preflight dependency + privilege check before any changes
-- Timestamped structured logs to persistent Loxihart log path
+- Timestamped structured logs to persistent log path
 - Idempotent by default — safe to re-run without side effects
 - Cleanup trap / try-finally — no orphaned temp files or locks
 
@@ -138,5 +139,5 @@ If none, write "None identified."
 
 | Version | Date       | Author         | Notes           |
 |---------|------------|----------------|-----------------|
-| 1.0.0   | YYYY-MM-DD | Kyle Rosebrook | Initial release |
+| 1.0.0   | YYYY-MM-DD | [AUTHOR] | Initial release |
 ```

@@ -2,7 +2,7 @@
 name: task-decomposition
 description: Decompose complex multi-part requests into parallel workstreams with dependency tracking and integration planning. Use this skill whenever a request involves 3 or more distinct components, domains, or deliverables that could be worked on independently — even if the user doesn't explicitly ask for decomposition. Triggers on multi-deliverable requests like "build X + Y + Z", "create A, B, and C", "audit these 4 things", or any task where components span different domains (frontend + backend, research + writing + formatting, design + code + deploy). Also triggers when the user says "break this down", "decompose", "parallel plan", "workstreams", or "what are all the pieces". Even casual compound requests like "set up auth, database, and deployment" should activate this skill. Do NOT trigger on simple multi-step tasks within a single domain (e.g., "write a function that validates, transforms, and returns data" — that's one workstream with sequential steps, not parallel workstreams).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Task Decomposition & Parallel Reasoning
@@ -30,13 +30,13 @@ With this skill, Claude plans the workstream map first, then executes each strea
 - The user explicitly asked for a quick/LITE response
 - The task is conversational, not deliverable-oriented
 
-## Relationship to staff-engineer-v4
+## Relationship to engineering-staff-workflows
 
-**For engineering/build requests:** This skill activates *inside* staff-engineer-v4's Step 3 (Plan). Staff-engineer-v4 handles the outer loop (Clarify → Stack → Plan → Implement → Document → Critique). During the Plan step, if the implementation involves 3+ parallel workstreams, this skill structures those workstreams before staff-engineer-v4 proceeds to Implement.
+**For engineering/build requests:** This skill activates *inside* Step 4 (File and Module Plan) of `engineering-staff-workflows`, which handles the outer loop from Clarify through CI/CD and Documentation. During Step 4, if the implementation involves 3+ parallel workstreams, this skill structures those workstreams before Step 5 (Core Implementation) starts.
 
-**For non-engineering requests:** This skill operates standalone. Multi-part content creation, research tasks, audit projects, and operational work all benefit from workstream decomposition without needing staff-engineer-v4's engineering-specific workflow.
+**For non-engineering requests:** This skill operates standalone. Multi-part content creation, research tasks, audit projects, and operational work all benefit from workstream decomposition without needing the engineering-specific workflow.
 
-**Priority rule:** If both skills trigger, staff-engineer-v4 is the outer wrapper. Task Decomposition is the inner planning engine. They never compete — they layer.
+**Priority rule:** If both skills trigger, `engineering-staff-workflows` is the outer wrapper. Task Decomposition is the inner planning engine. They never compete; they layer.
 
 ---
 
@@ -117,7 +117,7 @@ For each workstream:
 1. Reference the cross-cutting decisions that constrain it
 2. Produce the deliverable or output
 3. Explicitly note what this workstream hands off to dependent workstreams
-4. If a workstream's deliverable is best produced by another installed skill (e.g., a docx by loxihart-doc-generator, a presentation by the pptx skill), name the skill and describe what it should produce — then either chain to it or flag it for the user
+4. If a workstream's deliverable is best produced by another installed skill (e.g., a Word document by the docx skill, a presentation by the pptx skill), name the skill and describe what it should produce, then either chain to it or flag it for the user
 
 **Depth balancing rule:** If you're running long on an early workstream, compress it. The user asked for N things — delivering 1 deeply and N-1 shallowly is worse than delivering all N at consistent medium depth. You can always go deeper on a specific stream if the user asks.
 
@@ -143,7 +143,7 @@ After all parallel workstreams are complete, explicitly handle integration:
 
 ## Examples
 
-### Example 1: Engineering build (nests inside staff-engineer-v4)
+### Example 1: Engineering build (nests inside engineering-staff-workflows)
 
 **User:** "Build an e-commerce platform with React frontend, Python API, PostgreSQL database, and Stripe payments"
 
@@ -154,12 +154,12 @@ After all parallel workstreams are complete, explicitly handle integration:
 
 ### Example 2: Content/operational (standalone)
 
-**User:** "Create a weekly newsletter edition with research brief, non-tech summary, and tech department deep-dive"
+**User:** "Create a product launch kit with a market research brief, a plain-language customer summary, and a technical deep-dive"
 
 **Workstream map:**
-- Cross-cutting: This week's theme/topic, key developments to cover
-- Parallel: Research brief (sources + analysis), Non-tech tier (accessible summary), Tech dept tier (technical depth)
-- Sequential: Final review (consistency across tiers), Formatting (HTML + Teams + docx)
+- Cross-cutting: Launch message, product facts and claims every piece must share
+- Parallel: Research brief (sources + analysis), Customer summary (plain language), Technical deep-dive (architecture and limits)
+- Sequential: Final review (same facts in all three), Formatting (HTML + docx)
 
 ### Example 3: Audit/analysis (standalone)
 

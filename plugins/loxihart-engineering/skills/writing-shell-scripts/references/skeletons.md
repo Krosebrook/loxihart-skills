@@ -10,7 +10,7 @@ Reference templates for Bash and PowerShell. Copy and fill in SCRIPT BODY sectio
 #!/usr/bin/env bash
 # Script: <name>.sh
 # Purpose: <one-line description>
-# Author: Kyle Rosebrook / Loxihart
+# Author: <author>
 # Version: 1.0.0
 # Last Modified: <date>
 # Usage: ./<name>.sh [OPTIONS]
@@ -23,7 +23,8 @@ IFS=$'\n\t'
 
 # ── Constants ────────────────────────────────────────────────────────────────
 readonly SCRIPT_NAME="$(basename "$0")"
-readonly LOG_FILE="/var/log/loxihart/${SCRIPT_NAME%.sh}.log"
+readonly LOG_DIR="${SCRIPT_LOG_DIR:-/var/log/loxihart}"
+readonly LOG_FILE="${LOG_DIR}/${SCRIPT_NAME%.sh}.log"
 readonly TIMESTAMP="$(date +%Y%m%dT%H%M%S)"
 
 # ── Logging ──────────────────────────────────────────────────────────────────
@@ -99,7 +100,7 @@ main "$@"
 .EXAMPLE
   .\<name>.ps1 -ParamName value
 .NOTES
-  Author:        Kyle Rosebrook / Loxihart
+  Author:        <author>
   Version:       1.0.0
   Last Modified: <date>
   Requirements:  Run as Administrator (if applicable)
@@ -115,7 +116,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 # ── Logging ───────────────────────────────────────────────────────────────────
-$LogPath = "C:\ProgramData\Loxihart\Logs\$(($MyInvocation.MyCommand.Name).Replace('.ps1',''))_$(Get-Date -Format yyyyMMddTHHmmss).log"
+$LogDir  = if ($env:SCRIPT_LOG_DIR) { $env:SCRIPT_LOG_DIR } else { "C:\ProgramData\Loxihart\Logs" }
+$LogPath = "$LogDir\$(($MyInvocation.MyCommand.Name).Replace('.ps1',''))_$(Get-Date -Format yyyyMMddTHHmmss).log"
 New-Item -ItemType Directory -Force -Path (Split-Path $LogPath) | Out-Null
 
 function Write-Log {

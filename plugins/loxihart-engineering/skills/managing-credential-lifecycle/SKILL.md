@@ -1,7 +1,7 @@
 ---
 name: managing-credential-lifecycle
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 description: >
   Manages the lifecycle of API keys, tokens, and credentials across a multi-service production
   stack — inventory, rotation schedules, audit procedures, and emergency revocation for Vercel
@@ -27,7 +27,7 @@ description: >
 
 ## When to Use / When NOT
 
-**Use when** — "the Anthropic key might be leaked, rotate it" — emergency revocation path. "run the quarterly credential audit for the Loxihart stack" — inventory and schedule review.
+**Use when:** "the Anthropic key might be leaked, rotate it" (emergency revocation path). "run the quarterly credential audit for our production stack" (inventory and schedule review).
 
 **Do NOT use when** — "write a login form with Supabase auth" — that is a build; route to kyle-vibe-coding.
 
@@ -40,15 +40,15 @@ revoking it when no longer needed.
 
 ---
 
-## Current Credential Inventory (Loxihart Stack)
+## Current Credential Inventory (Template)
 
 Run this audit quarterly. Update the table in Notion after each pass.
 
 | Service | Credential type | Location in stack | Rotation schedule | Last rotated |
 |---|---|---|---|---|
 | Anthropic API | API key | Vercel env + n8n | 90 days | — |
-| Supabase service key | JWT secret | Vercel env + n8n | 180 days | — |
-| Supabase anon key | Public JWT | Frontend code | Annual | — |
+| Supabase secret key (or legacy service_role) | API key | Vercel env + n8n | 180 days | — |
+| Supabase publishable key (or legacy anon) | Public key | Frontend code | Annual | — |
 | n8n webhook secrets | Shared secret | n8n + source systems | 90 days | — |
 | Base44 Bearer token | Short-lived token | n8n credential store | 30 days | — |
 | HubSpot API key | API key | n8n + Clay | 90 days | — |
@@ -63,26 +63,32 @@ Run this audit quarterly. Update the table in Notion after each pass.
 
 ### Anthropic API Key
 
-1. platform.anthropic.com → API Keys → Create new key
-2. Name it: `loxihart-prod-YYYY-MM` (date-stamped)
+1. platform.claude.com → API Keys → Create new key
+2. Name it: `anthropic-prod-YYYY-MM` (date-stamped, same pattern as the naming convention below)
 3. Update in Vercel: project → Settings → Environment Variables
 4. Update in n8n: Credentials → find Anthropic credential → update key
 5. Deploy a test call to confirm the new key works
-6. Delete the old key from Anthropic's dashboard
+6. Delete the old key in the Claude Console
 7. Update the inventory table with rotation date
 
-### Supabase Service Role Key
+### Supabase Secret Key (and legacy service_role)
 
-⚠️ Rotating the service role key invalidates all existing JWTs signed with it.
-Do this during a maintenance window or off-peak hours.
+Source: [Rotate a leaked API key](https://supabase.com/docs/guides/security/rotate-leaked-api-keys),
+read 2026-12-31. Supabase is deprecating the `anon` and `service_role` keys in early 2027,
+so rotate a legacy key into a new secret key.
 
-1. Supabase Dashboard → Settings → API → Regenerate service role key
-2. Update every service that uses it simultaneously:
+1. Supabase Dashboard → Settings → API Keys → create a new secret key
+2. Update every service that uses the old key:
    - Vercel environment variables (all environments)
    - n8n Supabase credential
    - Any Edge Functions with hardcoded fallbacks
-3. Verify connectivity with a test query from each service
-4. Do not leave old key active — Supabase replaces it immediately
+3. If the old key is a legacy `service_role` key, also move browser and mobile clients from the
+   `anon` key to a publishable key. Deactivating legacy keys turns off both.
+4. Verify connectivity with a test query from each service
+5. Delete the old secret key, or deactivate the legacy keys. Deleting a secret key cannot be undone.
+6. If a legacy `service_role` key leaked, also revoke the legacy JWT secret, as the guide says.
+   Anything that still trusts that secret can accept the leaked key. Revoking it can end sessions
+   it signed, so follow Supabase's JWT signing keys guide first and pick a quiet hour.
 
 ### n8n Webhook Secrets
 
@@ -104,12 +110,13 @@ If a credential may be compromised (leaked in logs, committed to git,
 sent in an email):
 
 **Within 5 minutes:**
-1. Revoke the credential immediately in the issuing service
-2. Do not wait to generate a replacement first — revoke now
-3. Note the time of potential exposure
+1. Note the time of potential exposure
+2. If someone else is using the key, or it was exposed in public, revoke it now in the issuing
+   service and accept the outage
+3. Otherwise create and deploy the replacement first, then revoke the old key in the same session
 
 **Within 30 minutes:**
-1. Generate replacement credential
+1. Generate the replacement credential, if step 3 above has not done so
 2. Update all services using that credential
 3. Verify all services are functioning with the new credential
 4. Review access logs in the issuing service for suspicious usage during
@@ -168,16 +175,15 @@ production or staging, and when it was created.
 ---
 
 ## CLAIMS
-- Revocation must precede replacement in any compromise scenario —
-  the risk window of an active compromised key outweighs the operational
-  inconvenience of a brief service interruption
+- Revocation precedes replacement when the key is in active misuse or was exposed in public:
+  the risk outweighs a brief outage. In other cases the replacement goes live first
 - Date-stamped key naming reveals rotation age without needing a separate
   tracking system
 
 ## COUNTEREXAMPLE
-- Supabase service role key rotation has immediate impact on all active
-  sessions; for high-traffic production apps, this requires a coordinated
-  rollout rather than a simple swap
+- Deactivating Supabase's legacy keys turns off `anon` and `service_role`
+  together; for production apps with shipped clients, this requires a
+  coordinated rollout rather than a simple swap
 
 ## CONTRADICTIONS
 - Frequent rotation improves security but increases operational burden;
@@ -190,7 +196,7 @@ production or staging, and when it was created.
 Named failure modes for this skill. Each is a hard stop, not a warning.
 
 - **Rotating a key before enumerating every consumer (Vercel env, n8n, Clay, etc.)** → live workflow breaks on its next run — enumerate consumers from the inventory table, stage the new key alongside the old, cut over, then revoke the old after one verified run.
-- **Revoking a compromised key before its replacement is live** → self-inflicted outage — issue and deploy the replacement first, then revoke; only revoke-first when active exfiltration is confirmed.
+- **Revoking a compromised key before its replacement is live** → self-inflicted outage. Issue and deploy the replacement first, then revoke. Revoke first only when someone else is using the key or it was exposed in public.
 - **Echoing a real secret value into chat, a ticket, or a commit** → secret disclosure — reference credentials by name and location only; if a value was exposed, treat it as compromised and rotate.
 - **Rotating a shared key (Supabase service key used by both Vercel and n8n) in one place only** → partial outage — update all locations together and smoke-test each before closing.
 - **Treating the public Supabase anon key as a secret, or placing service_role client-side** → wasted effort or catastrophic exposure — service_role is server-only; anon key is safe in the frontend.

@@ -51,7 +51,7 @@ Structured logging, distributed tracing, metrics, alerting, and SLO tracking. Yo
 
 ---
 
-## Stack Defaults (Kyle's)
+## Stack Defaults
 - **Logs:** Structured JSON → PostHog (events) + Sentry (errors)
 - **Traces:** OpenTelemetry SDK → hosted OTLP collector
 - **Metrics:** Prometheus/Grafana or Vercel Analytics

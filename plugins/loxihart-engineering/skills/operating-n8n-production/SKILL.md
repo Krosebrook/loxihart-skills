@@ -1,20 +1,19 @@
 ---
 name: operating-n8n-production
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 description: >
   Manages n8n workflow automation in production — credential management,
   execution monitoring, error handling, workflow versioning, worker health,
   and blocked workflow recovery. Covers the Base44 Bearer credentials pattern
-  and SCH-02 lane field fix for the Loxihart platform. Use when
+  and the SCH-02 lane field fix. Uses n8n tools when the session has them and
+  the n8n editor when it does not. Use when
   running n8n in production, fixing blocked or failing workflows, rotating
   n8n credentials, monitoring execution logs, handling silent workflow
   failures, diagnosing n8n errors, setting up error alerting, managing
   workflow versions, or debugging n8n integration with Supabase or Base44.
   Also triggers on: n8n down, workflow not running, credential expired,
   execution failed, n8n cloud vs self-hosted, n8n webhook error.
-  NOTE: n8n MCP is currently CONNECTION_ISSUE. All live ops use manual
-  fallbacks at https://krosebrook.app.n8n.cloud until MCP is restored.
 allowed-tools: Read Write Bash
 disable-model-invocation: false
 ---
@@ -32,23 +31,23 @@ running reliably. Building is covered in `workflow-automation` and
 ```yaml
 tools_required:
   - name: n8n
-    status: CONNECTION_ISSUE
-    fallback: Manual operations at https://krosebrook.app.n8n.cloud
-    note: All sections requiring n8n MCP must include the manual URL fallback
+    status: check this session's tool list every time
+    fallback: the n8n editor at https://[YOUR-N8N-HOST]
 FAIL_IF:
-  - n8n MCP unavailable → print: "n8n MCP has a connection issue. Navigate manually to https://krosebrook.app.n8n.cloud to complete this step." Do not attempt MCP calls.
-  - n8n MCP returns auth error → same as above
+  - No n8n tools in the session → say so and give the editor steps from the section below.
+  - An n8n tool returns an auth or connection error → report the exact error, then give the editor steps.
+  - The host is unknown → ask for it. Never guess a host name.
 ```
 
 **Operational semantics (apply when FAIL_IF fires):**
-- Do NOT simulate, guess, or fabricate MCP responses. Print the manual fallback
-  path for the requested operation (see each section's CONNECTION CHECK box) and
-  hand off the n8n UI steps to the user with the exact URL.
-- "Just do it" override: if the user explicitly says "try the MCP anyway" or
-  "attempt it regardless," attempt the call once and report the exact error
-  returned. Do not retry silently.
-- Recovery: when MCP reconnects, confirm via Settings → Integrations → MCP in
-  Claude.ai. No skill changes needed — MCP calls resume automatically.
+- Do NOT simulate, guess, or fabricate tool responses. Hand over the editor steps
+  for the requested operation instead.
+- Read freely: search workflows, read executions, read version history.
+- Ask before anything that changes the instance or the outside world: editing,
+  publishing, unpublishing, restoring a version, or running a workflow that sends,
+  pays or writes. State the workflow and the change first, then read it back after.
+- Credential values are entered by a person in the n8n editor. Never ask for one in
+  chat and never pass one through a tool call.
 
 ---
 
@@ -59,44 +58,32 @@ What do you need?
   │
   ├─ Fix a blocked workflow (Base44, SCH-02, or credential error)
   │    → Section 1: Blocked Workflow Recovery
-  │    → [n8n MCP required for automated fix — manual fallback documented]
   │
   ├─ A workflow failed silently — nothing ran, no error
   │    → Section 2: Silent Failure Diagnosis
-  │    → [n8n MCP required for log access — manual fallback documented]
   │
   ├─ Set up monitoring so failures surface automatically
   │    → Section 3: Error Alerting Setup
-  │    → [n8n MCP required for workflow creation — manual fallback documented]
   │
   ├─ Rotate or audit credentials
   │    → Section 4: Credential Management
-  │    → [n8n MCP required for credential read/write — manual fallback documented]
   │
   ├─ Version or backup workflows before a change
   │    → Section 5: Workflow Versioning
-  │    → [n8n MCP required for export — manual fallback documented]
   │
   └─ Worker is slow, hanging, or unresponsive
        → Section 6: Worker Health
-       → [n8n MCP required for status read — manual fallback documented]
 ```
 
 ---
 
 ## Section 1: Blocked Workflow Recovery
 
-> **CONNECTION CHECK — n8n MCP: CONNECTION_ISSUE**
-> Claude cannot update credentials or trigger workflows via MCP.
-> Manual path: **https://krosebrook.app.n8n.cloud → Credentials** (for Base44 fix)
-> Manual path: **https://krosebrook.app.n8n.cloud → Workflows → [workflow name] → Edit** (for SCH-02 fix)
-> Steps below are valid — execute them in the n8n Cloud UI, not via MCP.
-
 ### The Base44 Bearer Credentials Problem
 
 **Symptom:** Workflows calling Base44 APIs return 401 Unauthorized or
-silently fail without execution. Affects the 11 workflows connected to
-the Loxihart platform (app.loxihart.com).
+silently fail without execution. Affects every workflow that calls the
+app through that credential.
 
 **Root cause:** Base44 uses short-lived Bearer tokens, not static API keys.
 n8n credential stores treat these as static credentials. When the token
@@ -106,7 +93,7 @@ expires, every workflow using that credential fails at the HTTP Request node.
 
 1. In Base44, navigate to Settings → API → Generate Token
 2. Copy the new Bearer token
-3. In n8n: **https://krosebrook.app.n8n.cloud → Credentials** → find
+3. In n8n: **https://[YOUR-N8N-HOST] → Credentials** → find
    `Base44 Bearer` credential → Edit
 4. Update the Authorization header value: `Bearer <new_token>`
 5. Save. Run the simplest affected workflow manually to confirm.
@@ -129,13 +116,14 @@ the upstream node changed its output schema, or the field was renamed.
 **Fix:**
 
 1. Open the failing workflow at:
-   **https://krosebrook.app.n8n.cloud → Workflows → [failing workflow name]**
+   **https://[YOUR-N8N-HOST] → Workflows → [failing workflow name]**
 2. Open the SCH-02 Switch node
 3. Check each condition's field reference — look for `{{ $json.lane }}`
    or similar
 4. Run the upstream node manually, inspect its output in the panel
 5. Update the field reference to match the actual output path
-6. Re-test with a manual execution before re-enabling the schedule
+6. Re-test with a manual execution, then publish. Until you publish, the
+   schedule keeps running the old version
 
 **Pattern going forward:** Use explicit field mapping nodes (Set nodes)
 immediately after any webhook or HTTP Request node to normalize field
@@ -146,20 +134,16 @@ from breaking routing logic.
 
 ## Section 2: Silent Failure Diagnosis
 
-> **CONNECTION CHECK — n8n MCP: CONNECTION_ISSUE**
-> Claude cannot read execution logs or query workflow state via MCP.
-> Manual path: **https://krosebrook.app.n8n.cloud → Executions** (left sidebar)
-> Filter by workflow name to isolate failures. All diagnosis steps below
-> require manual navigation in the n8n Cloud UI.
-
 Workflows that don't run and produce no error are the hardest to debug.
 
 **Diagnosis checklist:**
 
-1. **Is the workflow active?**
-   Navigate to **https://krosebrook.app.n8n.cloud → Workflows** → locate
-   the workflow → confirm the Active toggle is ON (top-right when editing).
-   Inactive workflows ignore triggers entirely.
+1. **Is the workflow published?**
+   Navigate to **https://[YOUR-N8N-HOST] → Workflows** → locate
+   the workflow → confirm it shows as published. n8n 2.0 replaced the Active
+   toggle with Publish and Unpublish, and saving an edit no longer changes what
+   runs: production keeps the last published version until you publish again.
+   Unpublished workflows ignore triggers entirely.
 
 2. **Is the trigger healthy?**
    - Webhook: visit the webhook URL directly — does n8n respond?
@@ -169,7 +153,7 @@ Workflows that don't run and produce no error are the hardest to debug.
      authorized the n8n OAuth app recently
 
 3. **Did the execution run but produce nothing visible?**
-   Go to **https://krosebrook.app.n8n.cloud → Executions** → filter by
+   Go to **https://[YOUR-N8N-HOST] → Executions** → filter by
    workflow → look for executions with 0 items processed. This indicates
    the trigger fired but the filter/IF node blocked all items.
 
@@ -178,7 +162,7 @@ Workflows that don't run and produce no error are the hardest to debug.
    node might be catching and discarding errors silently.
 
 5. **n8n Cloud: Check quota**
-   **https://krosebrook.app.n8n.cloud → Settings → Usage and Plan**
+   **https://[YOUR-N8N-HOST] → Settings → Usage and Plan**
    n8n Cloud plans have execution limits. A maxed quota silently stops
    new executions from starting.
 
@@ -186,32 +170,34 @@ Workflows that don't run and produce no error are the hardest to debug.
 
 ## Section 3: Error Alerting Setup
 
-> **CONNECTION CHECK — n8n MCP: CONNECTION_ISSUE**
-> Claude cannot create or modify workflows via MCP.
-> Manual path: **https://krosebrook.app.n8n.cloud → Workflows → New Workflow**
-> Build the Error Handler workflow in the n8n Cloud UI using the steps below.
-
 **Goal:** Every workflow failure surfaces as a notification within 5 minutes.
 
 ### The Error Trigger pattern
 
-1. Navigate to **https://krosebrook.app.n8n.cloud → Workflows → New Workflow**
-2. Add a node of type `Error Trigger` — this catches errors from all
-   other workflows in the instance by default
+1. Navigate to **https://[YOUR-N8N-HOST] → Workflows → New Workflow**
+2. Add a node of type `Error Trigger`. It catches errors only from workflows
+   that name this one as their error workflow, so it covers nothing yet
 3. Wire it to a notification node (Slack DM, email, or both)
 4. Use this message template:
 
 ```
 Workflow: {{ $json.workflow.name }}
 Error: {{ $json.execution.error.message }}
-Node: {{ $json.execution.error.node.name }}
+Node: {{ $json.execution.lastNodeExecuted }}
 Time: {{ $now.toLocaleString() }}
 Link: {{ $json.execution.url }}
 ```
 
-5. Name it `Error Handler` and activate it
-6. Test by intentionally breaking a simple workflow and confirming
-   the notification arrives
+5. Name it `Error Handler` and publish it
+6. In **every** production workflow: Options → Settings → Error workflow →
+   select `Error Handler`. A workflow without this setting fails unseen
+7. Test with an automatic run. Manual runs never fire the Error Trigger, so give
+   a small scheduled workflow a step that fails, publish it, confirm the
+   notification arrives, then unpublish it
+
+Reference: [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger),
+read 2027-01-01. If the main workflow's own trigger fails, the data holds a
+`trigger` object in place of most of `execution`, so the template above shows blanks.
 
 ### Per-workflow error handling
 
@@ -224,15 +210,9 @@ For high-criticality workflows (client-facing, payment-related):
 
 ## Section 4: Credential Management
 
-> **CONNECTION CHECK — n8n MCP: CONNECTION_ISSUE**
-> Claude cannot read, update, or audit credentials via MCP.
-> Manual path: **https://krosebrook.app.n8n.cloud → Settings → Credentials**
-> Export the credential list from the UI; all rotation steps below
-> require manual execution in the n8n Cloud UI.
-
 ### Credential audit (run quarterly)
 
-1. Navigate to **https://krosebrook.app.n8n.cloud → Settings → Credentials**
+1. Navigate to **https://[YOUR-N8N-HOST] → Settings → Credentials**
 2. For each credential: note the service, who owns it, last-used date,
    and rotation schedule
 3. Flag any credential unused for 90+ days — disable it
@@ -258,44 +238,32 @@ n8n does not warn you when a credential deletion will break live workflows.
 
 ## Section 5: Workflow Versioning
 
-> **CONNECTION CHECK — n8n MCP: CONNECTION_ISSUE**
-> Claude cannot trigger workflow exports via MCP.
-> Manual path: **https://krosebrook.app.n8n.cloud → Workflows → [workflow name]
-> → ⋮ (three-dot menu) → Export → Download JSON**
-> All versioning steps below require manual execution in the n8n Cloud UI.
-
-n8n does not have native version history on free/starter plans.
+n8n keeps a version history, but how far back depends on the plan: the last 24 hours
+on every plan, 5 days on Cloud Pro, and full history on Enterprise. Anything you may
+need after that window has to be exported.
 
 **Manual versioning procedure (before any significant change):**
 
-1. Navigate to **https://krosebrook.app.n8n.cloud → Workflows →
+1. Navigate to **https://[YOUR-N8N-HOST] → Workflows →
    [workflow name]**
 2. Open ⋮ menu → Export → Download JSON
 3. Save to `~/drive/n8n-backups/YYYY-MM-DD-workflow-name.json`
 4. Make the change
-5. Run a manual test execution
-6. If the test fails: import the saved JSON to restore
-   (**https://krosebrook.app.n8n.cloud → Workflows → Import from File**)
+5. Run a manual test execution, and publish once it passes
+6. If the test fails: do not publish; import the saved JSON to restore
+   (**https://[YOUR-N8N-HOST] → Workflows → Import from File**)
 
 **Naming convention for exports:**
 `YYYY-MM-DD_workflow-name_v[major].[minor].json`
 
 Example: `2026-06-06_ff-intake-routing_v2.3.json`
 
-**For n8n Cloud Pro and above:** Use the built-in version history panel
-(**Workflows → [workflow name] → History** tab in editor).
-Tag significant versions with a note before making breaking changes.
+**Inside the window:** open **Workflow history** in the editor to compare, restore or
+download an earlier version. Restoring changes the draft; publish it to put it live.
 
 ---
 
 ## Section 6: Worker Health
-
-> **CONNECTION CHECK — n8n MCP: CONNECTION_ISSUE**
-> Claude cannot query worker status or stop stuck executions via MCP.
-> Manual path: **https://krosebrook.app.n8n.cloud → Executions** (stuck
-> executions appear with a spinner; click → Stop Execution)
-> For usage/quota issues: **https://krosebrook.app.n8n.cloud → Settings →
-> Usage and Plan**
 
 ### Indicators of an unhealthy worker
 
@@ -307,7 +275,7 @@ Tag significant versions with a note before making breaking changes.
 ### n8n Cloud
 
 If executions are stuck:
-1. Navigate to **https://krosebrook.app.n8n.cloud → Executions**
+1. Navigate to **https://[YOUR-N8N-HOST] → Executions**
 2. Select stuck execution (shows spinner/running status) → Stop Execution
 3. If multiple are stuck: contact n8n support at https://community.n8n.io —
    this often indicates a worker restart is needed on their end.
@@ -337,10 +305,9 @@ all execution data (stored in DB), so restarts are safe.
 
 ## Self-Verification Checklist
 
-- [ ] **n8n MCP connection confirmed active before attempting programmatic ops.**
-  FAIL: MCP attempted while status is CONNECTION_ISSUE — check Claude.ai
-  Settings → Integrations; use manual URL https://krosebrook.app.n8n.cloud
-  as fallback until restored.
+- [ ] **The session's tool list was checked before any live step.**
+  FAIL: a live result is reported with no n8n tool in the session → withdraw it
+  and give the editor steps.
 
 - [ ] **Base44 Bearer token is valid and has a rotation reminder set.**
   FAIL: A workflow using `Base44 Bearer` credential returns 401 → rotate
@@ -350,8 +317,9 @@ all execution data (stored in DB), so restarts are safe.
   FAIL: Switch node condition references a field not present in upstream
   node output → remap per Section 1.
 
-- [ ] **Error Trigger workflow is active and tested.**
-  FAIL: No `Error Handler` workflow exists or it is inactive → build per
+- [ ] **Error Handler is published, tested, and set on every production workflow.**
+  FAIL: it is missing or unpublished, or a production workflow has no Error
+  workflow setting → fix per
   Section 3 before any production workflow goes live.
 
 - [ ] **Credential audit has been run in the last 90 days.**
@@ -371,13 +339,12 @@ all execution data (stored in DB), so restarts are safe.
 ## CLAIMS
 - [GENERATED] Base44 uses short-lived Bearer tokens incompatible with n8n's
   static credential model — rotation must be manual until Base44 provides
-  OAuth. Verified through operational behavior of the Loxihart platform.
+  OAuth.
 - [GENERATED] Schema drift between workflow nodes is the most common cause
   of silent routing failures in n8n; explicit field normalization nodes
-  prevent this. Observed across SCH-02 lane field incidents.
-- [GENERATED] n8n MCP CONNECTION_ISSUE does not affect the underlying n8n
-  Cloud workflows themselves — only Claude's ability to interact with them
-  programmatically. Workflows continue to run on their own schedules.
+  prevent this.
+- [GENERATED] A missing n8n connector affects only what Claude can do from the
+  session. Published workflows keep running on their own schedules.
 
 ## COUNTEREXAMPLE
 - The Error Trigger approach catches most failures but not execution timeout
@@ -389,28 +356,13 @@ all execution data (stored in DB), so restarts are safe.
 - "Test before every change" conflicts with n8n Cloud's execution quota
   limits on lower plans; on quota-constrained plans, prioritize testing
   only the changed path rather than the full workflow.
-- ! n8n MCP CONNECTION_ISSUE is declared in this skill, but Claude's
-  connectors list shows n8n as a connected MCP server. These two states
-  are temporarily out of sync. When MCP reconnects, the DEPENDENCY_DECLARATION
-  and FAIL_IF blocks remain correct behavior — they are
-  no-ops when the connection is healthy (FAIL_IF condition evaluates
-  false; CONNECTION CHECKs pass through normally).
 
 ---
 
 ## GAPS / BLINDSPOTS / UNKNOWN-UNKNOWNS
 
-- **Root cause of n8n MCP CONNECTION_ISSUE unknown.** Could be expired
-  auth token, MCP server config drift, or n8n cloud outage. Check
-  https://status.n8n.io and re-authenticate in Claude.ai Settings →
-  Integrations if token expiry is suspected.
-- **No automated detection of MCP reconnection.** Skill cannot self-heal
-  when n8n MCP comes back online — user must validate manually and remove
-  the CONNECTION_ISSUE annotation in the next version bump.
-- **Webhook URLs and auth headers for Chain 1 and other workflows are
-  not embedded here.** If n8n.cloud UI is also unavailable (not just MCP),
-  there is no offline-accessible copy of webhook endpoints.
-- **n8n quota behavior on CONNECTION_ISSUE.** Unclear whether n8n Cloud
-  continues counting executions against quota when MCP is the connection
-  method vs. direct webhook triggers. Likely yes (quota is per execution,
-  not per access method).
+- **Webhook URLs and auth headers are not stored here.** If the n8n editor is down, this
+  skill holds no copy of them. Keep that list in your own records.
+- **Outages.** Check https://status.n8n.io before debugging a Cloud instance that will not load.
+- **Plan limits change.** Check execution quotas and history windows on n8n's pricing page
+  before relying on the numbers above.

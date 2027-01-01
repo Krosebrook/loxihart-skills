@@ -8,8 +8,8 @@ LLM integration patterns, prompt injection defense, output validation, HITL gate
 ## Checklist
 
 ### LLM Integration Patterns
-- [ ] Model version pinned — not `gpt-4` (alias) but `gpt-4o-2024-08-06` (specific version)
-- [ ] Fallback model configured for primary model outage (e.g., Claude → GPT-4o)
+- [ ] Model ID set explicitly in config, checked against the provider's deprecation page, and re-evaluated before each upgrade
+- [ ] Fallback model configured for primary model outage (e.g., Claude → a second provider)
 - [ ] Token budget enforced per request — max_tokens set, not open-ended
 - [ ] Context window usage monitored — alert before hitting limit
 - [ ] Prompt templates version-controlled (not string-interpolated in code)
@@ -26,7 +26,7 @@ LLM integration patterns, prompt injection defense, output validation, HITL gate
 
 ### Output Validation
 - [ ] LLM output validated against expected schema (Zod, Pydantic, or JSON schema)
-- [ ] Structured output mode used where available (`response_format: { type: "json_object" }`)
+- [ ] Structured output mode used where available (a JSON schema: Claude `output_config.format`, OpenAI `response_format: { type: "json_schema" }`)
 - [ ] Hallucination risk assessed for each use case — factual claims checked vs. retrieval
 - [ ] Confidence thresholds: low-confidence responses routed to human review
 - [ ] PII scrubbed from LLM output before logging or displaying

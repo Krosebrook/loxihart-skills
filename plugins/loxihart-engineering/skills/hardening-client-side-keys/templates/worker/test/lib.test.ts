@@ -102,7 +102,13 @@ describe("body validation", () => {
     ).toBe(true);
   });
   it("requires contents[] for google and enforces its token cap", () => {
-    expect(validateChatBody("google", { model: "gemini-3.8-flash" }, 4096).ok).toBe(false);
+    expect(
+      validateChatBody(
+        "google",
+        { model: "gemini-3.8-flash", generationConfig: { maxOutputTokens: 2000 } },
+        4096
+      ).ok
+    ).toBe(false);
     expect(
       validateChatBody(
         "google",

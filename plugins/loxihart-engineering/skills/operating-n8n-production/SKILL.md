@@ -39,9 +39,10 @@ FAIL_IF:
   - The host is unknown → ask for it. Never guess a host name.
 ```
 
-**Operational semantics (apply when FAIL_IF fires):**
-- Do NOT simulate, guess, or fabricate tool responses. Hand over the editor steps
-  for the requested operation instead.
+**When FAIL_IF fires:** do NOT simulate, guess, or fabricate tool responses. Hand over the
+editor steps for the requested operation instead.
+
+**Always, whenever you use an n8n tool:**
 - Read freely: search workflows, read executions, read version history.
 - Ask before anything that changes the instance or the outside world: editing,
   publishing, unpublishing, restoring a version, or running a workflow that sends,
@@ -192,8 +193,8 @@ Link: {{ $json.execution.url }}
 6. In **every** production workflow: Options → Settings → Error workflow →
    select `Error Handler`. A workflow without this setting fails unseen
 7. Test with an automatic run. Manual runs never fire the Error Trigger, so give
-   a small scheduled workflow a step that fails, publish it, confirm the
-   notification arrives, then unpublish it
+   a small scheduled test workflow a step that fails, and select `Error Handler` in its
+   own settings too. Publish it, confirm the notification arrives, then unpublish it
 
 Reference: [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger),
 read 2027-01-01. If the main workflow's own trigger fails, the data holds a

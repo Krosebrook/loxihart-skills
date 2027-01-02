@@ -295,7 +295,11 @@ async function callClaude(
   }
   const known = costs[model]
   if (!known) console.warn(`No price on file for ${model}; using the highest rate`)
-  const longHaiku = model === 'claude-haiku-5-5' && inputTokens > 100_000
+  // The 100K limit counts the whole prompt, cached tokens included.
+  const promptTokens = inputTokens
+    + (response.usage.cache_read_input_tokens ?? 0)
+    + (response.usage.cache_creation_input_tokens ?? 0)
+  const longHaiku = model === 'claude-haiku-5-5' && promptTokens > 100_000
   const rate = longHaiku
     ? { input: 0.50, output: 2.50 }
     : known ?? costs['claude-fable-5-1'] // overestimate rather than hide spend

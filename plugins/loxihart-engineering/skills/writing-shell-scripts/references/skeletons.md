@@ -23,12 +23,28 @@ IFS=$'\n\t'
 
 # ── Constants ────────────────────────────────────────────────────────────────
 readonly SCRIPT_NAME="$(basename "$0")"
-readonly LOG_DIR="${SCRIPT_LOG_DIR:-/var/log/loxihart}"
+log_dir="${SCRIPT_LOG_DIR:-/var/log/loxihart}"
+while [[ "$log_dir" == ?*/ ]]; do log_dir="${log_dir%/}"; done
+readonly LOG_DIR="$log_dir"
 readonly LOG_FILE="${LOG_DIR}/${SCRIPT_NAME%.sh}.log"
 readonly TIMESTAMP="$(date +%Y%m%dT%H%M%S)"
 
-# An override must be an absolute path, and root never follows a link to its log.
-[[ "$LOG_DIR" == /* ]] || { echo "SCRIPT_LOG_DIR must be an absolute path" >&2; exit 1; }
+# An override must be an absolute path with no link in it (needs GNU realpath). When root runs
+# the script, nobody else may own or write to any folder on that path.
+if [[ -n "${SCRIPT_LOG_DIR:-}" ]]; then
+  [[ "$LOG_DIR" == /* ]] || { echo "SCRIPT_LOG_DIR must be an absolute path" >&2; exit 1; }
+  [[ "$(realpath -m -- "$LOG_DIR")" == "$LOG_DIR" ]] || { echo "Refusing a symlinked or relative log path" >&2; exit 1; }
+  if [[ $EUID -eq 0 ]]; then
+    dir="$LOG_DIR"
+    while :; do
+      if [[ -e "$dir" && -n "$(find "$dir" -maxdepth 0 \( ! -user root -o -perm /022 \))" ]]; then
+        echo "Refusing a log path that others can change: $dir" >&2; exit 1
+      fi
+      [[ "$dir" != / ]] || break
+      dir="$(dirname -- "$dir")"
+    done
+  fi
+fi
 [[ ! -L "$LOG_DIR" && ! -L "$LOG_FILE" ]] || { echo "Refusing a symlinked log path" >&2; exit 1; }
 
 # ── Logging ──────────────────────────────────────────────────────────────────
@@ -129,7 +145,7 @@ New-Item -ItemType Directory -Force -Path (Split-Path $LogPath) | Out-Null
 function Write-Log {
   param([string]$Message, [ValidateSet('INFO','WARN','ERROR')]$Level = 'INFO')
   $entry = "[$(Get-Date -Format HH:mm:ss)] [$Level] $Message"
-  Add-Content -Path $LogPath -Value $entry
+  Add-Content -LiteralPath $LogPath -Value $entry
   switch ($Level) {
     'ERROR' { Write-Error $Message }
     'WARN'  { Write-Warning $Message }

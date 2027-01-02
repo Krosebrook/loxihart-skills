@@ -274,12 +274,12 @@ const results = await Promise.all(promises);
 ```javascript
 // For race conditions, add random delays
 async function testWithRandomTiming() {
-  await randomDelay(0, 100);
-  triggerAction1();
-  await randomDelay(0, 100);
-  triggerAction2();
-  await randomDelay(0, 100);
-  verifyResult();
+  // Start both, each after its own random delay, and wait for both to finish.
+  await Promise.all([
+    randomDelay(0, 100).then(() => triggerAction1()),
+    randomDelay(0, 100).then(() => triggerAction2()),
+  ]);
+  await verifyResult();
 }
 
 // Run this 1000 times

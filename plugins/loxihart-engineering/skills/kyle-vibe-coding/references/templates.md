@@ -20,8 +20,14 @@ Track auth state with `onAuthStateChange`, never a one-time read on mount:
 
 ```ts
 useEffect(() => {
-  const loadClaims = () =>
-    supabase.auth.getClaims().then(({ data }) => setClaims(data?.claims ?? null))
+  let latest = 0
+  const loadClaims = () => {
+    const request = ++latest
+    supabase.auth.getClaims().then(({ data }) => {
+      // Only the newest call counts, so a slow one cannot bring back a signed-out user.
+      if (request === latest) setClaims(data?.claims ?? null)
+    })
+  }
   loadClaims()
   // Deferred, so no auth call runs while the client is still handling the event.
   const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {

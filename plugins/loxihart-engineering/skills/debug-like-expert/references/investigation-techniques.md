@@ -275,15 +275,15 @@ app.use(bodyParser.json({ limit: '50mb' })); // Uncomment, test → BREAKS
 
 ```bash
 git bisect start
+git bisect bad            # the current commit has the bug
+git bisect good abc123    # this older commit does not
 
-git bisect bad
+# Git now checks out a commit in between. Run your test on it, then mark what you saw:
+git bisect good           # if the test passed
+git bisect bad            # if the test failed
+# Repeat until Git names the first bad commit.
 
-git bisect good abc123
-
-git bisect bad
-
-git bisect good
-
+git bisect reset          # go back to your branch, also when you stop early
 ```
 
 **Why it's powerful**: Turns "it broke sometime in the last 100 commits" into "it broke in commit abc123" in ~7 tests (log₂ 100 ≈ 7).

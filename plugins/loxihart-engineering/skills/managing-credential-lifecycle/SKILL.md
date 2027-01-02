@@ -65,9 +65,10 @@ Run this audit quarterly. Update the table in Notion after each pass.
 
 1. platform.claude.com → API Keys → Create new key
 2. Name it: `anthropic-prod-YYYY-MM` (date-stamped, same pattern as the naming convention below)
-3. Update in Vercel: project → Settings → Environment Variables
+3. Update in Vercel: project → Settings → Environment Variables, then redeploy. A running
+   deployment keeps the old value until you do
 4. Update in n8n: Credentials → find Anthropic credential → update key
-5. Deploy a test call to confirm the new key works
+5. Make a test call through the new deployment to confirm the new key works
 6. Delete the old key in the Claude Console
 7. Update the inventory table with rotation date
 
@@ -77,18 +78,25 @@ Source: [Rotate a leaked API key](https://supabase.com/docs/guides/security/rota
 read 2026-12-31. Supabase is deprecating the `anon` and `service_role` keys in early 2027,
 so rotate a legacy key into a new secret key.
 
+**If the key leaked**, start with the Emergency Revocation Procedure below, then do steps 1 to 4
+here to restore service. For a secret key, revoking means deleting it. For a legacy `service_role`
+key it takes three moves, without waiting for a client release: rotate to a new JWT signing key,
+deactivate the legacy keys, then revoke the legacy JWT secret. Anything that still trusts that
+secret accepts the leaked key until you do. Expect apps that still use the `anon` key to stop
+working, and people to be signed out. Supabase's
+[JWT signing keys guide](https://supabase.com/docs/guides/auth/signing-keys) has the screens.
+
+**For a planned rotation:**
+
 1. Supabase Dashboard → Settings → API Keys → create a new secret key
 2. Update every service that uses the old key:
-   - Vercel environment variables (all environments)
+   - Vercel environment variables (all environments), then redeploy each one
    - n8n Supabase credential
    - Any Edge Functions with hardcoded fallbacks
 3. If you will deactivate the legacy keys, first move browser and mobile clients from the `anon`
    key to a publishable key. Deactivating turns off both `anon` and `service_role`.
-4. Verify connectivity with a test query from each service
+4. Verify connectivity with a test query from each service, on the redeployed version
 5. Delete the old secret key, or deactivate the legacy keys. Deleting a secret key cannot be undone.
-6. If a legacy `service_role` key leaked, also revoke the legacy JWT secret, as the guide says.
-   Anything that still trusts that secret can accept the leaked key. Revoking it can end sessions
-   it signed, so follow Supabase's JWT signing keys guide first and pick a quiet hour.
 
 ### n8n Webhook Secrets
 
@@ -118,7 +126,7 @@ sent in an email):
 
 **Within 30 minutes:**
 1. Generate the replacement credential, if step 3 above has not done so
-2. Update all services using that credential
+2. Update all services using that credential, and redeploy the ones on Vercel
 3. Verify all services are functioning with the new credential
 4. Review access logs in the issuing service for suspicious usage during
    the exposure window

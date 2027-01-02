@@ -85,8 +85,16 @@ Claude and committed with the code.
   `grep -rEil 'service_role|sb_secret_|sk_(live|test)_|VITE_[A-Z_]*SECRET' src public index.html dist`.
   Leave out `public` if the project has none. The command prints file names only. Explain
   every hit: a library can carry the words `service_role`, but a real key never ships. The
-  grep knows a few key formats, so also run a secret scanner such as gitleaks. Neither one
-  replaces keeping secrets out.
+  grep knows a few key formats, so also run `gitleaks dir src` and `gitleaks dir dist`.
+- A legacy Supabase key is an encoded token, so that grep cannot see `service_role` inside
+  one. Print the role of every token in the source and the build. Only `anon` may appear:
+
+  ```bash
+  grep -rEoh 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+' src public index.html dist | sort -u |
+    node -e 'require("fs").readFileSync(0,"utf8").split("\n").filter(Boolean).forEach(t=>console.log(JSON.parse(Buffer.from(t.split(".")[1],"base64url")).role))'
+  ```
+
+  None of these checks replaces keeping secrets out.
 
 ## Quick Start
 

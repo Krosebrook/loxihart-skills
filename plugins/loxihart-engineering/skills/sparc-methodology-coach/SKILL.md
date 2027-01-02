@@ -11,10 +11,10 @@ description: >-
   architecture before coding, structured development, I keep rewriting this, this got
   messy, acceptance criteria, Given When Then, Red Green Refactor, time budget,
   phase-gated, completion checklist. Works standalone or activates inside
-  staff-engineer-v4 Implement phase for STANDARD or FULL scope tasks.
+  the engineering-staff-workflows implementation step for STANDARD or FULL scope tasks.
   Do NOT trigger on quick fixes, patches, single-function tweaks, or LITE-scope tasks.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # SPARC Methodology Coach
@@ -23,7 +23,7 @@ metadata:
 
 1. **Coding before thinking is the most expensive mistake in software.** SPARC enforces structured phases that catch 80% of bugs before production and eliminate rework from unclear requirements or premature architecture.
 
-2. **The 5 phases nest inside staff-engineer-v4.** Staff-engineer-v4 decides *what* to build (scope, stack, file plan). SPARC decides *how to build each piece* (spec → algorithm → structure → tests → ship). They layer naturally: staff-engineer-v4 Step 4 (Implement) → SPARC activates per feature.
+2. **The 5 phases nest inside `engineering-staff-workflows`.** That skill decides *what* to build (scope, stack, file plan). SPARC decides *how to build each piece* (spec → algorithm → structure → tests → ship). They layer naturally: `engineering-staff-workflows` Step 5 (Core Implementation) → SPARC activates per feature.
 
 3. **Time budgets are guardrails, not rituals.** S: 20% / P: 15% / A: 20% / R: 35% / C: 10%. They prevent two failure modes: over-planning (60%+ in S/P/A, 30% left for code) and under-specifying (80%+ in R/C, making it up as you go).
 
@@ -39,7 +39,7 @@ metadata:
 - New feature, module, API endpoint, or system component
 - Anything >30 minutes to build
 - Explicit TDD / spec-first / structured development request
-- Inside staff-engineer-v4 STANDARD or FULL scope Implement phase
+- Inside `engineering-staff-workflows` Step 5, for STANDARD or FULL scope
 - User says "I keep rewriting this" or "this got messy"
 
 **Do NOT activate when:**
@@ -79,7 +79,7 @@ Route to the appropriate workflow for each phase:
 
 | Reference | Purpose |
 |-----------|---------|
-| `references/patterns.md` | Pseudocode examples, TDD cycle patterns, decisions log format, SPARC + staff-engineer-v4 integration map |
+| `references/patterns.md` | Pseudocode examples, TDD cycle patterns, decisions log format, SPARC + engineering-staff-workflows integration map |
 
 </reference_index>
 

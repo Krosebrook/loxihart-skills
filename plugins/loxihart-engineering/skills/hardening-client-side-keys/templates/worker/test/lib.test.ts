@@ -12,9 +12,12 @@ import {
 
 describe("model allowlist", () => {
   it("accepts a current allowed model", () => {
-    expect(isAllowedModel("anthropic", "claude-sonnet-4-6")).toBe(true);
+    expect(isAllowedModel("anthropic", "claude-sonnet-5-6")).toBe(true);
+    expect(isAllowedModel("anthropic", "claude-haiku-5-5")).toBe(true);
+    expect(isAllowedModel("openai", "gpt-6-luna")).toBe(true);
   });
-  it("rejects the retired model and non-strings", () => {
+  it("rejects retired models and non-strings", () => {
+    expect(isAllowedModel("google", "gemini-1.5-flash")).toBe(false);
     expect(isAllowedModel("anthropic", "claude-sonnet-4-20250514")).toBe(false);
     expect(isAllowedModel("anthropic", 123 as unknown)).toBe(false);
     expect(isAllowedModel("openai", "gpt-5-ultra")).toBe(false);
@@ -51,29 +54,74 @@ describe("bearer parse + constant-time compare", () => {
 
 describe("body validation", () => {
   it("rejects a disallowed model", () => {
-    expect(validateChatBody("anthropic", { model: "gpt-4o", messages: [] }, 4096).ok).toBe(false);
+    expect(validateChatBody("anthropic", { model: "gpt-6-luna", messages: [] }, 4096).ok).toBe(false);
   });
   it("rejects over-cap max_tokens", () => {
     expect(
-      validateChatBody("anthropic", { model: "claude-sonnet-4-6", max_tokens: 999999, messages: [] }, 4096).ok
+      validateChatBody("anthropic", { model: "claude-sonnet-5-6", max_tokens: 999999, messages: [] }, 4096).ok
     ).toBe(false);
+  });
+  it("caps max_completion_tokens as well as max_tokens", () => {
+    const body = { model: "gpt-6-luna", messages: [] };
+    expect(validateChatBody("openai", { ...body, max_completion_tokens: 999999 }, 4096).ok).toBe(false);
+    expect(validateChatBody("openai", { ...body, max_tokens: 10, max_completion_tokens: 999999 }, 4096).ok).toBe(false);
+    expect(validateChatBody("openai", { ...body, max_completion_tokens: 2000 }, 4096).ok).toBe(true);
+  });
+  it("closes the other ways around the cap", () => {
+    const openai = { model: "gpt-6-luna", messages: [] };
+    const google = { model: "gemini-3.8-flash", contents: [] };
+    expect(validateChatBody("openai", openai, 4096).ok).toBe(false);
+    expect(validateChatBody("google", google, 4096).ok).toBe(false);
+    expect(validateChatBody("openai", { ...openai, max_tokens: 10, n: 100 }, 4096).ok).toBe(false);
+    expect(validateChatBody("openai", { ...openai, max_tokens: 10 }, NaN).ok).toBe(false);
+    expect(
+      validateChatBody(
+        "google",
+        { ...google, generationConfig: { maxOutputTokens: 10 }, generation_config: { max_output_tokens: 999999 } },
+        4096
+      ).ok
+    ).toBe(false);
+    expect(
+      validateChatBody("google", { ...google, generationConfig: { maxOutputTokens: 10, max_output_tokens: 999999 } }, 4096).ok
+    ).toBe(false);
+    expect(
+      validateChatBody("google", { ...google, generationConfig: { maxOutputTokens: 10, candidateCount: 8 } }, 4096).ok
+    ).toBe(false);
+  });
+  it("rejects OpenAI's limit name on an anthropic body", () => {
+    const body = { model: "claude-sonnet-5-6", messages: [], max_completion_tokens: 300 };
+    expect(validateChatBody("anthropic", body, 4096).ok).toBe(false);
+    // Also when a valid max_tokens is there, so only the wrong name can be the reason.
+    expect(validateChatBody("anthropic", { ...body, max_tokens: 300 }, 4096).ok).toBe(false);
   });
   it("accepts a valid anthropic body", () => {
     expect(
       validateChatBody(
         "anthropic",
-        { model: "claude-sonnet-4-6", max_tokens: 300, messages: [{ role: "user", content: "hi" }] },
+        { model: "claude-sonnet-5-6", max_tokens: 300, messages: [{ role: "user", content: "hi" }] },
         4096
       ).ok
     ).toBe(true);
   });
   it("requires contents[] for google and enforces its token cap", () => {
-    expect(validateChatBody("google", { model: "gemini-1.5-flash" }, 4096).ok).toBe(false);
-    expect(validateChatBody("google", { model: "gemini-1.5-flash", contents: [] }, 4096).ok).toBe(true);
     expect(
       validateChatBody(
         "google",
-        { model: "gemini-1.5-flash", contents: [], generationConfig: { maxOutputTokens: 99999 } },
+        { model: "gemini-3.8-flash", generationConfig: { maxOutputTokens: 2000 } },
+        4096
+      ).ok
+    ).toBe(false);
+    expect(
+      validateChatBody(
+        "google",
+        { model: "gemini-3.8-flash", contents: [], generationConfig: { maxOutputTokens: 2000 } },
+        4096
+      ).ok
+    ).toBe(true);
+    expect(
+      validateChatBody(
+        "google",
+        { model: "gemini-3.8-flash", contents: [], generationConfig: { maxOutputTokens: 99999 } },
         4096
       ).ok
     ).toBe(false);

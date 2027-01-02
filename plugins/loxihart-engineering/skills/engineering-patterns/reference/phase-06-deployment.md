@@ -47,7 +47,7 @@ Blue-green deployments, canary releases, feature flags, rollback procedures, and
 
 ---
 
-## Stack Defaults (Kyle's)
+## Stack Defaults
 - **Hosting:** Vercel (Next.js) / Cloudflare Workers (edge) / Railway (backends)
 - **Feature Flags:** PostHog
 - **Rollback:** Vercel instant rollback / docker image tags

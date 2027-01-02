@@ -1,7 +1,7 @@
 ---
 name: governing-stack-costs
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 description: >
   Tracks, alerts on, and optimizes cloud infrastructure costs across the
   production stack — Anthropic API token spend, Supabase compute and
@@ -19,8 +19,8 @@ description: >
 # Cloud Cost Governance
 
 Covers the full production stack cost picture, not just LLM costs.
-For LLM-specific optimization patterns (model routing, caching), see
-`ecc:cost-aware-llm-pipeline`.
+Plan limits and prices below were read on 2027-01-01. Re-check each provider's pricing
+page before quoting one.
 
 ---
 
@@ -31,18 +31,18 @@ For LLM-specific optimization patterns (model routing, caching), see
 - **Typical range:** $0–500/month depending on agent usage
 - **Cost drivers:** long system prompts, high turn-count sessions, Sonnet
   on tasks that Haiku could handle
-- **Dashboard:** console.anthropic.com → Usage
+- **Dashboard:** platform.claude.com → Usage
 
 ### Supabase
 - **Billing model:** compute tier + egress + storage
-- **Free tier limits:** 500MB DB, 1GB storage, 2GB egress/month
+- **Free tier limits:** 500MB DB, 1GB storage, 5GB egress plus 5GB cached egress/month
 - **Cost drivers:** egress (data leaving Supabase), active database
   connections, storage growth
 - **Dashboard:** supabase.com/dashboard → project → Settings → Billing
 
 ### Vercel
-- **Billing model:** function invocations + bandwidth + build minutes
-- **Pro plan includes:** 1M function invocations, 1TB bandwidth
+- **Billing model:** seats, then usage (functions, data transfer, builds) drawn from a monthly credit
+- **Pro plan includes:** $20 monthly usage credit, plus 1M CDN requests and 1TB of CDN transfer
 - **Cost drivers:** high-traffic API routes, large bundle sizes, frequent
   deployments on feature branches
 - **Dashboard:** vercel.com → team → Settings → Billing
@@ -68,7 +68,7 @@ your actual baseline.
 | n8n Cloud | $[plan cost] | 75% of executions | 90% of executions |
 
 **Set Anthropic usage alerts:**
-console.anthropic.com → Settings → Billing → Usage alerts
+platform.claude.com → Billing and spend settings
 Configure: monthly budget limit + email notification at 75% and 100%.
 
 ---
@@ -94,13 +94,17 @@ Run this on the 1st of each month:
 ### Anthropic API
 
 - **Use Haiku for simple tasks:** classification, summarization, routing
-  decisions, extraction. Cost: 15-25x less than Sonnet.
-  Rule of thumb: if the task fits in under 500 tokens and doesn't require
-  complex reasoning, Haiku is sufficient.
+  decisions, extraction. Claude Haiku 5.5 costs 20x less than Claude Sonnet 5.6
+  on prompts up to 100K tokens ($0.10/$0.50 against $2/$10 per million), and 4x
+  less above that. Before routing by model, try the same model at a lower
+  `effort`: it can save as much with less quality risk.
 
-- **Cache repeated system prompts:** use prompt caching (available on
-  Claude 3.5+ models) for system prompts and static context over 1024
-  tokens. Cached tokens cost ~10% of normal input price.
+- **Cache repeated system prompts:** use prompt caching for system prompts and
+  static context. The minimum is 512 tokens on Claude 5.5 and later models and
+  up to 4,096 on older ones. Cache reads cost 2.5% to 10% of the input price,
+  depending on the model; 5-minute cache writes cost 125%.
+
+- **Batch what can wait:** the Batch API takes 50% off input and output.
 
 - **Reduce turn count:** long multi-turn conversations cost more per
   session. If the agent is averaging >8 turns per task, the system
@@ -138,8 +142,8 @@ Run this on the 1st of each month:
   unnecessary, change to every 5 or 15 minutes. Polling executions
   count against your quota even when no data is found.
 
-- **Deactivate unused workflows:** inactive workflows still count as
-  "active" in some n8n plans. Deactivate anything not running in
+- **Unpublish unused workflows:** a published workflow keeps firing its
+  triggers and using executions. Unpublish anything nobody has needed in
   the last 30 days.
 
 ---

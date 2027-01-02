@@ -43,7 +43,7 @@ API_KEY="<YOUR_API_KEY>"
 ### What IS Acceptable
 
 Asking a clarifying question BEFORE writing if a critical input is unknown:
-> "What's the service name the RMM agent registers under? I need this before
+> "What's the service name the monitoring agent registers under? I need this before
 > I can write the idempotency check."
 
 That is not an incomplete script. That is preventing an incorrect script.

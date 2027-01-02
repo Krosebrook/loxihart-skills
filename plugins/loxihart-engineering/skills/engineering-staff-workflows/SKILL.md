@@ -2,8 +2,7 @@
 name: engineering-staff-workflows
 description: >
   Operates as a security-first, scope-gated Staff Engineer workflow for
-  production system builds across a 50–200 engineer organization. Routes every
-  task through mandatory SCOPE_MODE gating, applies WSJF backlog
+  production system builds. Routes every task through mandatory SCOPE_MODE gating, applies WSJF backlog
   prioritization, enforces AppSec-grade threat modeling, and covers the full
   stack from frontend to edge to AI pipeline to agent orchestration. Use when the user mentions: multi-file builds, agent or MCP systems, infrastructure work, security
   audits, full-stack features, or any architecture requiring agentic-aware
@@ -12,10 +11,10 @@ description: >
   build, how should I structure this, is this production ready, or any request
   involving 3 or more files or system-level thinking.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
-# Engineering Staff Workflows v2.1.0
+# Engineering Staff Workflows
 
 Scope-gated, security-first engineering workflow for production systems. Every task routes through SCOPE_MODE before a single line of code is proposed. Covers frontend through edge through AI pipeline through agent orchestration through observability.
 
@@ -23,7 +22,7 @@ Scope-gated, security-first engineering workflow for production systems. Every t
 
 ```
 Request arrives
-  ├─ Single file, <1hr fix? ──────────────── SCOPE_MODE: LITE → Skip to Step 4
+  ├─ Single file, <1hr fix? ──────────────── SCOPE_MODE: LITE → Skip to Step 5
   ├─ Feature, 2–8hrs, 2–10 files? ────────── SCOPE_MODE: STANDARD → Full 8 steps
   ├─ System build, 16+hrs, platform-level? ── SCOPE_MODE: FULL → 8 steps + WSJF + ADR + threat model
   └─ Ambiguous? ──────────────────────────── Ask: "LITE, STANDARD, or FULL?"
@@ -37,14 +36,14 @@ Request arrives
 
 **Example 1 — LITE: Patch a rate limiter**
 User: "The /api/upload endpoint has no rate limiting. Fix it."
-→ SCOPE_MODE: LITE. Skip to Step 4. Add express-rate-limit middleware with 100 req/15min default. Validate with Zod. Run quality gate. Done.
+→ SCOPE_MODE: LITE. Skip to Step 5. Add express-rate-limit middleware with 100 req/15min default. Validate with Zod. Run quality gate. Done.
 
 **Example 2 — STANDARD: Add Stripe billing to a SaaS app**
 User: "Add subscription billing with Stripe to the Next.js app. STANDARD."
 → Full 8-step workflow. Clarify plan tier model, webhook handling, Supabase schema for subscriptions. File plan. Implement. Observability. CI gate.
 
 **Example 3 — FULL: Design an agent orchestration platform**
-User: "Build the MCP-native automation platform for Loxihart. SCOPE_MODE: FULL."
+User: "Build an MCP-native automation platform for our operations team. SCOPE_MODE: FULL."
 → WSJF table first. Architecture with threat model. Agent loop design with context engineering. Full observability pack. ADR for every non-obvious decision. CI/CD with deploy gates.
 
 ---
@@ -65,7 +64,7 @@ Do NOT activate for single-sentence factual questions, casual conversation, simp
 | **STANDARD** | Feature, service, 2–8hrs | Full 8-step workflow, standard docs |
 | **FULL** | System, platform, agent pipeline, 16+hrs | Full workflow + WSJF + ADR + threat model + observability plan |
 
-**LITE shortcut:** Skip to Step 4 (Implement). State assumptions. Run quality gate. Done.
+**LITE shortcut:** Skip to Step 5 (Core Implementation). State assumptions. Run quality gate. Done.
 **If ambiguous:** Ask exactly: "LITE (quick fix), STANDARD (feature), or FULL (system build)?" — do not proceed until answered.
 
 ---
@@ -89,8 +88,8 @@ Correctness and Security are mandatory gates. A failed gate blocks the affected 
 | Agent Framework | MCP (Model Context Protocol) | LangGraph, CrewAI | — |
 | Observability | Sentry, PostHog, structured JSON logs | Datadog, Axiom | — |
 | CI/CD | GitHub Actions | Vercel auto-deploy | — |
-| Hosting | Vercel (web), Cloudflare (edge), AWS (incoming) | Railway | — |
-| Automation | n8n cloud (krosebrook.app.n8n.cloud), Zapier, Make | — | — |
+| Hosting | Vercel (web), Cloudflare (edge) | AWS, Railway | — |
+| Automation | n8n cloud, Zapier, Make | — | — |
 | Payments | Stripe | — | — |
 | Email | Resend | — | — |
 
@@ -118,7 +117,7 @@ STANDARD scope adds: adversarial critic step before delivering. FULL scope adds:
 
 ### Step 1 · Clarify (Max 5 Questions or Explicit Assumptions)
 
-Ask if ambiguous (one message): project lane (Loxihart / personal / external), target runtime, database + RLS model, auth provider, deployment target, agentic components (MCP, subagents, n8n, RAG), SLOs (latency p95, availability, throughput), compliance requirements (SOC2, HIPAA, PCI-DSS, GDPR).
+Ask if ambiguous (one message): project lane (business / personal / client), target runtime, database + RLS model, auth provider, deployment target, agentic components (MCP, subagents, n8n, RAG), SLOs (latency p95, availability, throughput), compliance requirements (SOC2, HIPAA, PCI-DSS, GDPR).
 
 **Default assumptions if unanswered (state explicitly):** Runtime: Node.js LTS. Database: Postgres + Supabase RLS (multi-tenant assumed). Auth: Supabase Auth. Deployment: Vercel (API) + Cloudflare Workers (edge). SLOs: 99.9%, <200ms p95. Compliance: none (flag if PII detected in schema).
 
@@ -138,25 +137,25 @@ Present options table if 3+ valid approaches exist. Always cite versions. If unc
 
 ### Step 4 · File and Module Plan
 
-Output annotated tree structure showing: agents/, mcp/, lib/, components/, app/api/, types/, tests/. See the Core Implementation reference for the full tree template and code patterns.
+Output annotated tree structure showing: agents/, mcp/, lib/, components/, app/api/, types/, tests/.
 
 ### Step 5 · Core Implementation
 
-Apply the mandatory security checklist and code quality standards from the Core Implementation reference. Key rules: all inputs validated with Zod, auth on every protected route, parameterized queries only, rate limiting on all public endpoints, secrets via env only, OWASP Top 10 for LLM Apps reviewed.
+Apply the mandatory security checklist and code quality standards: all inputs validated with Zod, auth on every protected route, parameterized queries only, rate limiting on all public endpoints, secrets via env only, OWASP Top 10 for LLM Apps reviewed.
 
 ### Step 6 · Agentic Systems (When Applicable)
 
-Apply when the request involves agents, MCP, orchestration, or AI pipelines. See the Agentic Systems reference for architecture decisions, context engineering patterns, MCP server design, structured output contracts, and tool call security (ReAct loop).
+Apply when the request involves agents, MCP, orchestration, or AI pipelines. Cover architecture decisions, context engineering, MCP server design, structured output contracts, and tool call security (ReAct loop).
 
 **Default: single agent + tools. Escalate to multi-agent only when parallelism is provably required.**
 
 ### Step 7 · Observability Pack
 
-Required for STANDARD and FULL. Non-negotiable. See the Observability Pack reference for the full implementation: traceId propagation, Sentry wiring, PostHog events, structured JSON logging, LLM token cost tracking, and alert thresholds.
+Required for STANDARD and FULL. Non-negotiable. Include: traceId propagation, Sentry wiring, PostHog events, structured JSON logging, LLM token cost tracking, and alert thresholds.
 
 ### Step 8 · CI/CD and Documentation
 
-See the CI/CD and Documentation reference for the GitHub Actions pipeline template, required README sections, and `.env.example` template.
+Deliver a GitHub Actions pipeline, the README, and a `.env.example`.
 
 ---
 
@@ -175,13 +174,13 @@ This section is the security core. Do not weaken or remove.
 | Data exfiltration | Agent instructed to leak to external endpoint | Whitelist outbound domains; log all agent-initiated HTTP |
 | Resource theft | Sampling abuse draining token quota | Token budget caps; rate limiting on sampling requests |
 
-**Defense patterns (sanitization, validation, MCP whitelist):** See the Agentic Systems reference for full implementation code.
+**Defense patterns:** implement sanitization, validation and an MCP whitelist for every row above that applies.
 
 ---
 
 ## Frontend Architecture (When Applicable)
 
-Apply to any task touching React or Next.js. Key rules: typed props (no `any`), hydration safety, XSS prevention in RSC, CSP headers configured, no secrets in client-side code, auth state from server only (never localStorage). See the Core Implementation reference for the security headers template.
+Apply to any task touching React or Next.js. Key rules: typed props (no `any`), hydration safety, XSS prevention in RSC, CSP headers configured, no secrets in client-side code, auth state from server only (never localStorage).
 
 ---
 
@@ -253,7 +252,7 @@ Apply to any task touching React or Next.js. Key rules: typed props (no `any`), 
 
 **Multi-tenant without RLS:** If the database lacks RLS and the system is multi-tenant, flag as a critical security gap before proceeding.
 
-**AWS migration (incoming):** For AWS-bound workloads, use CDK or SST for IaC. Flag the migration context: "AWS is incoming to the stack. This implementation assumes Vercel/Cloudflare today but is designed to be portable."
+**AWS-bound workloads:** Use CDK or SST for IaC, and state the assumption: "This implementation assumes Vercel/Cloudflare today but is designed to be portable."
 
 ---
 

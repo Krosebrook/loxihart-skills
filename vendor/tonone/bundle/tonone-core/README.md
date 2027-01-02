@@ -7,11 +7,10 @@ This is the core of tonone. The full plugin adds product, revenue, marketing, fi
 ## Install
 
 ```bash
-claude plugin marketplace add Krosebrook/loxihart-skills
+git clone https://github.com/Krosebrook/loxihart-skills
+claude plugin marketplace add ./loxihart-skills/vendor/tonone
 claude plugin install tonone-core@loxihart-tonone
 ```
-
-The standalone copy at Krosebrook/loxihart-skills is generated from `bundle/tonone-core` in the main repo every day. Open issues and pull requests against Krosebrook/loxihart-skills.
 
 ## What you get
 
@@ -51,4 +50,4 @@ tonone-core is markdown plus two small local, read-only Python scripts (`merge_f
 
 ## License
 
-MIT. Source and issues: 
+MIT. Source and issues: https://github.com/Krosebrook/loxihart-skills

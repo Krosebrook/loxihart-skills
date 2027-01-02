@@ -105,6 +105,14 @@ Print `commands[0]` verbatim, below the box where it has room to wrap. Never
 print a bundle command in its place: `design-team` installs ten design agents
 and still misses Prism, so it is not the roster the box just promised.
 
+These install from the `loxihart-tonone` marketplace. If it is not registered
+(`claude plugin marketplace list`), print these two lines above the command:
+
+```
+git clone https://github.com/Krosebrook/loxihart-skills
+claude plugin marketplace add ./loxihart-skills/vendor/tonone
+```
+
 Add one line only when it earns its place:
 
 - `source` is `default` — ● INFO No strong signal; this is the generic starter roster.

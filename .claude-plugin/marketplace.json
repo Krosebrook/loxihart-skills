@@ -27,6 +27,12 @@
       "version": "2.0.0-rc.1"
     },
     {
+      "name": "loxihart-engineering-full",
+      "source": "./plugins/loxihart-engineering",
+      "description": "Full engineering edition of the same 22 skills, with reference files, templates and examples. Install this or loxihart-engineering, not both.",
+      "version": "1.1.0"
+    },
+    {
       "name": "loxihart-design",
       "source": "./portable/plugins/loxihart-design",
       "description": "Portable design workflows. Ask for relevant preferences on first use. Text only.",

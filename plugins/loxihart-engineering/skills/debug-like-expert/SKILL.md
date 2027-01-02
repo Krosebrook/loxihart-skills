@@ -3,7 +3,7 @@ name: debug-like-expert
 description: >-
   Deep analysis debugging mode for complex issues. Activates methodical investigation protocol with evidence gathering, hypothesis testing, and rigorous verification. Use when standard troubleshooting fails or when issues require systematic root cause analysis. Triggers on: debug this, root cause analysis, systematic debugging, why is this failing, trace this bug, diagnose this issue, investigation protocol, hypothesis testing.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <objective>
@@ -173,6 +173,8 @@ Before proposing any solution:
 - Check official docs for intended behavior vs what you observe
 - Look for known issues, breaking changes, or version-specific quirks
 
+See [references/when-to-research.md](references/when-to-research.md) for detailed guidance on research strategy.
+
 </evidence_gathering>
 
 <root_cause_analysis>
@@ -191,6 +193,8 @@ For each hypothesis:
 - What would prove this false?
 - Design a minimal test
 - Execute and document results
+
+See [references/hypothesis-testing.md](references/hypothesis-testing.md) for scientific method application.
 
 **C. Eliminate or Confirm**
 
@@ -221,6 +225,8 @@ Don't move forward until you can answer:
 - Run relevant tests if they exist
 - Check for regressions in related functionality
 
+See [references/verification-patterns.md](references/verification-patterns.md) for comprehensive verification approaches.
+
 </solution_development>
 
 </quick_start>
@@ -232,9 +238,9 @@ Don't move forward until you can answer:
 3. **USE ALL TOOLS**:
    - MCP servers for external knowledge
    - Web search for error messages, docs, known issues
-   - Extended thinking ("think deeply") for complex reasoning
+   - Higher effort (`high`/`xhigh`) for complex root-cause work; v5 models think by default, so no "think deeply" prompt is needed
    - File reading for complete context
-4. **THINK OUT LOUD**: Document your reasoning at each step
+4. **LOG EVIDENCE**: At each step, record the hypothesis, the check run, and the observed result. Log observations, not a transcript of internal reasoning
 5. **ONE VARIABLE**: Change one thing at a time, verify, then proceed
 6. **COMPLETE READS**: Don't skim code. Read entire relevant files
 7. **CHASE DEPENDENCIES**: If the issue involves libraries, configs, or external systems, investigate those too
@@ -287,34 +293,34 @@ If you can't answer "yes" to all of these, keep investigating.
 
 <advanced_topics>
 
-Deeper topics to apply:
+For deeper topics, see reference files:
 
-**Debugging mindset**
+**Debugging mindset**: [references/debugging-mindset.md](references/debugging-mindset.md)
 - First principles thinking applied to debugging
 - Cognitive biases that lead to bad fixes
 - The discipline of systematic investigation
 - When to stop and restart with fresh assumptions
 
-**Investigation techniques**
+**Investigation techniques**: [references/investigation-techniques.md](references/investigation-techniques.md)
 - Binary search / divide and conquer
 - Rubber duck debugging
 - Minimal reproduction
 - Working backwards from desired state
 - Adding observability before changing code
 
-**Hypothesis testing**
+**Hypothesis testing**: [references/hypothesis-testing.md](references/hypothesis-testing.md)
 - Forming falsifiable hypotheses
 - Designing experiments that prove/disprove
 - What makes evidence strong vs weak
 - Recovering from wrong hypotheses gracefully
 
-**Verification patterns**
+**Verification patterns**: [references/verification-patterns.md](references/verification-patterns.md)
 - Definition of "verified" (not just "it ran")
 - Testing reproduction steps
 - Regression testing adjacent functionality
 - When to write tests before fixing
 
-**Research strategy**
+**Research strategy**: [references/when-to-research.md](references/when-to-research.md)
 - Signals that you need external knowledge
 - What to search for vs what to reason about
 - Balancing research time vs experimentation

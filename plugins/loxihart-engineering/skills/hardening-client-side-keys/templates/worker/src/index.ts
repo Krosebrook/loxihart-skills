@@ -38,7 +38,6 @@ const PROVIDER_TARGET: Record<ProviderId, (env: Env, body: Record<string, unknow
         "content-type": "application/json",
         "x-api-key": env.ANTHROPIC_API_KEY,
         "anthropic-version": "2023-06-01",
-        "anthropic-beta": "prompt-caching-2024-07-31",
       },
     };
   },
@@ -185,10 +184,9 @@ export default {
     const valid = validateChatBody(provider, body, maxTokensCap);
     if (!valid.ok) return json({ error: valid.error }, 400, cors);
 
-    if (ip) {
-      const limit = await underLimits(env, ip, ratePerMin, dailyCap, ctx);
-      if (!limit.ok) return json({ error: limit.reason }, 429, cors);
-    }
+    // No client IP must not mean no limits: those callers share one bucket.
+    const limit = await underLimits(env, ip ?? "unknown", ratePerMin, dailyCap, ctx);
+    if (!limit.ok) return json({ error: limit.reason }, 429, cors);
 
     const target = PROVIDER_TARGET[provider](env, body);
     if ("error" in target) return json({ error: target.error }, 503, cors);

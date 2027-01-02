@@ -11,7 +11,7 @@ Full-system audit across all 11 engineering pattern phases. Use before productio
 System / Feature: ___________________________
 Auditor: ____________________________________
 Date: _______________________________________
-Lane: [ ] INT  [ ] PERSONAL  [ ] FREELANCE
+Lane: [ ] BUSINESS  [ ] PERSONAL  [ ] CLIENT
 Audit Type: [ ] Pre-launch  [ ] Quarterly  [ ] Post-incident  [ ] Architecture change
 ```
 
@@ -118,7 +118,7 @@ Score each phase 0–5. Target: phases 1–6 ≥ 4 before production. Phases 7�
 
 ---
 
-## Stack Alignment (Kyle's defaults)
+## Stack Alignment (defaults)
 
 | Component | Expected | Actual | Delta |
 |-----------|----------|--------|-------|

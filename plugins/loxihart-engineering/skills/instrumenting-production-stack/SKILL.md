@@ -1,12 +1,12 @@
 ---
 name: instrumenting-production-stack
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 description: >
   Sets up observability for the Vercel + Supabase + n8n + Anthropic stack.
-  Live operational path runs through PostHog (MCP connected). Datadog is NOT
-  connected — all Datadog steps are static setup references only, clearly
-  labeled, and not executable via MCP. Use when the user mentions: PostHog instrumentation,
+  PostHog is the primary path. Checks which connectors this session really has
+  before any live step, and gives the manual steps when one is missing. Datadog
+  sections are manual setup references only. Use when the user mentions: PostHog instrumentation,
   production monitoring, health dashboard, alert setup, stack observability,
   what to monitor, are things working in production. Not for cost tracking or
   budget alerts (use governing-stack-costs) and not for agent behavioral
@@ -26,8 +26,9 @@ allowed-tools: Read Write Bash
 
 Covers: Vercel (frontend), Cloudflare Workers (edge), Supabase (database + auth), n8n (workflows), Anthropic API (AI).
 
-**Live operational path: PostHog MCP ✅**
-**Datadog: ❌ NOT connected — sections marked [STATIC REFERENCE] are manual setup guides only.**
+**Primary path: PostHog.** Sections marked (LIVE) can be run from a session only when that
+tool's connector is in the session's tool list. Otherwise follow the same steps by hand.
+**Datadog:** sections marked [STATIC REFERENCE] are manual setup guides only.
 
 ---
 
@@ -35,11 +36,15 @@ Covers: Vercel (frontend), Cloudflare Workers (edge), Supabase (database + auth)
 
 | Tool | Status | Operational Path | Notes |
 |------|--------|-----------------|-------|
-| PostHog | MCP ✅ CONNECTED | Live event queries, insight creation, alert configuration | Primary observability path |
-| Supabase | MCP ✅ CONNECTED | Schema queries, log table creation and querying | Ask before write ops |
-| n8n | MCP ✅ CONNECTED | Execution status, workflow health check | Read-only preferred |
-| Vercel | MCP ✅ CONNECTED | Deployment status | Limited log access |
+| PostHog | Check the session's tools | Event queries, insights, alerts | Primary observability path |
+| Supabase | Check the session's tools | Schema queries, log table creation and querying | Ask before write ops |
+| n8n | Check the session's tools | Execution status, workflow health check | Read-only preferred |
+| Vercel | Check the session's tools | Deployment status | Limited log access |
 | Datadog | ❌ NOT_CONNECTED | Static reference only — no MCP execution possible | All Datadog steps require manual setup |
+
+**First step:** look for each connector in this session's tool list and state what you found.
+A connector that worked last month may be gone. Never report a live result from a tool that is
+not there: give the manual steps instead.
 
 **Rule:** Any step in a [STATIC REFERENCE] section cannot be executed via MCP. Do not attempt Datadog API calls, dashboard creation, or monitor creation in a Claude session — Datadog is not connected. Any result would be fabricated.
 
@@ -75,7 +80,7 @@ Covers: Vercel (frontend), Cloudflare Workers (edge), Supabase (database + auth)
 ## Observability Architecture
 
 ```
-Service          → What it produces      → LIVE PATH (MCP ✅)       → [STATIC REF] Datadog
+Service          → What it produces      → PRIMARY PATH            → [STATIC REF] Datadog
 ─────────────────────────────────────────────────────────────────────────────────────────────
 Vercel           → Function logs,         → PostHog (web vitals,     → Log drain to Datadog
                    web vitals               error events)
@@ -94,28 +99,42 @@ Anthropic API    → Token usage,           → PostHog wrapper          → [ST
 
 ## Vercel Setup
 
-### Web vitals → PostHog (LIVE ✅)
+### Web vitals → PostHog (LIVE)
 
-Add to your Next.js `_app.tsx` or `layout.tsx`:
+Add a small client component and render `<WebVitals />` once: in the root layout with the App
+Router, or next to `<Component {...pageProps} />` in `pages/_app.tsx` with the Pages Router
+([App Router reference](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals),
+[Pages Router reference](https://nextjs.org/docs/pages/api-reference/functions/use-report-web-vitals)):
 
-```typescript
+```tsx
+// app/_components/web-vitals.tsx
+'use client'
+
 import posthog from 'posthog-js'
 import { useReportWebVitals } from 'next/web-vitals'
 
-export function reportWebVitals(metric) {
+type Report = Parameters<typeof useReportWebVitals>[0]
+
+// Defined outside the component: a changing callback reports the same metric twice.
+const sendVital: Report = (metric) => {
   posthog.capture('web_vital', {
-    name: metric.name,     // LCP, FID, CLS, TTFB, FCP
+    name: metric.name,     // LCP, INP, CLS, TTFB, FCP
     value: metric.value,
     rating: metric.rating, // good / needs-improvement / poor
     page: window.location.pathname
     // Do NOT include: auth tokens, user IDs, email addresses
   })
 }
+
+export function WebVitals() {
+  useReportWebVitals(sendVital)
+  return null
+}
 ```
 
 **PostHog insight to build:** filter `event = 'web_vital'`, breakdown by `name`, trend `value` over time.
 
-### Error tracking → PostHog (LIVE ✅)
+### Error tracking → PostHog (LIVE)
 
 ```typescript
 // Add to error boundary or _app.tsx — client-side only (posthog-js)
@@ -129,7 +148,7 @@ window.addEventListener('unhandledrejection', (event) => {
 })
 ```
 
-### Alerts to configure in PostHog (LIVE ✅)
+### Alerts to configure in PostHog (LIVE)
 
 PostHog Insights → Alerts:
 - `js_error` count exceeds threshold per hour → alert
@@ -161,9 +180,9 @@ PostHog Insights → Alerts:
 - Supabase Dashboard → Auth → monitor authentication events
 - Supabase Dashboard → Logs Explorer → filter by service, level, or function name
 
-### Persistent log table for Edge Functions (LIVE ✅ — create via Supabase MCP)
+### Persistent log table for Edge Functions (LIVE)
 
-Edge Function logs are retained 7 days on the free plan. For longer retention:
+Supabase keeps logs for 1 day on the Free plan and 7 days on Pro ([pricing](https://supabase.com/pricing), read 2027-01-01). For longer retention:
 
 ```sql
 CREATE TABLE function_logs (
@@ -182,7 +201,7 @@ CREATE POLICY "deny_all_non_service" ON function_logs
 -- Service role bypasses RLS automatically
 ```
 
-### Auth events → PostHog (LIVE ✅)
+### Auth events → PostHog (LIVE)
 
 ```typescript
 // server-side only — posthog-node, not posthog-js
@@ -235,9 +254,10 @@ supabase.auth.onAuthStateChange((event, session) => {
 
 ---
 
-## Anthropic API Cost Monitoring → PostHog (LIVE ✅)
+## Anthropic API Cost Monitoring → PostHog (LIVE)
 
-Anthropic provides no webhook-based cost alerts. Instrument a server-side wrapper:
+The Claude Console shows spend and lets an admin set limits, but it does not know which of your
+features spent the money. A server-side wrapper does:
 
 ```typescript
 // server-side only — never import posthog-node in client bundles
@@ -257,12 +277,34 @@ async function callClaude(
   const outputTokens = response.usage.output_tokens
   const model        = params.model
 
-  // Pricing reference — update when Anthropic publishes rate changes
+  // USD per million tokens, read 2027-01-01 from
+  // https://platform.claude.com/docs/en/about-claude/pricing
+  // Re-check before relying on it. Cache reads and writes, batch discounts and
+  // fast mode are priced differently and are NOT included in this estimate.
   const costs: Record<string, { input: number; output: number }> = {
-    'claude-sonnet-4-20250514':  { input: 3.00,  output: 15.00 },
-    'claude-haiku-4-5-20251001': { input: 0.80,  output:  4.00 },
+    'claude-fable-5-2':          { input:  8.00, output: 40.00 },
+    'claude-fable-5-1':          { input: 10.00, output: 50.00 },
+    'claude-opus-5-6':           { input:  4.00, output: 20.00 },
+    'claude-opus-5-5':           { input:  4.00, output: 20.00 },
+    'claude-opus-5':             { input:  5.00, output: 25.00 },
+    'claude-sonnet-5-6':         { input:  2.00, output: 10.00 },
+    'claude-sonnet-5-5':         { input:  2.00, output: 10.00 },
+    'claude-sonnet-5':           { input:  2.00, output: 10.00 },
+    'claude-sonnet-4-6':         { input:  3.00, output: 15.00 },
+    'claude-haiku-4-5-20251001': { input:  1.00, output:  5.00 },
+    // Prompts up to 100K tokens. Longer prompts cost 0.50 / 2.50.
+    'claude-haiku-5-5':          { input:  0.10, output:  0.50 },
   }
-  const rate    = costs[model] ?? costs['claude-sonnet-4-20250514']
+  const known = costs[model]
+  if (!known) console.warn(`No price on file for ${model}; using the highest rate`)
+  // The 100K limit counts the whole prompt, cached tokens included.
+  const promptTokens = inputTokens
+    + (response.usage.cache_read_input_tokens ?? 0)
+    + (response.usage.cache_creation_input_tokens ?? 0)
+  const longHaiku = model === 'claude-haiku-5-5' && promptTokens > 100_000
+  const rate = longHaiku
+    ? { input: 0.50, output: 2.50 }
+    : known ?? costs['claude-fable-5-1'] // overestimate rather than hide spend
   const costUsd = (inputTokens / 1e6 * rate.input) + (outputTokens / 1e6 * rate.output)
 
   ph.capture({
@@ -315,9 +357,9 @@ statsd.increment('anthropic.requests.total',              [`context:${context}`,
 
 ---
 
-## n8n Execution Monitoring (LIVE ✅)
+## n8n Execution Monitoring (LIVE)
 
-**Real-time failure alerts:** use the Error Trigger node in n8n → sends to Slack webhook on any workflow failure. See `operating-n8n-production` for the Error Trigger pattern.
+**Real-time failure alerts:** use the Error Trigger node in n8n → Slack. It covers only workflows that select it under Settings → Error workflow. See `operating-n8n-production` for the Error Trigger pattern.
 
 **Health check via n8n MCP or REST API:**
 
@@ -343,7 +385,7 @@ Write error counts to a Supabase `n8n_metrics` table. Query via PostHog connecte
 
 ## Dashboard: Unified Production Health
 
-### PostHog dashboard (LIVE ✅ — build this now)
+### PostHog dashboard (LIVE)
 
 Create one PostHog dashboard with four sections:
 
@@ -377,10 +419,10 @@ Build one Datadog dashboard with four sections: (1) Vercel error rate and P95 la
 
 ## Self-Verification Checklist
 
-- [ ] `reportWebVitals` function added to Next.js app and `web_vital` events visible in PostHog Live Events — **FAIL** if no events appear after a page load
+- [ ] `<WebVitals />` rendered in the root layout and `web_vital` events visible in PostHog Live Events — **FAIL** if no events appear after a page load
 - [ ] `js_error` PostHog events captured — **FAIL** if unhandled rejections produce no telemetry
 - [ ] `anthropic_api_call` PostHog events visible after at least one API call — **FAIL** if events are missing
-- [ ] Supabase `function_logs` table created (if using Edge Functions) — **FAIL** if Edge Functions have no retention beyond 7 days
+- [ ] Supabase `function_logs` table created (if using Edge Functions) — **FAIL** if Edge Function logs are kept no longer than the plan's own window
 - [ ] PostHog dashboard with 4 sections created and populated — **FAIL** if dashboard is empty or not saved
 - [ ] n8n Error Trigger configured and tested — **FAIL** if a deliberate workflow failure produces no Slack alert
 - [ ] PostHog cost alert configured — **FAIL** if no daily `cost_usd` threshold exists
@@ -392,15 +434,14 @@ Build one Datadog dashboard with four sections: (1) Vercel error rate and P95 la
 ## CLAIMS / COUNTEREXAMPLES / CONTRADICTIONS
 
 **CLAIMS**
-- [GENERATED] A per-call cost tracking wrapper on the Anthropic API client provides more granular per-feature attribution than Anthropic's billing dashboard, which aggregates at the API key level only.
-- [GENERATED] PostHog combined with Supabase's built-in dashboard provides adequate production observability for early-stage Loxihart deployments without requiring Datadog.
+- [GENERATED] A per-call cost tracking wrapper on the Anthropic API client provides more granular per-feature attribution than the Claude Console, which reports by workspace, API key and model.
+- [GENERATED] PostHog combined with Supabase's built-in dashboard provides adequate production observability for early-stage deployments without requiring Datadog.
 
 **COUNTEREXAMPLE**
 - PostHog's alerting for infrastructure-layer metrics (Postgres connection count, Worker latency) is less capable than Datadog. If you need sub-minute P95 latency alerts on every Supabase query, Datadog + Postgres integration is the better choice and is worth the cost at meaningful scale.
 
 **CONTRADICTIONS**
 - Complete observability of every request conflicts with user privacy expectations. Resolution: use 10–25% sampling for detailed request tracing, explicit PII deny-lists on all event payloads, and never log raw request bodies containing auth headers.
-- ! CONTRADICTION: the previous version of this skill (v2.0.0) listed Datadog as the primary observability path and included `statsd` calls as live operational steps. Datadog is NOT connected — those steps cannot execute via MCP. PostHog is the live path. All Datadog content is now clearly labeled [STATIC REFERENCE].
 
 ---
 
@@ -410,5 +451,5 @@ Build one Datadog dashboard with four sections: (1) Vercel error rate and P95 la
 - **Datadog connection.** When Datadog connects via MCP, the [STATIC REFERENCE] sections should be promoted to live operational steps and the DEPENDENCY_DECLARATION updated. File a Linear issue to track this.
 - **`POSTHOG_SERVER_KEY` rotation.** Must be rotated per `managing-credential-lifecycle` schedule. No auto-rotation is in place.
 - **n8n Cloud REST API rate limits** may apply to the execution export polling pattern. Verify plan limits before scheduling high-frequency polls.
-- **Supabase free plan log retention is 7 days.** If the `function_logs` table pattern is not implemented and the plan is not upgraded, log data beyond 7 days is unrecoverable.
-- **SELF-REVIEW:** Verified no live Datadog MCP calls present. All statsd references moved to [STATIC REFERENCE] sections. All keys use environment variables. PostHog wrapper is server-side only. DEPENDENCY_DECLARATION and FAIL_IF blocks added. Version bumped to 3.0.0 (major — Datadog demoted from live path, PostHog promoted; gate logic changed).
+- **Supabase log retention is short: 1 day on Free, 7 days on Pro.** Without the `function_logs` table, anything older is unrecoverable.
+- **Prices drift.** The rate table is a dated copy. Re-read the pricing page when a model is added or retired.

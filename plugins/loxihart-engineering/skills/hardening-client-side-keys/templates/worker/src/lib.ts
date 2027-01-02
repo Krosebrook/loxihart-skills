@@ -96,6 +96,9 @@ export function validateChatBody(
     limits = [config.maxOutputTokens];
   } else {
     if (b.n != null && b.n !== 1) return { ok: false, error: "only one choice per request" };
+    if (provider === "anthropic" && b.max_completion_tokens !== undefined) {
+      return { ok: false, error: "use max_tokens for anthropic" };
+    }
     // OpenAI accepts two names for the same limit, so both must respect the cap.
     limits = [b.max_tokens, b.max_completion_tokens];
   }

@@ -81,10 +81,11 @@ Claude and committed with the code.
   (`wrangler secret put`) for Workers.
 - Always enable RLS on every Supabase table before any INSERT/SELECT.
 - Never commit `.env`; ship `.env.example` with placeholders only.
-- Verify before every deploy: `grep -rE 'service_role|sb_secret_|apiKey' src/` returns
-  empty. This matches both the legacy `service_role` key and Supabase's newer
-  `sb_secret_...` key format, so the gate still catches an exposed key on a migrated
-  project.
+- Verify before every deploy: run `npm run build`, then
+  `grep -rEil 'service_role|sb_secret_|sk_(live|test)_|VITE_[A-Z_]*SECRET' src public index.html dist`.
+  It prints file names only. Explain every hit: a library can carry the words
+  `service_role`, but a real key never ships. The grep knows a few key formats, so also
+  run a secret scanner such as gitleaks. Neither one replaces keeping secrets out.
 
 ## Quick Start
 
@@ -150,7 +151,7 @@ P2 means accept and document.
 
 - `.env.example` committed, all vars documented, no real values.
 - RLS enabled and tested on all Supabase tables.
-- `grep -rE 'service_role|sb_secret_|apiKey' src/` returns empty.
+- The secret check in Security Hard Rules ran on the source and the production build, with every hit explained and no key in either.
 - `grep -rEi 'placehold\.co|picsum|lorempixel|unsplash\.com|via\.placeholder' src/ index.html` returns empty, and every image asset is committed in the repo.
 - PostHog initialized with at least one custom event.
 - README covers setup, env vars, deploy target, known limits.

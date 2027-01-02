@@ -57,6 +57,7 @@ chmod +x <script-name>.sh
 | Variable       | Required | Description                        |
 |----------------|----------|------------------------------------|
 | `VAR_NAME`     | Yes      | What it holds — never hardcode this |
+| `SCRIPT_LOG_DIR` | No     | Absolute path for logs, in place of the default |
 
 ---
 

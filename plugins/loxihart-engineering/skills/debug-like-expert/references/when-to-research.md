@@ -11,7 +11,7 @@ Debugging requires both reasoning about code and researching external knowledge.
 - Cryptic system errors
 - Framework-specific error codes
 
-**Action**: Web search the exact error message in quotes
+**Action**: Remove secrets, personal data and internal hosts, then web search the rest of the error message in quotes
 - Often leads to GitHub issues, Stack Overflow, or official docs
 - Others have likely encountered this
 
@@ -35,12 +35,13 @@ This is a system-level error. Research it:
 - Check if there are breaking changes in recent versions
 
 <example>
-You're using `useEffect` in React but it's running on every render despite empty dependency array.
+You're using `useEffect` in React with an empty dependency array, and it runs twice on mount.
 
 Research needed:
 - Check React docs for useEffect rules
-- Search: "useEffect running on every render"
-- Discover: React 18 StrictMode runs effects twice in dev mode
+- Search: "useEffect runs twice empty dependency array"
+- Discover: StrictMode runs one extra setup and cleanup cycle in development only
+- Rule out: an effect that runs on every render has no dependency array, or one whose values change each time
 </example>
 
 **3. Domain knowledge gaps**

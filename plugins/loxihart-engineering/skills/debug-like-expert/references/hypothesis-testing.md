@@ -119,7 +119,7 @@ For each hypothesis, design an experiment:
    [Child] Rendering (3)
    ```
 
-**7. Conclude**: CONFIRMED. New object every parent render → child re-renders
+**7. Conclude**: SUPPORTED, not confirmed. A plain child re-renders with its parent anyway. Wrap the child in `memo`, then compare a stable object with a new one: only if the new object alone causes renders is H confirmed
 </example>
 </experimental_design>
 
@@ -300,7 +300,7 @@ try {
 **Observe results**:
 - Fails at [2] with timeout error → Hypothesis 1
 - Fails at [1] with validation error → Hypothesis 2
-- Succeeds but [3] has wrong data → Hypothesis 3
+- Succeeds but [3] has wrong data → points to Hypothesis 3; log the auto-save times to confirm it
 - Fails at [2] with 429 status → Hypothesis 4
 
 **One experiment, differentiates between four hypotheses.**

@@ -82,7 +82,7 @@ A fix is verified when:
 - Maybe your "fix" did nothing
 - Maybe you fixed a different bug
 
-**Solution**: Revert your fix. If the bug comes back, you've verified your fix addressed it.
+**Solution**: In a local or test copy, never production, revert your fix. If the bug comes back, you've verified your fix addressed it.
 </pattern>
 
 
@@ -248,7 +248,7 @@ If you only tested "login works", you missed 6 other things that could break.
 **1. Repeated execution**
 ```bash
 for i in {1..100}; do
-  npm test -- specific-test.js || echo "Failed on run $i"
+  npm test -- specific-test.js || { echo "Failed on run $i"; exit 1; }
 done
 ```
 
@@ -329,8 +329,8 @@ Copy this checklist when verifying a fix:
 ### Environment Testing
 - [ ] Works in development
 - [ ] Works in staging/QA
-- [ ] Works in production
 - [ ] Tested with production-like data volume
+- [ ] After deploy: confirmed in production, with a rollback ready
 
 ### Stability Testing
 - [ ] Tested multiple times (n=__): zero failures
@@ -350,7 +350,7 @@ Copy this checklist when verifying a fix:
 - [ ] I'm confident this won't recur
 ```
 
-**Do not merge/deploy until all checkboxes are checked.**
+**Do not merge/deploy until every box except the after-deploy one is checked.**
 </checklist>
 
 
@@ -381,7 +381,7 @@ Your verification might be wrong if:
 **5. You can't test in production-like conditions**
 - Only tested locally
 - Different data, different scale
-- **Action**: Set up staging environment or use production data in dev
+- **Action**: Set up a staging environment, or use synthetic or sanitized production-like data in dev. Never copy raw production data
 
 **Red flag phrases**:
 - "It seems to work"

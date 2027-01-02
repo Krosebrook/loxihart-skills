@@ -9,7 +9,8 @@ import { createClient } from '@supabase/supabase-js'
 
 export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY // legacy projects: VITE_SUPABASE_ANON_KEY
+  // The fallback is for legacy projects; drop it once they use a publishable key.
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY
 )
 ```
 
@@ -19,9 +20,12 @@ Track auth state with `onAuthStateChange`, never a one-time read on mount:
 
 ```ts
 useEffect(() => {
-  supabase.auth.getClaims().then(({ data }) => setClaims(data?.claims ?? null))
-  const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+  const loadClaims = () =>
     supabase.auth.getClaims().then(({ data }) => setClaims(data?.claims ?? null))
+  loadClaims()
+  // Deferred, so no auth call runs while the client is still handling the event.
+  const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+    setTimeout(loadClaims, 0)
   })
   return () => subscription.unsubscribe()
 }, [])
@@ -37,7 +41,7 @@ alter table public.projects enable row level security;
 create policy "owner can read own rows" on public.projects
   for select to authenticated using ((select auth.uid()) = owner_id);
 
-create policy "owner can write own rows" on public.projects
+create policy "owner can insert own rows" on public.projects
   for insert to authenticated with check ((select auth.uid()) = owner_id);
 ```
 
@@ -73,7 +77,7 @@ posthog.init(import.meta.env.VITE_POSTHOG_KEY, { api_host: import.meta.env.VITE_
 Never `.env`, never `wrangler.toml`:
 
 ```bash
-wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_SECRET_KEY
 ```
 
 Local dev only: `.dev.vars` (gitignored, same rule as `.env`).

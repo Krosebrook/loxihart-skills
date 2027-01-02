@@ -56,7 +56,7 @@ npm run deploy
 2. Keep the existing Worker's settings. Copy its `[[kv_namespaces]]` id, `ALLOWED_ORIGINS` and cap values (`MAX_TOKENS_CAP`, `MAX_BODY_BYTES`, `RATE_PER_MIN`, `DAILY_CAP`) into `wrangler.toml`, and skip the Setup section's `wrangler kv namespace create` step. Otherwise every POST gets 403 from the origin lock and the rate and spend counters start over. The origin lock runs before auth, so bearer callers get 403 too: they must send an `Origin` header that is in `ALLOWED_ORIGINS`.
 3. Run `npx wrangler secret put LOX_PROXY_TOKEN` with the same token value your server-to-server callers already send.
 4. Rename `FF_PROXY_TOKEN` to `LOX_PROXY_TOKEN` in any existing local `.dev.vars` file, or `wrangler dev` fails bearer calls the same way locally.
-5. Make every OpenAI and Google caller send an output limit. Older versions let a request through without one; this version answers 400.
+5. Make every caller send an output limit under its provider's own name (`max_tokens` for Anthropic). Older versions let a request through without one; this version answers 400.
 6. Deploy. If you created a new Worker, repoint each caller's `PROXY_BASE` to it before retiring the old one.
 
 ## API

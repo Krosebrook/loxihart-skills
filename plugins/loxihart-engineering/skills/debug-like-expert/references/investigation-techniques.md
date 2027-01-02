@@ -200,16 +200,17 @@ Result: Now fails locally too
 console.log('in function');
 
 // This (useful):
-console.log('[handleSubmit] Input:', { email, password: '***' });
-console.log('[handleSubmit] Validation result:', validationResult);
-console.log('[handleSubmit] API response:', response);
+// Log shape and status, never raw user data, tokens or whole responses.
+console.log('[handleSubmit] Input:', { hasEmail: Boolean(email), hasPassword: Boolean(password) });
+console.log('[handleSubmit] Validation passed:', Boolean(validationResult?.ok));
+console.log('[handleSubmit] API response:', { status: response?.status });
 ```
 
 **2. Assertion checks**
 ```javascript
 function processUser(user) {
-  console.assert(user !== null, 'User is null!');
-  console.assert(user.id !== undefined, 'User ID is undefined!');
+  console.assert(user != null, 'User is null or undefined!');
+  console.assert(user?.id !== undefined, 'User ID is undefined!');
   // ... rest of function
 }
 ```

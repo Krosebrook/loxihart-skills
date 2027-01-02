@@ -27,6 +27,10 @@ readonly LOG_DIR="${SCRIPT_LOG_DIR:-/var/log/loxihart}"
 readonly LOG_FILE="${LOG_DIR}/${SCRIPT_NAME%.sh}.log"
 readonly TIMESTAMP="$(date +%Y%m%dT%H%M%S)"
 
+# An override must be an absolute path, and root never follows a link to its log.
+[[ "$LOG_DIR" == /* ]] || { echo "SCRIPT_LOG_DIR must be an absolute path" >&2; exit 1; }
+[[ ! -L "$LOG_DIR" && ! -L "$LOG_FILE" ]] || { echo "Refusing a symlinked log path" >&2; exit 1; }
+
 # ── Logging ──────────────────────────────────────────────────────────────────
 log()  { echo "[$(date +%H:%M:%S)] [INFO]  $*" | tee -a "$LOG_FILE"; }
 warn() { echo "[$(date +%H:%M:%S)] [WARN]  $*" | tee -a "$LOG_FILE" >&2; }
@@ -117,6 +121,8 @@ $ErrorActionPreference = "Stop"
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 $LogDir  = if ($env:SCRIPT_LOG_DIR) { $env:SCRIPT_LOG_DIR } else { "C:\ProgramData\Loxihart\Logs" }
+# An override must be a full local path, never a relative or network one.
+if ($LogDir -notmatch '^[A-Za-z]:\\') { throw "SCRIPT_LOG_DIR must be a full local path" }
 $LogPath = "$LogDir\$(($MyInvocation.MyCommand.Name).Replace('.ps1',''))_$(Get-Date -Format yyyyMMddTHHmmss).log"
 New-Item -ItemType Directory -Force -Path (Split-Path $LogPath) | Out-Null
 

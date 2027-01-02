@@ -88,6 +88,10 @@ describe("body validation", () => {
       validateChatBody("google", { ...google, generationConfig: { maxOutputTokens: 10, candidateCount: 8 } }, 4096).ok
     ).toBe(false);
   });
+  it("rejects OpenAI's limit name on an anthropic body", () => {
+    const body = { model: "claude-sonnet-5-6", messages: [], max_completion_tokens: 300 };
+    expect(validateChatBody("anthropic", body, 4096).ok).toBe(false);
+  });
   it("accepts a valid anthropic body", () => {
     expect(
       validateChatBody(

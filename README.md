@@ -57,6 +57,7 @@ One full edition is also listed: `loxihart-engineering-full` installs `plugins/l
 | `loxihart-business` | 14 | Business operations, marketing, content or digital product launches. |
 | `loxihart-design` | 19 | UI/UX, design systems, frontend execution, and interface review. |
 | `loxihart-engineering` | 22 | Engineering workflows: debugging, testing, refactoring, scripts, stack operations. |
+| `loxihart-engineering-full` (1.1.0) | 22 | The same engineering skills in full, with reference files, templates and examples. Install this or `loxihart-engineering`, not both. |
 | `loxihart-ops` | 7 | Service desk, endpoint imaging, and knowledge-base operations. |
 | `tonone` (MIT) | agent and skill pack | Kept separate from first-party defaults. License: [vendor/tonone/LICENSE](vendor/tonone/LICENSE). |
 

@@ -198,7 +198,7 @@ You should consider starting over when:
 <restart_protocol>
 When restarting:
 
-1. **Close all files and terminals**
+1. **Save your work, then clear your screen** (keep any running process or log you still need)
 2. **Write down what you know for certain** (not what you think)
 3. **Write down what you've ruled out**
 4. **List new hypotheses** (different from before)

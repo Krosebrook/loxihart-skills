@@ -82,8 +82,8 @@ so rotate a legacy key into a new secret key.
    - Vercel environment variables (all environments)
    - n8n Supabase credential
    - Any Edge Functions with hardcoded fallbacks
-3. If the old key is a legacy `service_role` key, also move browser and mobile clients from the
-   `anon` key to a publishable key. Deactivating legacy keys turns off both.
+3. If you will deactivate the legacy keys, first move browser and mobile clients from the `anon`
+   key to a publishable key. Deactivating turns off both `anon` and `service_role`.
 4. Verify connectivity with a test query from each service
 5. Delete the old secret key, or deactivate the legacy keys. Deleting a secret key cannot be undone.
 6. If a legacy `service_role` key leaked, also revoke the legacy JWT secret, as the guide says.
@@ -111,9 +111,10 @@ sent in an email):
 
 **Within 5 minutes:**
 1. Note the time of potential exposure
-2. If someone else is using the key, or it was exposed in public, revoke it now in the issuing
-   service and accept the outage
-3. Otherwise create and deploy the replacement first, then revoke the old key in the same session
+2. Revoke it now in the issuing service and accept the outage. This is the default: a log, an email
+   or a commit that anyone else can read counts as exposed
+3. Only if you can show that nobody else could have seen it, create and deploy the replacement
+   first, then revoke the old key in the same session
 
 **Within 30 minutes:**
 1. Generate the replacement credential, if step 3 above has not done so
@@ -175,8 +176,8 @@ production or staging, and when it was created.
 ---
 
 ## CLAIMS
-- Revocation precedes replacement when the key is in active misuse or was exposed in public:
-  the risk outweighs a brief outage. In other cases the replacement goes live first
+- Revocation precedes replacement whenever anyone else could have seen the key: the risk
+  outweighs a brief outage. A routine rotation puts the replacement live first
 - Date-stamped key naming reveals rotation age without needing a separate
   tracking system
 
@@ -196,7 +197,7 @@ production or staging, and when it was created.
 Named failure modes for this skill. Each is a hard stop, not a warning.
 
 - **Rotating a key before enumerating every consumer (Vercel env, n8n, Clay, etc.)** → live workflow breaks on its next run — enumerate consumers from the inventory table, stage the new key alongside the old, cut over, then revoke the old after one verified run.
-- **Revoking a compromised key before its replacement is live** → self-inflicted outage. Issue and deploy the replacement first, then revoke. Revoke first only when someone else is using the key or it was exposed in public.
+- **Leaving an exposed key live while its replacement is built** → an attacker keeps access. Revoke first and accept the outage. Replace first only for a routine rotation, or when nobody else could have seen the key.
 - **Echoing a real secret value into chat, a ticket, or a commit** → secret disclosure — reference credentials by name and location only; if a value was exposed, treat it as compromised and rotate.
 - **Rotating a shared key (Supabase service key used by both Vercel and n8n) in one place only** → partial outage — update all locations together and smoke-test each before closing.
 - **Treating the public Supabase anon key as a secret, or placing service_role client-side** → wasted effort or catastrophic exposure — service_role is server-only; anon key is safe in the frontend.

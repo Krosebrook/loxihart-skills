@@ -69,9 +69,10 @@ read 2027-01-01). For new work:
 - Use a publishable key where this skill says anon key, and a secret key where it says
   service_role key. The Postgres roles `anon` and `service_role` in policies keep their names.
 - Send these keys on the `apikey` header, not `Authorization: Bearer`.
-- Edge Functions: the built-in `verify_jwt` check only understands the legacy JWT keys. For a
-  function called with a new key, set `verify_jwt = false` and authorize the request in the
-  function's own code. Never turn the check off without that code in place.
+- Edge Functions: the new keys are not JWTs, so `verify_jwt` cannot authorize them. Keep the
+  check on for functions that signed-in users call with their own token. Set
+  `verify_jwt = false` only for functions called with an API key or a webhook, or that use the
+  `@supabase/server` SDK, and authorize the request in code. Never turn it off without that.
 
 If the ref in a connection does not match the project you confirmed, stop. Do not
 read from or write to it until the owner says which project it belongs to.

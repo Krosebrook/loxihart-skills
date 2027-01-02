@@ -83,9 +83,10 @@ Claude and committed with the code.
 - Never commit `.env`; ship `.env.example` with placeholders only.
 - Verify before every deploy: run `npm run build`, then
   `grep -rEil 'service_role|sb_secret_|sk_(live|test)_|VITE_[A-Z_]*SECRET' src public index.html dist`.
-  It prints file names only. Explain every hit: a library can carry the words
-  `service_role`, but a real key never ships. The grep knows a few key formats, so also
-  run a secret scanner such as gitleaks. Neither one replaces keeping secrets out.
+  Leave out `public` if the project has none. The command prints file names only. Explain
+  every hit: a library can carry the words `service_role`, but a real key never ships. The
+  grep knows a few key formats, so also run a secret scanner such as gitleaks. Neither one
+  replaces keeping secrets out.
 
 ## Quick Start
 
@@ -171,9 +172,9 @@ features; `sparc-methodology-coach` for non-trivial features; and
 Treat each of these as a hard stop, not a warning.
 
 - Shipping with `service_role`, a secret key, or any credential in the client bundle
-  causes full database compromise. The grep gate
-  (`grep -rE 'service_role|sb_secret_|apiKey' src/`) must be empty before deploy;
-  secret/service-role keys stay server-side.
+  causes full database compromise. Run the pre-deploy check in Security Hard Rules on the
+  source and the build, and explain every hit before deploy; secret/service-role keys stay
+  server-side.
 - Querying a new Supabase table before RLS is enabled risks a cross-tenant data leak.
   Enable RLS and write policies before the first INSERT or SELECT, then probe with the
   publishable/anon key.

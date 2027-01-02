@@ -71,8 +71,10 @@ read 2027-01-01). For new work:
 - Send these keys on the `apikey` header, not `Authorization: Bearer`.
 - Edge Functions: the new keys are not JWTs, so `verify_jwt` cannot authorize them. Keep the
   check on for functions that signed-in users call with their own token. Set
-  `verify_jwt = false` only for functions called with an API key or a webhook, or that use the
-  `@supabase/server` SDK, and authorize the request in code. Never turn it off without that.
+  `verify_jwt = false` only for functions called with an API key or a webhook, for functions
+  that use the `@supabase/server` SDK, and for functions meant to be public. Authorize the
+  request in code. A public function has no caller to authorize, so check every
+  input, return nothing private, and limit how often it can be called.
 
 If the ref in a connection does not match the project you confirmed, stop. Do not
 read from or write to it until the owner says which project it belongs to.

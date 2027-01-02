@@ -283,7 +283,7 @@ Add logging at each stage:
 try {
   console.log('[1] Starting validation');
   const validation = await validate(formData);
-  console.log('[1] Validation passed:', validation);
+  console.log('[1] Validation passed:', Boolean(validation?.ok));
 
   console.log('[2] Starting submission');
   const response = await api.submit(formData);

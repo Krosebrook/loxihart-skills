@@ -82,7 +82,7 @@ Strip away everything you think you know. Build understanding from observable fa
 ✅ "Let me add a console.log to observe when state actually updates"
 
 ❌ "The API must be returning bad data"
-✅ "Let me log the exact response payload to see what's actually being returned"
+✅ "Let me log the response's status and field names, without the values, to see what's actually being returned"
 
 ❌ "This database query should be fast"
 ✅ "Let me run EXPLAIN to see the actual execution plan"

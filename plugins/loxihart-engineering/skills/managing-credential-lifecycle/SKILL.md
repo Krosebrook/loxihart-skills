@@ -92,7 +92,8 @@ working, and people to be signed out. Supabase's
 2. Update every service that uses the old key:
    - Vercel environment variables (all environments), then redeploy each one
    - n8n Supabase credential
-   - Any Edge Functions with hardcoded fallbacks: remove the fallback, then redeploy the function
+   - Edge Functions: set the new key as a function secret first, remove any hardcoded fallback,
+     then redeploy each changed function
 3. If you will deactivate the legacy keys, first move browser and mobile clients from the `anon`
    key to a publishable key. Deactivating turns off both `anon` and `service_role`.
 4. Verify connectivity with a test query from each service, on the redeployed versions

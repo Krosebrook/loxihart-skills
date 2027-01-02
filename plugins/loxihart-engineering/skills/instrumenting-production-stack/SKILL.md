@@ -103,7 +103,8 @@ Anthropic API    → Token usage,           → PostHog wrapper          → [ST
 
 Add a small client component and render `<WebVitals />` once: in the root layout with the App
 Router, or next to `<Component {...pageProps} />` in `pages/_app.tsx` with the Pages Router
-([Next.js reference](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals)):
+([App Router reference](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals),
+[Pages Router reference](https://nextjs.org/docs/pages/api-reference/functions/use-report-web-vitals)):
 
 ```tsx
 // app/_components/web-vitals.tsx

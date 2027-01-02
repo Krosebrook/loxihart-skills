@@ -139,6 +139,7 @@ $ErrorActionPreference = "Stop"
 $LogDir  = if ($env:SCRIPT_LOG_DIR) { $env:SCRIPT_LOG_DIR } else { "C:\ProgramData\Loxihart\Logs" }
 # An override must be a full local path, never a relative or network one.
 if ($LogDir -notmatch '^[A-Za-z]:\\') { throw "SCRIPT_LOG_DIR must be a full local path" }
+if (([System.IO.DriveInfo]::new($LogDir.Substring(0, 1))).DriveType -eq 'Network') { throw "SCRIPT_LOG_DIR must not be on a network drive" }
 $LogPath = "$LogDir\$(($MyInvocation.MyCommand.Name).Replace('.ps1',''))_$(Get-Date -Format yyyyMMddTHHmmss).log"
 New-Item -ItemType Directory -Force -Path (Split-Path $LogPath) | Out-Null
 

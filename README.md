@@ -195,3 +195,5 @@ After merging, check that the source branch has no newer commits and no open pul
 ## License
 
 This repository is released under the MIT License. See [LICENSE](LICENSE). That license applies to everything outside `vendor/`, which carries its own license. See [NOTICE.md](NOTICE.md) and `vendor/tonone/LICENSE`.
+
+<!-- Claude review smoke test: this line exists only to trigger the claude-review workflow. Close this PR without merging. -->

@@ -10,7 +10,7 @@ Reference templates for Bash and PowerShell. Copy and fill in SCRIPT BODY sectio
 #!/usr/bin/env bash
 # Script: <name>.sh
 # Purpose: <one-line description>
-# Author: Kyle Rosebrook / Loxihart
+# Author: <author>
 # Version: 1.0.0
 # Last Modified: <date>
 # Usage: ./<name>.sh [OPTIONS]
@@ -23,8 +23,29 @@ IFS=$'\n\t'
 
 # ── Constants ────────────────────────────────────────────────────────────────
 readonly SCRIPT_NAME="$(basename "$0")"
-readonly LOG_FILE="/var/log/loxihart/${SCRIPT_NAME%.sh}.log"
+log_dir="${SCRIPT_LOG_DIR:-/var/log/loxihart}"
+while [[ "$log_dir" == ?*/ ]]; do log_dir="${log_dir%/}"; done
+readonly LOG_DIR="$log_dir"
+readonly LOG_FILE="${LOG_DIR}/${SCRIPT_NAME%.sh}.log"
 readonly TIMESTAMP="$(date +%Y%m%dT%H%M%S)"
+
+# An override must be an absolute path with no link in it (needs GNU realpath). When root runs
+# the script, nobody else may own or write to any folder on that path.
+if [[ -n "${SCRIPT_LOG_DIR:-}" ]]; then
+  [[ "$LOG_DIR" == /* ]] || { echo "SCRIPT_LOG_DIR must be an absolute path" >&2; exit 1; }
+  [[ "$(realpath -m -- "$LOG_DIR")" == "$LOG_DIR" ]] || { echo "Refusing a symlinked or relative log path" >&2; exit 1; }
+  if [[ $EUID -eq 0 ]]; then
+    dir="$LOG_DIR"
+    while :; do
+      if [[ -e "$dir" && -n "$(find "$dir" -maxdepth 0 \( ! -user root -o -perm /022 \))" ]]; then
+        echo "Refusing a log path that others can change: $dir" >&2; exit 1
+      fi
+      [[ "$dir" != / ]] || break
+      dir="$(dirname -- "$dir")"
+    done
+  fi
+fi
+[[ ! -L "$LOG_DIR" && ! -L "$LOG_FILE" ]] || { echo "Refusing a symlinked log path" >&2; exit 1; }
 
 # ── Logging ──────────────────────────────────────────────────────────────────
 log()  { echo "[$(date +%H:%M:%S)] [INFO]  $*" | tee -a "$LOG_FILE"; }
@@ -99,7 +120,7 @@ main "$@"
 .EXAMPLE
   .\<name>.ps1 -ParamName value
 .NOTES
-  Author:        Kyle Rosebrook / Loxihart
+  Author:        <author>
   Version:       1.0.0
   Last Modified: <date>
   Requirements:  Run as Administrator (if applicable)
@@ -115,13 +136,17 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 # ── Logging ───────────────────────────────────────────────────────────────────
-$LogPath = "C:\ProgramData\Loxihart\Logs\$(($MyInvocation.MyCommand.Name).Replace('.ps1',''))_$(Get-Date -Format yyyyMMddTHHmmss).log"
+$LogDir  = if ($env:SCRIPT_LOG_DIR) { $env:SCRIPT_LOG_DIR } else { "C:\ProgramData\Loxihart\Logs" }
+# An override must be a full local path, never a relative or network one.
+if ($LogDir -notmatch '^[A-Za-z]:\\') { throw "SCRIPT_LOG_DIR must be a full local path" }
+if (([System.IO.DriveInfo]::new($LogDir.Substring(0, 1))).DriveType -eq 'Network') { throw "SCRIPT_LOG_DIR must not be on a network drive" }
+$LogPath = "$LogDir\$(($MyInvocation.MyCommand.Name).Replace('.ps1',''))_$(Get-Date -Format yyyyMMddTHHmmss).log"
 New-Item -ItemType Directory -Force -Path (Split-Path $LogPath) | Out-Null
 
 function Write-Log {
   param([string]$Message, [ValidateSet('INFO','WARN','ERROR')]$Level = 'INFO')
   $entry = "[$(Get-Date -Format HH:mm:ss)] [$Level] $Message"
-  Add-Content -Path $LogPath -Value $entry
+  Add-Content -LiteralPath $LogPath -Value $entry
   switch ($Level) {
     'ERROR' { Write-Error $Message }
     'WARN'  { Write-Warning $Message }

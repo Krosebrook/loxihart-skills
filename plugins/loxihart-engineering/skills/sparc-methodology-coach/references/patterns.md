@@ -65,17 +65,17 @@ Mitigation: Supabase supports custom claims via JWT templates if needed
 
 ---
 
-## SPARC + staff-engineer-v4 Integration
+## SPARC + engineering-staff-workflows Integration
 
 ```
-staff-engineer-v4 Step 4 (Implement)
+engineering-staff-workflows Step 5 (Core Implementation)
   → SPARC Phase S: informed by Clarify output (Step 1) + WSJF (Step 2)
   → SPARC Phase A: validates the File & Module Plan (Step 4)
   → SPARC Phase R: tests cover the security checklist items (Step 5)
   → SPARC Phase C + Audit: feeds back into Self-Critique (quality gate)
 ```
 
-The 6-persona audit at Phase C uses the same model as staff-engineer-v4 Step 8.5. They converge at the ship gate.
+The 6-persona audit at Phase C is SPARC's ship gate. It runs in addition to the quality gates in `engineering-staff-workflows`.
 
 ---
 

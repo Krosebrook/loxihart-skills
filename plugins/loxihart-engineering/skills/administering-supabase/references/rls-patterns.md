@@ -1,7 +1,6 @@
 # RLS Patterns — Full Reference
 
-Project context: flashnframe-app (etctmappdhpjuwptdbeb). Every table gets RLS
-enabled before it gets data — no exceptions, including "internal" tables.
+Applies to every project. Every table gets RLS enabled before it gets data — no exceptions, including "internal" tables.
 
 ```sql
 ALTER TABLE public.things ENABLE ROW LEVEL SECURITY;

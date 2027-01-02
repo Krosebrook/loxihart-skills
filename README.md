@@ -18,7 +18,7 @@ A library of 105 reusable instruction packs for operators and small-business bui
 
 ## Is this safe and up to date?
 
-- Plain-text workflows by default: the six first-party packs install compact text instructions from `portable/plugins/` with no bundled scripts or private client profiles.
+- Plain-text workflows by default: the six first-party packs install compact text instructions from `portable/plugins/` with no bundled scripts or private client profiles. The optional `loxihart-engineering-full` adds reference files, templates and example scripts.
 - Sensitive fields scrubbed: real client names, hostnames, emails or internal network details are replaced with clear placeholders like `[CLIENT]` and `[EMAIL]`.
 - Verified in December 2026: checked on every push by automated schema, secret-scanning (`gitleaks`), and guard tests.
 
@@ -48,6 +48,8 @@ Documentation: [GUI guide](access/GUI.md) · [CLI guide](access/CLI.md) · [Cont
 
 `.claude-plugin/marketplace.json` installs the GUI-safe portable mirrors under `portable/plugins/*` (`2.0.0-rc.1` across the five general-availability domain packs and `0.1.0-draft` for `loxihart-agent-kit`), paired 1-for-1 with the full authoring manifests under `plugins/*`.
 
+One full edition is also listed: `loxihart-engineering-full` installs `plugins/loxihart-engineering` with its reference files, templates and example scripts. Read those before you run them. Install it or `loxihart-engineering`, not both.
+
 | Plugin | Skills | Description |
 |---|---|---|
 | `loxihart-agent-kit` (0.1.0-draft) | 6 | Governed agent workflows for small businesses: touch log, owner-story pages, untrusted-input checks, skill reviews, swarm approvals, incident playbooks. |
@@ -55,6 +57,7 @@ Documentation: [GUI guide](access/GUI.md) · [CLI guide](access/CLI.md) · [Cont
 | `loxihart-business` | 14 | Business operations, marketing, content or digital product launches. |
 | `loxihart-design` | 19 | UI/UX, design systems, frontend execution, and interface review. |
 | `loxihart-engineering` | 22 | Engineering workflows: debugging, testing, refactoring, scripts, stack operations. |
+| `loxihart-engineering-full` (1.1.0) | 22 | The same engineering skills in full, with reference files, templates and examples. Install this or `loxihart-engineering`, not both. |
 | `loxihart-ops` | 7 | Service desk, endpoint imaging, and knowledge-base operations. |
 | `tonone` (MIT) | agent and skill pack | Kept separate from first-party defaults. License: [vendor/tonone/LICENSE](vendor/tonone/LICENSE). |
 

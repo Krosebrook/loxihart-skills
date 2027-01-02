@@ -1,14 +1,14 @@
 ---
 name: writing-shell-scripts
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: Kyle Rosebrook / Loxihart
 description: >
   Writes production-ready shell and automation scripts (Bash .sh and PowerShell .ps1) with a
-  mandatory adversarial audit gate, MSP-grade error handling, input validation, idempotency,
+  mandatory adversarial audit gate, production-grade error handling, input validation, idempotency,
   structured logging, and a paired README. Use when the user mentions: write a script, automate this with a
   script, deployment script, .sh file, .ps1 file, PowerShell script, Bash script, endpoint
-  script, idempotent script, MSP script, client deployment script. Not for application logic
+  script, idempotent script, client deployment script. Not for application logic
   in TypeScript or Python (that is a build) and not for throwaway interactive one-liners the
   user will run once and discard.
 ---
@@ -21,7 +21,7 @@ description: >
 
 # Writing Shell Scripts
 
-Produces Bash (.sh) and PowerShell (.ps1) scripts for Loxihart MSP client deployments
+Produces Bash (.sh) and PowerShell (.ps1) scripts for client deployments
 and dev automation. Every script ships with a paired README.md. No exceptions.
 
 ---
@@ -32,7 +32,7 @@ and dev automation. Every script ships with a paired README.md. No exceptions.
 What platform?
   ├─ User says bash / linux / mac / .sh ──────── Bash
   ├─ User says PowerShell / PS1 / Windows ───── PowerShell
-  ├─ Loxihart MSP context, no OS specified ──────── PowerShell (default — Windows endpoints)
+  ├─ Windows endpoints implied, no OS named ───── PowerShell
   └─ Cross-platform needed ────────────────────── Write both; note differences in README
 ```
 
@@ -41,12 +41,12 @@ What platform?
 ## Examples
 
 **Example 1 — Basic PowerShell deployment**
-User: "Write a PS1 to install the RMM agent silently on Windows endpoints"
-→ Route: PowerShell. Idempotency: check if agent service exists before installing. Admin check: yes. Log to `C:\ProgramData\Loxihart\Logs\`. Paired README with rollback instructions.
+User: "Write a PS1 to install the monitoring agent silently on Windows endpoints"
+→ Route: PowerShell. Idempotency: check if agent service exists before installing. Admin check: yes. Log to the default Windows log dir. Paired README with rollback instructions.
 
 **Example 2 — Bash maintenance script**
 User: "Create a bash script that rotates logs older than 30 days"
-→ Route: Bash. `set -euo pipefail`. Cleanup trap. Log to `/var/log/loxihart/`. Idempotency: find-and-delete is inherently safe. README with cron usage example.
+→ Route: Bash. `set -euo pipefail`. Cleanup trap. Log to the default Linux log dir. Idempotency: find-and-delete is inherently safe. README with cron usage example.
 
 **Example 3 — Cross-platform**
 User: "Write a script to create a local admin account if it doesn't exist"
@@ -63,7 +63,7 @@ Before writing, extract:
 - What environment? (endpoint, server, CI, cron, n8n)
 - Who runs it? (admin, service account, end user, automated)
 - Inputs? (flags, env vars, files)
-- Idempotent? (default: **YES** for all MSP scripts)
+- Idempotent? (default: **YES** for all scripts)
 - Rollback needed?
 
 If missing and it affects correctness or security → ask. Otherwise use labeled defaults.
@@ -130,19 +130,19 @@ Deliver two files minimum:
 - `<descriptive-name>.sh` or `<descriptive-name>.ps1`
 - `README.md`
 
-Name files descriptively: `deploy-rmm-agent.ps1`, not `script.ps1`.
+Name files descriptively: `deploy-monitoring-agent.ps1`, not `script.ps1`.
 Cross-platform: deliver `.sh`, `.ps1`, and one `README.md` covering both.
 
 ---
 
-## MSP Defaults (Loxihart)
+## Defaults (Loxihart)
 
 Applied automatically unless overridden:
 
 | Setting | Value |
 |---|---|
-| Log dir (Windows) | `C:\ProgramData\Loxihart\Logs\` |
-| Log dir (Linux) | `/var/log/loxihart/` |
+| Log dir (Windows) | `C:\ProgramData\Loxihart\Logs\`, or `$env:SCRIPT_LOG_DIR` when set |
+| Log dir (Linux) | `/var/log/loxihart/`, or `$SCRIPT_LOG_DIR` when set |
 | Idempotency | Always ON |
 | Admin check | Included unless explicitly not needed |
 | Exit codes | Strict 0/1 |
@@ -164,11 +164,11 @@ Before delivering:
 
 ## CLAIMS
 - The audit gate is the primary mechanism preventing multi-LLM cross-checking — it must run on every script, no exceptions
-- MSP defaults (idempotency, admin check, Loxihart log paths) apply unless the user explicitly overrides them
+- Defaults (idempotency, admin check, log paths) apply unless the user explicitly overrides them
 - Skeletons in references/skeletons.md represent the minimum viable starting point; removing their error handling blocks is a gate failure
 
 ## COUNTEREXAMPLE
-- A script interfacing with an RMM tool's dynamic output may require controlled use of `Invoke-Expression` — document the exception explicitly and scope it tightly
+- A script interfacing with an endpoint management tool's dynamic output may require controlled use of `Invoke-Expression`: document the exception explicitly and scope it tightly
 - Idempotency-always-on conflicts with intentionally destructive scripts (e.g., wipe-and-reinstall) — override explicitly and note in README
 
 ## CONTRADICTIONS

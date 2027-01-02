@@ -1,6 +1,6 @@
 {
   "name": "loxihart-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Engineering workflows: debugging, testing, refactoring, scripts, stack operations.",
   "author": {
     "name": "Kyle Rosebrook"

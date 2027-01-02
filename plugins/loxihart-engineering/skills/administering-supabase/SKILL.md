@@ -1,12 +1,11 @@
 ---
 name: administering-supabase
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 description: >
-  Manages Supabase database operations for Loxihart's production stack —
-  schema design, Row Level Security policies, migrations, Edge Functions, and
-  debugging. Active project: flashnframe-app (etctmappdhpjuwptdbeb). Use
-  when the user mentions: Supabase, RLS, row level security, migration, schema,
+  Manages Supabase database operations: schema design, Row Level Security
+  policies, migrations, Edge Functions, and debugging. Confirms the project ref
+  live before any write. Use when the user mentions: Supabase, RLS, row level security, migration, schema,
   database, table, Edge Function, auth, policies, Postgres, supabase query,
   database admin, add a column, create a table, why is my query blocked, or
   any task involving the Supabase project or database structure.
@@ -17,20 +16,20 @@ description: >
 Covers the operations that come up on every build: schema changes, RLS policies,
 migrations, and debugging access errors.
 
-Active project: `flashnframe-app` (ID: `etctmappdhpjuwptdbeb`)
-Deleted project `oorstbwcydxwiojrsoim` — do not use.
+Never assume a default project. List the projects, match the name and ref to the
+product in front of you, and confirm the ref before any write.
 
 ---
 
 ## Evals
 
 **Should trigger:**
-1. "Add a table to Supabase for storing Loxihart client records"
+1. "Add a table to Supabase for storing client records"
 2. "My query is returning empty results — RLS might be blocking it"
 3. "Write a migration to add a status column to the jobs table"
 
 **Should NOT trigger:**
-1. "Help me design the architecture for a new app" — use enabling-ai-solutions
+1. "Help me design the architecture for a new app": use generating-build-specs
 2. "Write a React component that fetches from Supabase" — frontend skill
 
 ---
@@ -56,13 +55,29 @@ Before any admin work, confirm you're working on the correct project.
 
 ```sql
 -- Verify in Supabase dashboard or via MCP:
--- Project: flashnframe-app
--- ID: etctmappdhpjuwptdbeb
+-- Project: [PROJECT NAME]
+-- Ref: [PROJECT REF]
 -- Region: check in dashboard
 ```
 
-The deleted project (`oorstbwcydxwiojrsoim`) should not appear in any
-active connection. If it does, that connection needs to be rotated.
+### API key names
+
+Supabase is deprecating the `anon` and `service_role` keys in early 2027
+([migration guide](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys),
+read 2027-01-01). For new work:
+
+- Use a publishable key where this skill says anon key, and a secret key where it says
+  service_role key. The Postgres roles `anon` and `service_role` in policies keep their names.
+- Send these keys on the `apikey` header, not `Authorization: Bearer`.
+- Edge Functions: the new keys are not JWTs, so `verify_jwt` cannot authorize them. Keep the
+  check on for functions that signed-in users call with their own token. Set
+  `verify_jwt = false` only for functions called with an API key or a webhook, for functions
+  that use the `@supabase/server` SDK, and for functions meant to be public. Authorize the
+  request in code. A public function has no caller to authorize, so check every
+  input, return nothing private, and limit how often it can be called.
+
+If the ref in a connection does not match the project you confirmed, stop. Do not
+read from or write to it until the owner says which project it belongs to.
 
 ---
 
@@ -138,13 +153,14 @@ Full patterns and explanations in `references/rls-patterns.md`.
 CREATE POLICY "public_read" ON your_table
   FOR SELECT USING (true);
 
--- Authenticated users only
-CREATE POLICY "auth_only" ON your_table
-  FOR ALL USING (auth.role() = 'authenticated');
+-- Any signed-in user may READ every row. Use only for data all users may see.
+-- Never make this FOR ALL: every user could then change or delete every row.
+CREATE POLICY "auth_read" ON your_table
+  FOR SELECT TO authenticated USING (true);
 
 -- Owner only (user owns the row)
 CREATE POLICY "owner_only" ON your_table
-  FOR ALL USING (auth.uid() = user_id);
+  FOR ALL TO authenticated USING ((select auth.uid()) = user_id);
 
 -- Service role bypass: use service_role key in server-side code —
 -- it bypasses RLS entirely. Never expose the service_role key client-side.

@@ -11,13 +11,13 @@ description: >
   keys pasted in a browser modal. NOT for rotating a leaked credential (use managing-credential-lifecycle)
   or building a full app from scratch (use kyle-vibe-coding).
 metadata:
-  version: "1.0.0"
+  version: "1.2.0"
 allowed-tools: Read, Write, Edit, Bash, WebFetch
 ---
 
 # Hardening Client-Side Keys
 
-Move provider API keys out of the browser and behind a **fail-closed edge proxy**, then rewire the tool to call the proxy. Production-seed: the proxy in `templates/worker/` is TypeScript-strict, fail-closed, and ships with 12 passing unit tests.
+Move provider API keys out of the browser and behind a **fail-closed edge proxy**, then rewire the tool to call the proxy. Production-seed: the proxy in `templates/worker/` is TypeScript-strict, fail-closed, and ships with unit tests.
 
 ## When to Use / When NOT
 
@@ -56,7 +56,7 @@ Model the boundaries before writing code: **browser → proxy → provider**. Th
 
 1. **Inventory the leak.** `grep -nE "api\.(anthropic|openai)\.com|generativelanguage|<keyVarNames>|dangerous-direct-browser-access" tool.html`. Note every call site and every retired model string.
 2. **Decide auth mode** (tree above). State the **who-pays** flag out loud. Keep the paid core BYOK if proxying moves its cost onto the operator.
-3. **Drop in the Worker** from `templates/worker/` — it is fail-closed by construction. Set `ALLOWED_MODELS` in `src/lib.ts` to *current* IDs; delete retired ones (this doubles as the model-deprecation fix).
+3. **Drop in the Worker** from `templates/worker/` — it is fail-closed by construction. Set `ALLOWED_MODELS` in `src/lib.ts` to *current* IDs, checked against each provider's deprecation page; delete retired ones (this doubles as the model-deprecation fix).
 4. **Rewire the tool** — repoint each `fetch` to `${PROXY_BASE}/v1/<provider>`, delete provider keys + auth headers, add the Turnstile token in the body (`_turnstile`), and make provider availability depend on `PROXY_BASE`, not on browser keys. Remove the now-dead key inputs. Full before/after recipe in `references/rewiring-browser-tools.md`.
 5. **Verify the tool** — the inventory grep must now return **zero** provider hosts, **zero** client key references, **zero** retired models. Syntax-check inline JS (extract `<script>` blocks, `node --check`).
 6. **Gate the Worker** — `npm test` and `npx tsc --noEmit` both green before hand-off.

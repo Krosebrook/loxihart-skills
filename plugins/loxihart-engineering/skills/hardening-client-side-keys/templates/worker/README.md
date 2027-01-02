@@ -57,8 +57,9 @@ npm run deploy
 3. Run `npx wrangler secret put LOX_PROXY_TOKEN` with the same token value your server-to-server callers already send.
 4. Rename `FF_PROXY_TOKEN` to `LOX_PROXY_TOKEN` in any existing local `.dev.vars` file, or `wrangler dev` fails bearer calls the same way locally.
 5. Make every caller send an output limit under its provider's own name (`max_tokens` for Anthropic). Older versions let a request through without one; this version answers 400.
-6. Move every caller to a model on the `ALLOWED_MODELS` list in `src/lib.ts`. `gpt-4o`, `gpt-4o-mini` and the Gemini 1.5 models are no longer on it, so a request that names one gets 400.
+6. List the models your callers name today. The old and new lists differ, and a model that is not on the running Worker's list gets 400. `gpt-4o`, `gpt-4o-mini` and the Gemini 1.5 models are gone from `ALLOWED_MODELS` in `src/lib.ts`, so add back any that a caller still names, for the switch only.
 7. Deploy. If you created a new Worker, repoint each caller's `PROXY_BASE` to it before retiring the old one.
+8. Move each caller to a model on the new list, then take the old names off it and deploy again.
 
 ## API
 

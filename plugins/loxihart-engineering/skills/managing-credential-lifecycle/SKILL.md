@@ -66,9 +66,9 @@ Run this audit quarterly. Update the table in Notion after each pass.
 1. platform.claude.com → API Keys → Create new key
 2. Name it: `anthropic-prod-YYYY-MM` (date-stamped, same pattern as the naming convention below)
 3. Update in Vercel: project → Settings → Environment Variables, then redeploy. A running
-   deployment keeps the old value until you do
+   deployment keeps the old value until it is redeployed
 4. Update in n8n: Credentials → find Anthropic credential → update key
-5. Make a test call through the new deployment to confirm the new key works
+5. Test the new key through both the new Vercel deployment and the updated n8n workflow
 6. Delete the old key in the Claude Console
 7. Update the inventory table with rotation date
 
@@ -92,10 +92,10 @@ working, and people to be signed out. Supabase's
 2. Update every service that uses the old key:
    - Vercel environment variables (all environments), then redeploy each one
    - n8n Supabase credential
-   - Any Edge Functions with hardcoded fallbacks
+   - Any Edge Functions with hardcoded fallbacks: remove the fallback, then redeploy the function
 3. If you will deactivate the legacy keys, first move browser and mobile clients from the `anon`
    key to a publishable key. Deactivating turns off both `anon` and `service_role`.
-4. Verify connectivity with a test query from each service, on the redeployed version
+4. Verify connectivity with a test query from each service, on the redeployed versions
 5. Delete the old secret key, or deactivate the legacy keys. Deleting a secret key cannot be undone.
 
 ### n8n Webhook Secrets
@@ -127,6 +127,7 @@ sent in an email):
 **Within 30 minutes:**
 1. Generate the replacement credential, if step 3 above has not done so
 2. Update all services using that credential, and redeploy the ones on Vercel
+   and any changed Edge Function
 3. Verify all services are functioning with the new credential
 4. Review access logs in the issuing service for suspicious usage during
    the exposure window

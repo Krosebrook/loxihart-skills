@@ -87,11 +87,18 @@ Claude and committed with the code.
   every hit: a library can carry the words `service_role`, but a real key never ships. The
   grep knows a few key formats, so also run `gitleaks dir src` and `gitleaks dir dist`.
 - A legacy Supabase key is an encoded token, so that grep cannot see `service_role` inside
-  one. Print the role of every token in the source and the build. Only `anon` may appear:
+  one. This prints the role of every token in the source and the build, and fails on any role
+  but `anon` or when a file cannot be read:
 
   ```bash
-  grep -rEoh 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+' src public index.html dist | sort -u |
-    node -e 'require("fs").readFileSync(0,"utf8").split("\n").filter(Boolean).forEach(t=>console.log(JSON.parse(Buffer.from(t.split(".")[1],"base64url")).role))'
+  (
+    set -o pipefail
+    paths=(src index.html dist); [ -d public ] && paths+=(public)
+    { grep -rEoh 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+' "${paths[@]}" || [ $? -eq 1 ]; } | sort -u |
+      node -e 'for (const t of require("fs").readFileSync(0,"utf8").split("\n").filter(Boolean)) {
+        const role = JSON.parse(Buffer.from(t.split(".")[1],"base64url")).role
+        console.log(role); if (role !== "anon") process.exitCode = 1 }'
+  )
   ```
 
   None of these checks replaces keeping secrets out.

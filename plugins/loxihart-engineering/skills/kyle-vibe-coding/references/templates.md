@@ -29,8 +29,9 @@ useEffect(() => {
     })
   }
   loadClaims()
-  // Deferred, so no auth call runs while the client is still handling the event.
   const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+    latest++ // any call already running is now out of date
+    // Deferred, so no auth call runs while the client is still handling the event.
     setTimeout(loadClaims, 0)
   })
   return () => subscription.unsubscribe()
